@@ -1,0 +1,57 @@
+1
+00:00:00,000 --> 00:00:05,500
+Ari and Bea approved Civic Archive.
+Who gets Ari’s vote if Ari leaves?
+
+2
+00:00:05,500 --> 00:00:08,550
+Ari steps away from Civic Archive.
+Only Bea’s approval remains.
+
+3
+00:00:08,550 --> 00:00:11,500
+Ari’s vote on Signal Garden still counts.
+A simulated registration is blocked.
+
+4
+00:00:11,500 --> 00:00:15,000
+Two more seats open. If Dee takes the first,
+both remaining grants need Flo.
+
+5
+00:00:15,000 --> 00:00:19,500
+Each backup can cover one grant.
+NextSeat offers the seats to Eli, Dee and Flo.
+
+6
+00:00:19,500 --> 00:00:25,000
+Eli accepts the seat. Bea still has the only vote.
+A simulated registration fails.
+
+7
+00:00:25,000 --> 00:00:28,500
+Eli approves. The registry waits six ledgers.
+
+8
+00:00:28,500 --> 00:00:32,000
+An early attempt to record the award
+is rejected in simulation.
+
+9
+00:00:32,000 --> 00:00:38,500
+The registry checks the panel contract directly.
+It records Civic Archive at ledger 6,462,181.
+
+10
+00:00:38,500 --> 00:00:41,500
+A simulated second registration is refused.
+
+11
+00:00:41,500 --> 00:00:44,500
+All three grants have one award each.
+
+12
+00:00:44,500 --> 00:00:50,000
+Inspect the 22 signed Testnet transactions
+and seven rejected simulations in Evidence.
+
