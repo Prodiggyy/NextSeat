@@ -84,66 +84,66 @@ const addr = (k, v) =>
 const names = (c) =>
   [p.names[c.rank], p.names[1], p.names[2]]
     .filter((_, i) => voter(c, i))
-    .join(" + ");
+    .join(" and ");
 const steps = [
   [
     "ari-garden",
-    "Approval",
-    "The deciding vote",
-    "just walked out.",
-    "Ari and Bea backed a grant. Then Ari disclosed a conflict. Can the decision still stand?",
-    "Recuse as Ari",
+    "The problem",
+    "Replace a reviewer.",
+    "Keep the other votes.",
+    "Ari and Bea voted to give Civic Archive a grant. But Ari works there. That’s a conflict of interest. NextSeat keeps Bea’s vote and finds a replacement for Ari.",
+    "Remove Ari’s vote",
     "How it works",
     "about",
   ],
   [
     "leave-archive",
-    "Recusal",
-    "One vote stays.",
-    "One disappears.",
-    "Bea’s vote stands. Ari’s vote is gone from Civic Archive alone. Dee gets the first offer to take that seat.",
-    "Open two more seats",
-    "Try recording it",
+    "Ari steps aside",
+    "Only Bea’s vote",
+    "still counts.",
+    "Civic Archive needs two yes votes. NextSeat invites Dee to replace Ari. Now imagine Ari steps aside from two other grants as well.",
+    "See all replacements",
+    "Why can’t it pass yet?",
     "blocked-record",
   ],
   [
     "leave-atlas",
-    "Rematch",
-    "Three open seats.",
-    "A better fit.",
-    "Ari leaves two more panels. If Dee takes this seat, two grants need Flo. Give it to Eli and all three grants get a reviewer.",
+    "Replacements",
+    "Why invite Eli",
+    "instead of Dee?",
+    "Ari stepped aside on all three grants. Each replacement can take just one. Only Dee and Flo qualify for the other two, so NextSeat invites Eli to review Civic Archive.",
     "Accept as Eli",
-    "Try the old vote",
-    "stale",
+    "Can Dee still accept?",
+    "wrong-offer",
   ],
   [
     "accept-archive",
-    "Acceptance",
-    "The seat is Eli’s.",
-    "The vote is open.",
-    "Eli takes Ari’s place without inheriting Ari’s vote. Bea is still the only reviewer backing the grant.",
-    "Approve as Eli",
-    "Try one approval",
+    "Eli joins",
+    "Eli still needs",
+    "to vote.",
+    "Eli agreed to review Civic Archive. That doesn’t count as a yes vote. So far, only Bea has voted to fund it.",
+    "Vote yes as Eli",
+    "Is one vote enough?",
     "no-quorum",
   ],
   [
     "approve-archive",
-    "Review",
-    "Two votes again.",
-    "Still on hold.",
-    "Eli and Bea have approved. The registry waits six ledgers so a reviewer can still step away before the decision is sealed.",
-    "Record after review",
-    "Try recording early",
+    "Two yes votes",
+    "Bea and Eli",
+    "both voted yes.",
+    "Civic Archive has the two votes it needs. There’s a short wait so Eli can still report a conflict and step aside before the decision becomes final.",
+    "See the final decision",
+    "Why wait?",
     "challenge",
   ],
   [
     "record-archive",
-    "Award",
+    "Final decision",
     "Civic Archive",
-    "goes on record.",
-    "The award registry checked the new panel and sealed the decision. Eli and Bea are the two names on the receipt.",
-    "View all three awards",
-    "Try recording twice",
+    "gets approval.",
+    "NextSeat recorded the decision on Stellar’s public test network. Anyone can check that Bea and Eli approved the grant. No money was sent.",
+    "View all decisions",
+    "Can it pass twice?",
     "replay",
   ],
 ];
@@ -162,19 +162,20 @@ sheet.addEventListener("click", (ev) => {
 });
 function ballot(c) {
   const s = names(c);
-  return c.finalized
-    ? "Recorded with " + s
-    : c.pending
-      ? s
-        ? s + " signed. The next seat is open."
-        : "Waiting for a replacement"
-      : s
-        ? s + " signed" + (count(c) === 1 ? " · One more vote needed" : "")
-        : "Waiting for the first vote";
+  if (c.finalized) return "Grant approved by " + s;
+  if (c.pending)
+    return s
+      ? s + " voted yes. A replacement must still accept."
+      : "Waiting for a replacement to accept";
+  if (c.rank === 6) return "No replacement is available";
+  if (!s) return "Two yes votes are needed";
+  return (
+    s + " voted yes." + (count(c) === 1 ? " One more yes vote is needed." : "")
+  );
 }
 function autograph(name) {
   return (
-    '<span class="autograph" aria-label="Signed by ' +
+    '<span class="autograph" aria-label="Yes vote from ' +
     name +
     '">' +
     icon("yes") +
@@ -195,17 +196,10 @@ function voterLine(name, role, controls) {
   );
 }
 function room() {
-  const [id, stage, title, end, copy, cta, second, key] = steps[chapter],
+  const [id, , title, end, copy, cta, second, key] = steps[chapter],
     e = here(),
     c = e.states[0];
-  const chapters = [
-    "The vote",
-    "Conflict",
-    "Rematch",
-    "New reviewer",
-    "Review window",
-    "The award",
-  ];
+  const chapters = steps.map((step) => step[1]);
   const focus = p.names[c.rank];
   const line = (t) =>
     `<span class="roll"><span>${t.replace(/\.$/, "<b>.</b>")}</span></span>`;
@@ -228,7 +222,7 @@ function room() {
   const players = [c.rank, 1, 2]
     .map((rank, j) =>
       openBtn(
-        `<span>${p.names[rank]}</span><small>${!j && c.pending ? "Has the offer" : voter(c, j) ? "Signed" : c.finalized ? "Didn’t vote" : "Hasn’t voted"}</small>${icon("out")}`,
+        `<span>${p.names[rank]}</span><small>${!j && c.pending ? "Invited" : voter(c, j) ? "Voted yes" : c.finalized ? "Didn’t vote" : "Hasn’t voted"}</small>${icon("out")}`,
         "seat-" + j,
         "player",
       ),
@@ -238,11 +232,11 @@ function room() {
     .map((a, i) => {
       const v = names(a);
       const text = a.finalized
-        ? `Recorded with ${v}`
+        ? `Approved by ${v}`
         : a.pending
-          ? `${p.names[a.rank]} has the offer${v ? " · " + v + " signed" : ""}`
+          ? `Waiting for ${p.names[a.rank]} to accept${v ? " · " + v + " voted yes" : ""}`
           : v
-            ? `${v} signed`
+            ? `${v} voted yes`
             : "Waiting for the first vote";
       return openBtn(
         `<strong>${p.grants[i]}</strong><span>${text}</span>${icon("out")}`,
@@ -254,21 +248,21 @@ function room() {
   const scene = `<section aria-label="Recorded grant review" class="feature" data-shot="${position}">
      <div class="poster frame">
       <div class="script">
-        <button data-open="about" class="slate"><i aria-hidden="true"></i>Grant review replay</button>
+        <button data-open="about" class="slate"><i aria-hidden="true"></i>Grant review demo · No money moves</button>
         <h1>${line(title)} ${line(end)}</h1>
         <p>${copy}</p>
-        <div class="playback">${button(cta + icon("right"), "data-next", "primary")}${!chapter ? link("Test a $1 change " + icon("out"), "terms") : openBtn(second + icon("out"), key)}</div>
+        <div class="playback">${button(cta + icon("right"), "data-next", "primary")}${openBtn(second + icon("out"), key)}</div>
       </div>
-      <button data-open="seat-0" class="marker" aria-label="Inspect ${focus}’s seat"><i aria-hidden="true"></i><span>${focus}${c.pending ? "’s offer" : "’s seat"}</span></button>
+      <button data-open="seat-0" class="marker" aria-label="What is ${focus}’s role?"><i aria-hidden="true"></i><span>${focus}${c.pending ? " · Invited" : " · Reviewer"}</span></button>
      </div>
      <div class="track frame" role="group" aria-label="Replay controls"><div class="reel">${rail}</div><div class="arrows">${arrow("left", -1, "Previous")}${chapter === 5 ? button(icon("reset"), 'data-go="0" aria-label="Restart replay"', "transport") : arrow("right", 1, "Next")}</div></div>
     </section>`;
   const content = `${scene}<section class="ledger">
-   <div class="sectionhead">${label("The review panel")}${openBtn("Ledger " + nk(e.ledger) + icon("out"), id)}</div>
+   <div class="sectionhead">${label("Civic Archive reviewers")}${openBtn("View this step" + icon("out"), id)}</div>
    <div class="cast"><h2>Civic Archive</h2><div>${players}</div></div>
-   <div class="sectionhead">${label("All proposals")}${link("Try the matching lab " + icon("right"), "matches")}</div>
+   <div class="sectionhead">${label("All three grants")}${link("Choose replacements " + icon("right"), "matches")}</div>
    ${overview}
-   <div class="after">${link("Inspect every call " + icon("out"), "log")}${link("Run your own round " + icon("right"), "live")}</div>
+   <div class="after">${link("View activity log " + icon("out"), "log")}${link("Run a review " + icon("right"), "live")}</div>
    </section>${documentsDesk.capsule()}${documentsDesk.research()}`;
   main.innerHTML = content;
 }
@@ -285,10 +279,10 @@ function motif(i) {
 }
 function caseStatus(a, e) {
   if (a.finalized) return tag("Recorded", "green");
-  if (a.pending) return tag("Offer open", "amber");
+  if (a.pending) return tag("Waiting for a replacement", "amber");
   if (!a.ready) return tag(count(a) ? "In review" : "Awaiting votes");
   return tag(
-    e.ledger < a.ready ? "Review window" : "Ready to record",
+    e.ledger < a.ready ? "Time to report a conflict" : "Ready to record",
     "purple",
   );
 }
@@ -299,11 +293,11 @@ function matches() {
     defaultSet = masks.join() == p.masks.join();
   main.innerHTML =
     heading(
-      "Matching lab · editable example",
-      "Who gets <em>the next seat?</em>",
-      "Three grants need a reviewer. Each alternate can take one seat. Change who’s eligible and see which assignments keep the most decisions moving.",
+      "Choose replacements",
+      "Who can review each grant?",
+      "Three grants each need a new reviewer. Each person can take only one grant. Check or uncheck names to see how many grants can get a reviewer.",
     ) +
-    '<div class="lab"><section class="paper"><div class="sectionhead"><h2>Eligible reviewers</h2>' +
+    '<div class="lab"><section class="paper"><div class="sectionhead"><h2>Who can review?</h2>' +
     button(icon("reset") + " Reset", "data-reset") +
     '</div><div class="matrix"><span></span>' +
     p.names
@@ -336,10 +330,10 @@ function matches() {
             .join(""),
       )
       .join("") +
-    '</div><p class="hint">A check means eligible. Ties follow grant order, then Dee, Eli and Flo. Accepted seats stay fixed during a rematch.</p></section>' +
-    '<section class="paper output"><div class="sectionhead"><h2>Coverage</h2>' +
-    tag(defaultSet ? "Recorded inputs" : "Custom inputs", "purple") +
-    '</div><div class="compare"><span></span><b>First eligible</b><b>NextSeat</b>' +
+    '</div><p class="hint">A check means that person can review the grant. If you start a new review, NextSeat uses the choices you make here.</p></section>' +
+    '<section class="paper output"><div class="sectionhead"><h2>Who gets invited?</h2>' +
+    tag(defaultSet ? "Example" : "Your choices", "purple") +
+    '</div><div class="compare"><span></span><b>First available</b><b>NextSeat</b>' +
     p.grants
       .map(
         (n, i) =>
@@ -352,47 +346,48 @@ function matches() {
                 '<span class="' +
                 (a.best[i] === 3 ? "blank" : "") +
                 '">' +
-                (p.names[a.best[i] + 3] || "Vacant") +
+                (p.names[a.best[i] + 3] || "No reviewer") +
                 "</span>",
             )
             .join(""),
       )
       .join("") +
-    "<strong>Seats filled</strong><b>" +
+    "<strong>Grants covered</strong><b>" +
     greedy.score +
     "</b><b>" +
     best.score +
     '</b></div><p class="hint">' +
     (best.score === 3
       ? best.score > greedy.score
-        ? "Planning all three offers together fills every seat."
-        : "Both methods fill all three seats with these rules."
-      : "Even the best assignment leaves " +
-        (3 - best.score) +
-        " open. Vacancies block those awards.") +
+        ? "NextSeat considers all three grants together. Choosing the first available person for each grant would leave at least one grant without a reviewer."
+        : "Both methods find a reviewer for every grant."
+      : (3 - best.score === 1
+          ? "One grant still needs a reviewer."
+          : 3 - best.score + " grants still need reviewers.") +
+        " Allow more people to review those grants and try again.") +
     "</p></section></div>" +
-    '<div class="sim"><div><h3>Check this exact configuration</h3><p id="match-result" role="status">' +
+    '<div class="sim"><div><h3>Check the result on Stellar</h3><p id="match-result" role="status">' +
     (matchMessage ||
-      "The preview runs locally. Ask the deployed panel to calculate the same offers on Stellar Testnet.") +
+      "Your browser calculated these invitations. Ask Stellar’s test network to check the same choices. No invitations will be sent.") +
     "</p></div>" +
-    button("Check on Testnet " + icon("right"), "data-match", "primary") +
+    button("Check on Stellar " + icon("right"), "data-match", "primary") +
     "</div>" +
     '<div class="note">' +
-    label("Why this matters") +
-    "<h2>Of 512 eligibility grids, 247 can fill every seat.</h2><p>Choosing the first eligible name in proposal order fills all three in 168 cases. NextSeat finds all 247. That’s a coverage test for this exact size of panel. Real programs may have different constraints.</p>" +
-    openBtn("Where these numbers come from " + icon("out"), "research") +
+    label("How we tested the matching rules") +
+    "<h2>When can all three grants get a reviewer?</h2><p>We tested all 512 ways to check the nine boxes above. In 247 cases, it was possible to find a different reviewer for each grant. NextSeat found a solution in all 247. Taking the first available name for each grant worked in 168.</p>" +
+    openBtn("How we checked the results " + icon("out"), "research") +
     "</div>";
 }
 function registry() {
   main.innerHTML =
     heading(
-      "Award registry · completed round",
-      "Every decision <em>has a receipt.</em>",
-      "These are the final records for all three example grants. The registry checks the panel before recording an award, and refuses a second entry for the same proposal.",
+      "Grant decisions · Recorded demo",
+      "Who approved each grant?",
+      "Open a receipt to see who voted yes and check the decision on Stellar. These three demo receipts cover the grant names and votes. Use the separate $12,500 example to check a grant amount.",
     ) +
     '<div class="registry-check">' +
-    openBtn(icon("file") + " Check a saved receipt", "audit", "outline") +
-    link("Verify exact terms " + icon("right"), "terms", "primary") +
+    openBtn(icon("file") + " Check a demo receipt", "audit", "outline") +
+    link("Check the $12,500 grant " + icon("right"), "terms", "primary") +
     '</div><section class="awards">' +
     p.awards
       .map((c, i) => {
@@ -403,14 +398,14 @@ function registry() {
           '">' +
           motif(i) +
           "</span>" +
-          label("Award " + num(i + 1)) +
+          label("Grant " + num(i + 1)) +
           "</div><h2>" +
           p.grants[i] +
           "</h2><dl><dt>Approved by</dt><dd>" +
           names(c) +
-          "</dd><dt>Revision</dt><dd>" +
+          "</dd><dt>Reviewer list version</dt><dd>" +
           c.rev +
-          "</dd><dt>Ledger</dt><dd>" +
+          "</dd><dt>Stellar ledger</dt><dd>" +
           nk(e.ledger) +
           "</dd></dl>" +
           link("Open receipt " + icon("right"), "registry/" + i, "outline") +
@@ -419,18 +414,42 @@ function registry() {
       })
       .join("") +
     '</section><div class="note">' +
-    label("Once per grant") +
-    "<h2>What happens if someone tries again?</h2><p>A second attempt to register Civic Archive returned contract error #15. The original award stayed intact.</p>" +
-    openBtn("Inspect the refused attempt " + icon("out"), "replay") +
+    label("Duplicate check") +
+    "<h2>Can the same grant be recorded twice?</h2><p>No. We tried to record Civic Archive again. Stellar’s test network rejected the duplicate in a simulation. The original decision stayed the same.</p>" +
+    openBtn("See why it failed " + icon("out"), "replay") +
     "</div>";
 }
 const setupNames = {
-  fund: "Fund six reviewer accounts",
-  "upload-panel": "Upload panel code",
-  "deploy-panel": "Create the panel",
-  "upload-registry": "Upload registry code",
-  "deploy-registry": "Bind the registry to the panel",
+  fund: "Give six reviewers test tokens",
+  "upload-panel": "Upload the voting rules",
+  "deploy-panel": "Set up the reviewers",
+  "upload-registry": "Upload the rules for recording grants",
+  "deploy-registry": "Connect the voting rules to the grant records",
 };
+// Display plain language without changing labels in the signed evidence files.
+const activityTitle = (event) =>
+  ({
+    "ari-garden": "Ari also votes yes on Signal Garden",
+    "leave-archive": "Ari leaves Civic Archive. Bea’s vote still counts.",
+    "blocked-record": "Civic Archive cannot pass without a replacement",
+    skip: "Flo tries to accept Dee’s invitation",
+    "leave-atlas":
+      "Ari leaves Open Atlas. Eli, Dee and Flo each get an invitation.",
+    stale: "Ari tries to vote after leaving the review",
+    "wrong-offer": "Dee tries to accept an invitation that now belongs to Eli",
+    "accept-archive": "Eli agrees to review Civic Archive",
+    "no-quorum": "One yes vote cannot approve Civic Archive",
+    "approve-archive": "Eli votes yes on Civic Archive",
+    challenge: "It’s too early to record the decision",
+    "accept-garden": "Dee agrees to review Signal Garden",
+    "accept-atlas": "Flo agrees to review Open Atlas",
+    "record-archive": "NextSeat records the approval of Civic Archive",
+    replay: "NextSeat blocks a second entry for Civic Archive",
+    "record-garden": "NextSeat records the approval of Signal Garden",
+    "record-atlas": "NextSeat records the approval of Open Atlas",
+  })[event.id] ||
+  event.label ||
+  setupNames[event.id];
 const entries = () => [...p.setup, ...p.steps],
   signed = () => entries().filter((e) => e.tx);
 function log() {
@@ -439,24 +458,24 @@ function log() {
   );
   main.innerHTML =
     heading(
-      "Evidence · Stellar Testnet",
-      "Follow <em>every call.</em>",
+      "Activity log · Recorded demo",
+      "What happened during the review?",
       signed().length +
-        " signed transactions succeeded. " +
+        " actions were recorded on Stellar’s test network. " +
         (entries().length - signed().length) +
-        " invalid calls were rejected in Testnet simulation before broadcast. Select a row to inspect the original evidence.",
+        " other attempts failed in simulation, so they were never submitted. Select any action to see what happened and why.",
     ) +
     '<div class="toolbar">' +
-    link("Check the $12,500 decision " + icon("right"), "terms", "outline") +
-    openBtn("View contracts " + icon("out"), "network", "outline") +
-    button("Download proof " + icon("file"), "data-export", "outline") +
-    link("Start a live round " + icon("right"), "live", "primary") +
-    openBtn("Local runner", "run", "text") +
+    link("Check the $12,500 grant " + icon("right"), "terms", "outline") +
+    openBtn("View Stellar contracts " + icon("out"), "network", "outline") +
+    button("Download activity " + icon("file"), "data-export", "outline") +
+    link("Run a review " + icon("right"), "live", "primary") +
+    openBtn("Run with Python", "run", "text") +
     '</div><div class="tabs">' +
     [
-      ["all", "All calls"],
-      ["tx", "Transactions"],
-      ["sim", "Rejected simulations"],
+      ["all", "All actions"],
+      ["tx", "Recorded"],
+      ["sim", "Blocked in tests"],
     ]
       .map(([k, t]) =>
         button(
@@ -473,12 +492,12 @@ function log() {
           '<span class="eventnum">' +
             num(entries().indexOf(e) + 1) +
             "</span><strong>" +
-            (e.label || setupNames[e.id]) +
+            activityTitle(e) +
             "</strong><span>" +
             nk(e.ledger) +
             "</span>" +
             tag(
-              e.tx ? "Confirmed" : "Refused · #" + e.code,
+              e.tx ? "Confirmed" : "Blocked · #" + e.code,
               e.tx ? "green" : "amber",
             ) +
             icon("more"),
@@ -512,23 +531,23 @@ function details(i, receipt) {
   );
   const owner = p.names[c.rank];
   const explanation = c.finalized
-    ? "The registry sealed this decision with two valid votes. The record authorizes no transfer."
+    ? "Two reviewers voted yes. NextSeat recorded their decision on Stellar. No money was sent."
     : c.pending
-      ? "The offer to " +
+      ? "NextSeat invited " +
         owner +
-        " is still open. The registry cannot record this grant."
+        " to review the grant. Until someone accepts, NextSeat cannot record a decision."
       : c.ready
-        ? "Two votes are present. The registry can seal the result from ledger " +
+        ? "Two reviewers voted yes. If both votes still count when Stellar reaches ledger " +
           nk(c.ready) +
-          " if the panel holds."
-        : "The panel needs two approvals before this decision can be recorded.";
+          ", NextSeat can record the decision."
+        : "Two reviewers must vote yes before NextSeat can record this grant.";
   const rows = events
     .map((x) =>
       openBtn(
         "<span>" +
           (x.i !== i
-            ? "Offer moved to " + p.names[x.states[i].rank]
-            : x.label) +
+            ? "NextSeat invited " + p.names[x.states[i].rank]
+            : activityTitle(x)) +
           "</span>" +
           icon("more"),
         x.id,
@@ -537,7 +556,7 @@ function details(i, receipt) {
     )
     .join("");
   show(
-    receipt ? "Applicant receipt" : "Proposal · " + num(i + 1),
+    receipt ? "Grant decision receipt" : "Proposal · " + num(i + 1),
     '<span class="stamp t' +
       i +
       '">' +
@@ -548,39 +567,44 @@ function details(i, receipt) {
       caseStatus(c, e) +
       "<p>" +
       explanation +
-      "</p><dl><dt>Seat 01</dt><dd>" +
+      "</p><dl><dt>" +
+      (c.pending
+        ? "Invited reviewer"
+        : c.rank
+          ? "Replacement reviewer"
+          : "Original reviewer") +
+      "</dt><dd>" +
       owner +
-      (c.pending ? " · offered" : "") +
       "</dd><dt>Approved by</dt><dd>" +
       (names(c) || "No one yet") +
-      "</dd><dt>Revision</dt><dd>" +
+      "</dd><dt>Reviewer list version</dt><dd>" +
       c.rev +
       "</dd><dt>As of ledger</dt><dd>" +
       nk(e.ledger) +
       "</dd></dl>" +
       (receipt
         ? button(
-            "Verify this award " + icon("yes"),
+            "Check on Stellar " + icon("yes"),
             'data-direct="' + i + '"',
             "primary",
           ) +
           '<div role="status" id="audit-status"></div>' +
           openBtn(
-            "Inspect award transaction " + icon("right"),
+            "View the recorded approval " + icon("right"),
             e.id,
             "outline",
           ) +
           button(
-            "Save receipt " + icon("file"),
+            "Download receipt " + icon("file"),
             'data-receipt="' + i + '"',
             "outline",
           )
         : "") +
       "<h3>Decision history</h3>" +
       rows +
-      addr("Motion · SHA-256 of grant name", c.motion) +
+      addr("Grant name fingerprint (SHA-256)", c.motion) +
       (receipt ? addr("Award registry", p.registry) : "") +
-      '<p class="hint">Each line opens its own transaction. A vote cast before a recusal stays in the history, even when it no longer counts.</p>',
+      '<p class="hint">Select an action to see its Stellar transaction. You can still see a vote after a reviewer leaves, but it no longer counts toward approval.</p>',
   );
 }
 function seat(i) {
@@ -590,37 +614,45 @@ function seat(i) {
     n = p.names[rank],
     waiting = !i && c.pending;
   show(
-    "Civic Archive · Seat " + num(i + 1),
+    "Civic Archive · Reviewer " + num(i + 1),
     label(
       i
-        ? "Fixed reviewer"
+        ? "Original reviewer"
         : waiting
-          ? "Pending alternate"
+          ? "Invited to replace Ari"
           : rank
-            ? "Seated alternate"
+            ? "Replacement reviewer"
             : "Original reviewer",
     ) +
       "<h2>" +
       n +
       "</h2>" +
       tag(
-        voter(c, i) ? "Signed" : waiting ? "Offer open" : "No vote",
+        voter(c, i)
+          ? "Voted yes"
+          : waiting
+            ? "Waiting for a reply"
+            : "Hasn’t voted",
         voter(c, i) ? "green" : "",
       ) +
       "<p>" +
       (waiting
         ? n +
-          " can accept or decline this offer before ledger " +
+          " can accept or decline the invitation before Stellar reaches ledger " +
           nk(c.deadline) +
-          ". A new vacancy may change the offer in the meantime."
+          ". If another grant needs a reviewer first, NextSeat may change who it invites."
         : (i
-            ? "This seat stays with " + n + " for the whole round. "
-            : "This is the replaceable seat. ") +
+            ? n + " stays on the review team for this grant. "
+            : c.finalized
+              ? n + " replaced Ari on this grant. The decision is final. "
+              : rank
+                ? n + " accepted the invitation to replace Ari. "
+                : "Ari works for Civic Archive, the group asking for funding. That’s why Ari needs to step aside. ") +
           (voter(c, i)
-            ? n + "’s approval counts toward the two required votes."
+            ? n + " voted yes. Two yes votes are needed."
             : n + " has not voted on Civic Archive.")) +
       "</p>" +
-      addr("Reviewer account", p.order[rank]) +
+      addr("Reviewer’s Stellar test account", p.order[rank]) +
       openBtn(
         "See the decision history " + icon("right"),
         "grant-0",
@@ -629,27 +661,27 @@ function seat(i) {
   );
 }
 const reasons = {
-  skip: "Flo wasn’t offered this seat. Only Dee could accept the offer at this point.",
+  skip: "NextSeat invited Dee. Flo cannot accept an invitation addressed to Dee.",
   stale:
-    "Ari submitted revision 0 after the seat had changed. The contract rejected the outdated request before counting any vote.",
+    "Ari tried to vote using the original reviewer list. The list had changed when Ari left, so that vote didn’t count.",
   "wrong-offer":
-    "Dee had an earlier offer. The current offer belongs to Eli, so even using the new revision does not let Dee accept.",
+    "NextSeat first invited Dee to review Civic Archive. When two more grants needed reviewers, it invited Eli instead. Only Eli can accept this invitation.",
   "blocked-record":
-    "Ari’s vote is gone and Dee hasn’t accepted. The registry asks the panel to seal this decision. The panel refuses while the seat is pending.",
+    "Only Bea’s vote counts. Dee hasn’t agreed to take Ari’s place yet. NextSeat needs a replacement and a second yes vote to approve this grant.",
   "no-quorum":
-    "Eli accepted the seat, but hasn’t voted yet. Bea’s approval alone cannot authorize the award.",
+    "Eli agreed to review the grant but hasn’t voted. Bea’s vote alone cannot approve it.",
   challenge:
-    "The threshold is met. The review window is still open, so the registry refuses to seal the result.",
+    "Eli can still report a conflict and step aside. NextSeat waits for Stellar to publish six batches of transactions, called ledgers. Then it checks that both votes still count before recording the decision.",
   replay:
-    "The registry already holds an award for Civic Archive. A second call cannot overwrite the first.",
+    "NextSeat had already recorded this grant. It blocked a second entry and kept the original decision.",
 };
 function inspect(e) {
-  const txt = e.label || setupNames[e.id],
+  const txt = activityTitle(e),
     reject = !e.tx;
   const c = e.states?.[e.i],
     related = { "blocked-record": "skip", stale: "wrong-offer" }[e.id];
   show(
-    reject ? "Refused · Testnet simulation" : "Signed Testnet transaction",
+    reject ? "Blocked during a test" : "Recorded on Stellar Testnet",
     tag(
       reject ? "Error #" + e.code + " · " + e.error : "Confirmed",
       reject ? "amber" : "green",
@@ -660,10 +692,10 @@ function inspect(e) {
       (reject
         ? "<p>" +
           reasons[e.id] +
-          '</p><p class="hint">Stellar Testnet simulated this call. It was never signed or sent for inclusion. The three panel states were unchanged on readback.</p>'
+          '</p><p class="hint">Stellar tested this action before anyone signed it. The test failed, so no transaction was sent. All three grants stayed unchanged.</p>'
         : "") +
       "<dl><dt>" +
-      (reject ? "Simulated at" : "Included at") +
+      (reject ? "Tested at" : "Recorded at") +
       "</dt><dd>Ledger " +
       nk(e.ledger) +
       "</dd>" +
@@ -674,11 +706,11 @@ function inspect(e) {
           (e.fn === "record" ? "registry" : "panel") +
           "." +
           e.fn +
-          "</code></dd><dt>Requested revision</dt><dd>" +
+          "</code></dd><dt>Reviewer list used</dt><dd>" +
           e.rev +
-          "</dd><dt>State revision</dt><dd>" +
+          "</dd><dt>Current list version</dt><dd>" +
           c.rev +
-          "</dd><dt>Valid votes</dt><dd>" +
+          "</dd><dt>Whose votes count</dt><dd>" +
           (names(c) || "None") +
           "</dd>" +
           (c.ready ? "<dt>Review ends</dt><dd>" + nk(c.ready) + "</dd>" : "")
@@ -688,8 +720,8 @@ function inspect(e) {
         ? related
           ? openBtn(
               (related === "skip"
-                ? "Try skipping Dee"
-                : "Try Dee’s old offer") +
+                ? "Why Flo couldn’t accept"
+                : "Why Dee’s invitation changed") +
                 " " +
                 icon("right"),
               related,
@@ -702,7 +734,7 @@ function inspect(e) {
           button(
             (checkedTx.has(e.tx)
               ? "Recheck this transaction"
-              : "Check with Stellar Horizon") +
+              : "Verify on Stellar") +
               " " +
               icon("right"),
             'data-verify="' + e.id + '"',
@@ -710,8 +742,8 @@ function inspect(e) {
           ) +
           '<p id="verify-result" role="status">' +
           (checkedTx.has(e.tx)
-            ? "Horizon matched this transaction and ledger."
-            : "Compare the hash, result and ledger with public Testnet data.") +
+            ? "The transaction matches Stellar’s public record."
+            : "Check the transaction ID, result and ledger against Stellar’s test network.") +
           "</p></div>") +
       (e.source ? addr(reject ? "Simulated source" : "Signer", e.source) : "") +
       '<a class="outside" target="_blank" rel="noopener" href="' +
@@ -725,9 +757,9 @@ function inspect(e) {
 }
 function network() {
   show(
-    "Replay contracts",
+    "How the demo works on Stellar",
     label("Stellar Testnet · protocol " + p.protocol) +
-      "<h2>Two contracts.<br>One decision.</h2><p>This panel controls who can vote. The award registry asks that exact panel to seal a grant before writing a receipt.</p>" +
+      "<h2>How does NextSeat check the vote?</h2><p>This demo runs on Stellar Testnet, a public network for testing with tokens that have no monetary value. Two programs, called smart contracts, check each decision.</p><p>The review panel contract tracks who can vote. The grant registry contract checks with that panel before it records a grant. It can record each grant only once.</p>" +
       ["panel", "registry"]
         .map(
           (k) =>
@@ -735,16 +767,16 @@ function network() {
             explorer(p[k], "Inspect " + k, "contract"),
         )
         .join("") +
-      "<h3>Replay source</h3><p>" +
-      (p === base ? "Bundled run" : "New local run") +
+      "<h3>Where the demo came from</h3><p>" +
+      (p === base ? "Recorded example" : "New local run") +
       " · ledgers " +
       nk(p.setup[0].ledger) +
       " – " +
       nk(p.steps.at(-1).ledger) +
-      ". All reviewers are disposable accounts. Testnet history can expire or reset.</p>" +
-      link("Operate a live round " + icon("right"), "live", "primary") +
-      link("All evidence " + icon("more"), "log", "outline") +
-      (p !== base ? button("Restore bundled run", "data-restore") : ""),
+      ". A ledger is a batch of transactions. The reviewers are fictional and use temporary accounts. Stellar can clear old test records.</p>" +
+      link("Run a review " + icon("right"), "live", "primary") +
+      link("Activity log " + icon("more"), "log", "outline") +
+      (p !== base ? button("Restore the original demo", "data-restore") : ""),
   );
 }
 function openDetail(k) {
@@ -756,21 +788,17 @@ function openDetail(k) {
   if (k === "about")
     return show(
       "About NextSeat",
-      label("How the replay works") +
-        "<h2>Follow the deciding vote.</h2><p>NextSeat gives grant applicants a record of who could decide their proposal after a conflict. You’re stepping through a completed Stellar Testnet round with example grants and reviewers.</p><h3>01 · Withdraw</h3><p>Only the first seat can change in this version. When its reviewer leaves, their vote disappears from that proposal alone.</p><h3>02 · Reassign</h3><p>Each alternate can cover one decision. The panel calculates the most seats it can fill, using eligibility set at deployment. It cannot verify an undisclosed conflict.</p><h3>03 · Record</h3><p>Two approvals and a six-ledger wait unlock an award record. No funds move. Replay controls never submit a transaction.</p>" +
-        link(
-          "Try your own assignments " + icon("right"),
-          "matches",
-          "outline",
-        ) +
-        openBtn("See the evidence behind it " + icon("out"), "research"),
+      label("Grant review demo") +
+        "<h2>How does NextSeat handle a conflict of interest?</h2><p>A grant committee decides which projects should get funding. If a reviewer works for a project asking for money, that reviewer has a conflict of interest and should step aside.</p><h3>Remove only the affected vote</h3><p>In this example, Ari works for Civic Archive. When Ari steps aside, NextSeat removes Ari’s vote on that grant. Bea’s vote still counts. Ari’s other reviews stay unchanged unless Ari steps aside from those too.</p><h3>Invite a replacement</h3><p>NextSeat picks someone the committee has already cleared to review the grant. Accepting an invitation gives the replacement a chance to vote. It does not count as a yes.</p><h3>Record who approved the grant</h3><p>Two of the three reviewers must vote yes. After a short wait to report conflicts, anyone can check the final decision on Stellar’s test network. No money moves.</p><h3>What this demo covers</h3><p>These are fictional reviewers in a recorded example. Only Ari’s position can change on each grant. Reviewers must report conflicts themselves. The demo buttons show what happened. They don’t send new votes.</p>" +
+        link("Choose replacements " + icon("right"), "matches", "outline") +
+        openBtn("See the research " + icon("out"), "research"),
     );
   if (k === "research")
     return show(
       "Research notes",
-      '<h2>Why these rules?</h2><p>The Zcash Foundation documented a grant committee vacancy. Its sixth-ranked candidate declined and the seventh accepted. NextSeat explores a separate question. What should happen to a vote that was already cast?</p><a class="outside" rel="noopener" target="_blank" href="https://zfnd.org/moving-forward-addressing-the-zomgs-seat-vacancy/">Read the foundation’s account ' +
+      '<h2>Why do reviewers need replacements?</h2><p>When a reviewer left a Zcash grant committee, the next candidate declined the invitation. The following candidate accepted. NextSeat also handles a more specific problem. If someone leaves after voting, which votes should count?</p><a class="outside" rel="noopener" target="_blank" href="https://zfnd.org/moving-forward-addressing-the-zomgs-seat-vacancy/">Read the foundation’s account ' +
         icon("out") +
-        "</a><h3>Testing every combination</h3><p>Nine eligibility switches give 512 grids. An independent enumerator checked every grid against the planner’s assignments. A centralized optimizer can achieve the same coverage. Here the registry can enforce the result across organizations.</p><h3>Limits</h3><p>Only open offers can move. An accepted assignment can reduce future coverage. These examples establish technical behavior. No real grant program or reviewer took part.</p>",
+        "</a><h3>Testing every combination</h3><p>With three grants and three replacements, there are nine possible pairings. We checked all 512 ways to allow or exclude those pairings. A separate program confirmed that NextSeat always found the largest possible number of replacements.</p><h3>Limits</h3><p>NextSeat can change an invitation until someone accepts. After that, the person stays assigned, even if another grant later needs them. We tested example grants ourselves. No grant committee has piloted NextSeat.</p>",
     );
   const e = entries().find((x) => x.id === k);
   if (e) inspect(e);
@@ -795,7 +823,7 @@ async function verify(btn) {
     e =
       by(btn.dataset.verify) ||
       p.setup.find((x) => x.id === btn.dataset.verify);
-  result.textContent = "Checking the public ledger…";
+  result.textContent = "Looking up this transaction on Stellar…";
   btn.disabled = true;
   try {
     const data = await json(
@@ -807,15 +835,15 @@ async function verify(btn) {
       Number(data.ledger) !== e.ledger
     ) {
       result.textContent =
-        "Mismatch. The public record disagrees with the saved receipt.";
+        "The saved receipt differs from Stellar’s public record.";
       return;
     }
     checkedTx.add(e.tx);
     result.textContent =
-      "Verified by Horizon · successful at ledger " + nk(e.ledger) + ".";
+      "Stellar confirmed this transaction in ledger " + nk(e.ledger) + ".";
   } catch (err) {
     result.textContent =
-      "Couldn’t confirm with Horizon. Check your connection or use the offline verifier. Testnet history may have expired.";
+      "We couldn’t reach this record. Check your connection and try again. Older test records may have expired.";
   } finally {
     btn.disabled = false;
   }
@@ -826,7 +854,7 @@ async function match(btn) {
     preview = p.preview,
     local = assignment(masks, true).best;
   btn.disabled = true;
-  target.textContent = "Simulating panel.plan on Stellar Testnet…";
+  target.textContent = "Asking Stellar to check the replacement list…";
   try {
     const body = Uint8Array.from(atob(preview.xdr), (c) => c.charCodeAt(0)),
       u = new DataView(body.buffer);
@@ -857,16 +885,20 @@ async function match(btn) {
     if (version !== matchId) return;
     target.textContent = matchMessage =
       remote.join() === local.join()
-        ? "Testnet simulation matched · ledger " +
+        ? "Stellar returned the same reviewers at ledger " +
           nk(data.result.latestLedger) +
           " · " +
-          remote.map((i) => p.names[3 + i] || "Vacant").join(" / ") +
-          ". No transaction sent."
-        : "Mismatch. The deployed panel returned a different assignment.";
+          remote
+            .map(
+              (i, j) => p.grants[j] + " — " + (p.names[3 + i] || "No reviewer"),
+            )
+            .join(", ") +
+          ". No invitations were sent."
+        : "Stellar suggested different reviewers. Check your choices and try again.";
   } catch {
     if (version === matchId)
       target.textContent = matchMessage =
-        "No live result. The local preview still works. Check connectivity or start a fresh round if Testnet has reset.";
+        "We couldn’t verify these names on Stellar. You can still try different combinations here. Check your connection and retry.";
   } finally {
     btn.disabled = false;
   }
@@ -877,16 +909,12 @@ async function match(btn) {
 
 function auditForm(i) {
   show(
-    "Check a saved receipt",
-    "<h2>Does the receipt hold up?</h2><p>Choose a NextSeat receipt from this round. The comparison stays on your device. Only the public award query and transaction ID go to Stellar.</p>" +
-      '<label class="pick">Choose receipt · JSON<input id="receipt-file" type="file" accept=".json,application/json"></label>' +
-      '<p class="hint">Or use a sample from this round</p>' +
+    "Check a demo receipt",
+    "<h2>Does this receipt match the vote?</h2><p>Select a receipt you downloaded from Grant decisions. The file stays on your device. NextSeat looks up the original decision on Stellar and compares the two.</p>" +
+      '<label class="pick">Choose a receipt file (JSON)<input id="receipt-file" type="file" accept=".json,application/json"></label>' +
+      '<p class="hint">Or compare two examples. Eli and Bea approved Civic Archive. The edited copy replaces Eli with Ari.</p>' +
       button("Original receipt", 'data-sample="' + i + '"', "outline") +
-      button(
-        "Copy with Ari’s name restored",
-        'data-edited="' + i + '"',
-        "outline",
-      ) +
+      button("Edited copy with Ari", 'data-edited="' + i + '"', "outline") +
       '<div id="audit-status" role="status"></div>',
   );
 }
@@ -906,7 +934,7 @@ async function audit(object, element, proof = p) {
     object.network !== proof.network
   ) {
     result(
-      "This file does not identify a grant in the current Testnet round. Check the grant name and contract IDs.",
+      "This receipt is from a different review or is missing details. Choose a receipt from Grant decisions. To check a decision from your own review, open Check a grant.",
       "bad",
     );
     return;
@@ -915,14 +943,14 @@ async function audit(object, element, proof = p) {
     e = expected.record;
   const valid = same(object, expected);
   const mismatch = !same(object.award, expected.award)
-    ? "award state"
+    ? "recorded decision"
     : !same(object.record, e)
       ? "transaction details"
       : "reviewer list or file structure";
   result(
     valid
-      ? "Saved fields match. Reading the live registry…"
-      : "The " + mismatch + " differs. Checking the original on Stellar…",
+      ? "The receipt matches the saved example. Checking Stellar now…"
+      : "The file differs from the example. Checking the original on Stellar…",
   );
   try {
     const query = proof.preview.awards[i];
@@ -947,14 +975,14 @@ async function audit(object, element, proof = p) {
       Number(horizon.ledger) !== e.ledger
     ) {
       result(
-        "The live result differs from the current round. Do not rely on this receipt.",
+        "The decision on Stellar differs from the example. Do not rely on this receipt.",
         "bad",
       );
       return;
     }
     checkedTx.add(e.tx);
     const status = valid
-      ? "Verified on Stellar Testnet."
+      ? "This receipt matches the decision on Stellar’s test network."
       : "Mismatch in " +
         mismatch +
         ". This copy does not match the recorded decision.";
@@ -966,17 +994,19 @@ async function audit(object, element, proof = p) {
         names(expected.award) +
         " · revision " +
         expected.award.rev +
-        ". Award at ledger " +
+        ". Decision recorded in ledger " +
         nk(e.ledger) +
-        ". Registry checked at " +
+        ". Checked at ledger " +
         nk(data.result.latestLedger) +
         ".",
       valid ? "ok" : "bad",
     );
   } catch {
     result(
-      (valid ? "Local fields match." : "Mismatch in " + mismatch + ".") +
-        " Live confirmation unavailable. Check connectivity or Testnet retention.",
+      (valid
+        ? "This receipt matches the saved example."
+        : "Mismatch in " + mismatch + ".") +
+        " We couldn’t check Stellar. Try again when connected. Older test records may have expired.",
       valid ? "" : "bad",
     );
   }
@@ -1021,10 +1051,10 @@ function runView() {
   const busy = server.phase === "working",
     done = server.phase === "done";
   show(
-    "New Testnet run",
-    "<h2>Start a fresh round.</h2><p>The local runner creates disposable accounts, publishes two contracts and repeats this example on public Stellar Testnet. Allow several minutes. Only free Testnet assets are used.</p>" +
+    "Run with Python",
+    "<h2>Repeat the recorded demo.</h2><p>The Python app on your computer creates temporary accounts and repeats this example on Stellar’s public test network. This takes a few minutes and uses free test tokens.</p>" +
       (!server.enabled
-        ? "<h3>Enable local signing</h3><p>From the project folder, run these commands in a terminal. Open the local address printed by the server, then choose Evidence → New Testnet run.</p><pre>python -m pip install -r stellar/requirements.txt\npython serve.py --enable-testnet</pre><p>The portable replay can check live results without signing access.</p>"
+        ? "<h3>Enable local signing</h3><p>From the project folder, run these commands in a terminal. Open the local address printed by the server, then choose Activity log → Run with Python.</p><pre>python -m pip install -r stellar/requirements.txt\npython serve.py --enable-testnet</pre><p>You can also choose Run a review in the menu to start a review directly in your browser.</p>"
         : '<div id="live">' +
           (busy
             ? progress()
@@ -1070,7 +1100,7 @@ async function refresh() {
     }
     if (server.phase === "working") pollTimer = setTimeout(refresh, 3000);
     if (old === "working" && server.phase === "done")
-      toast("Fresh round complete. Open it from Evidence.");
+      toast("Review complete. Open it from the Activity log.");
   } catch {
     if (server.phase === "working") {
       if ($("#live")) $("#live").textContent = "Waiting for the local server…";
@@ -1088,7 +1118,9 @@ function loadRun(proof) {
   location.hash = "room";
   route();
   toast(
-    p === base ? "Bundled round restored" : "Your new Testnet round is loaded",
+    p === base
+      ? "Original example restored"
+      : "Your new Testnet round is loaded",
   );
 }
 function route() {

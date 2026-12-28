@@ -3,11 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NextSeat — Grant review on Stellar</title>
+    <title>
+      NextSeat — Replace grant reviewers without restarting the vote
+    </title>
     <meta
       name="description"
-      content="When a grant reviewer steps away, follow the replacement, the votes and the final decision on Stellar Testnet."
+      content="NextSeat helps grant committees replace a reviewer who has a conflict of interest, keep the other votes and verify who approved each grant."
     />
+    <meta
+      property="og:title"
+      content="NextSeat — Replace a reviewer. Keep the other votes."
+    />
+    <meta
+      property="og:description"
+      content="See how a grant committee can replace a reviewer with a conflict of interest and check who approved the grant."
+    />
+    <meta
+      property="og:image"
+      content="https://prodiggyy.github.io/NextSeat/auditorium.jpg"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0c0b0a" />
     <link rel="icon" href="mark.svg" type="image/svg+xml" />
     <link
@@ -57,27 +73,27 @@
         >
         <div class="mast-links">
           <button data-open="network" class="net">Stellar Testnet</button
-          ><a href="#live" class="start">Live round <span>↗</span></a>
+          ><a href="#live" class="start">Run a review <span>↗</span></a>
         </div>
       </div>
     </header>
     <main id="main" class="shell" tabindex="-1">
-      <p>Loading the recorded round…</p>
-      <noscript>This replay needs JavaScript enabled.</noscript>
+      <p>Loading the grant review demo…</p>
+      <noscript>Turn on JavaScript to see the grant review demo.</noscript>
     </main>
     <footer class="shell">
       <span><img src="mark.svg" width="21" height="21" alt="" /> NextSeat</span>
       <p>
-        Testnet only · No money moves ·
+        Stellar’s test network · No grant money moves ·
         <a
           href="https://github.com/Prodiggyy/NextSeat"
           target="_blank"
           rel="noopener"
-          >Source ↗</a
+          >Source code ↗</a
         >
       </p>
       <button class="text" data-open="about">
-        About this round <span>↗</span>
+        How NextSeat works <span>↗</span>
       </button>
     </footer>
     <dialog id="drawer" aria-labelledby="detail">
@@ -93,9 +109,11 @@
           <span aria-hidden="true">×</span> Close
         </button>
         <nav aria-label="Primary">
-          <a href="#room">Panel room</a><a href="#live">Live round</a
-          ><a href="#terms">The $1 test</a> <a href="#matches">Matching lab</a
-          ><a href="#registry">Award registry</a><a href="#log">Evidence</a>
+          <a href="#room">Grant review demo</a><a href="#live">Run a review</a
+          ><a href="#terms">Check a grant</a>
+          <a href="#matches">Choose replacements</a
+          ><a href="#registry">Grant decisions</a
+          ><a href="#log">Activity log</a>
         </nav>
         <div class="extras">
           <button data-open="about">How it works ↗</button>
@@ -104,7 +122,7 @@
             href="https://prodiggyy.github.io/NextSeat/NextSeat.mp4"
             target="_blank"
             rel="noopener"
-            >Watch the film ↗</a
+            >Watch the 50-second demo ↗</a
           >
           <a
             href="https://github.com/Prodiggyy/NextSeat"
@@ -119,31 +137,3 @@
     <div class="sr" id="announce" aria-live="polite"></div>
   </body>
 </html>
-<meta
-  property="og:title"
-  content="NextSeat · The deciding vote just walked out."
-/>
-<meta
-  property="og:description"
-  content="A grant reviewer steps aside. Find a replacement, see whose vote survives and check the final decision on Stellar."
-/>
-<meta
-  property="og:image"
-  content="https://prodiggyy.github.io/NextSeat/auditorium.jpg"
-/>
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta
-  property="og:title"
-  content="NextSeat · The deciding vote just walked out."
-/>
-<meta
-  property="og:description"
-  content="A grant reviewer steps aside. Find a replacement, see whose vote survives and check the final decision on Stellar."
-/>
-<meta
-  property="og:image"
-  content="https://prodiggyy.github.io/NextSeat/auditorium.jpg"
-/>
-<meta property="og:type" content="website" />
-<meta name="twitter:card" content="summary_large_image" />

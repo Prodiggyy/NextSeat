@@ -72,11 +72,11 @@ function createTestnet(S, release, fetchImpl = fetch) {
         packet.round === "Open Works 01" &&
         [0, 1, 2].includes(packet.index) &&
         p,
-      "Choose a NextSeat v2 proposal.",
+      "Choose a NextSeat V2 proposal from this review.",
     );
     ensure(
       goodText(packet.title, 60) && goodText(packet.scope, 260),
-      "Use a title and a clear scope, without line breaks.",
+      "Enter a title of up to 60 characters and a description of up to 260. Use one line each.",
     );
     ensure(
       Number.isSafeInteger(packet.version) &&
@@ -85,7 +85,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
         Number.isSafeInteger(packet.budgetUSD) &&
         packet.budgetUSD > 0 &&
         packet.budgetUSD <= 999999999,
-      "Enter a positive budget in whole dollars and version from 1 to 999.",
+      "Use whole numbers. Enter $1 to $999,999,999 and a version from 1 to 999.",
     );
     ensure(
       p.threshold === 2 &&
@@ -98,7 +98,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
         Array.isArray(p.masks) &&
         p.masks.length === 3 &&
         p.masks.every((m) => Number.isInteger(m) && m >= 0 && m <= 7),
-      "Unexpected panel rules or reviewer list.",
+      "Check the rules and reviewer addresses against the original invitation.",
     );
     ensure(
       equal(
@@ -111,7 +111,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
           masks: p.masks,
         }),
       ),
-      "Unexpected proposal fields.",
+      "The proposal format has changed. Use the original NextSeat file.",
     );
   }
   async function request(url, opts = {}, timeout = 22000) {
@@ -141,7 +141,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
     });
     ensure(
       r.result,
-      "The Testnet RPC could not complete " + method + ". Please retry.",
+      "Stellar Testnet couldn’t complete " + method + ". Please retry.",
     );
     return r.result;
   }
@@ -167,7 +167,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
     ensure(
       [panel, registry].every((c) => S.StrKey.isValidContract(c)) &&
         panel !== registry,
-      "Specify the two Testnet contract addresses.",
+      "Use two different Testnet addresses, one for the panel and one for the registry.",
     );
     const keys = [panel, registry].map((id) =>
       new S.Contract(id).getFootprint().toXDR("base64"),
@@ -177,7 +177,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
       const row = r.entries.find((entry) => entry.key === key);
       ensure(
         row,
-        "Contract unavailable on Testnet. Its storage may have expired or the network may have reset.",
+        "Contract unavailable. Check both addresses. The data may have expired or Testnet may have reset.",
       );
       const data = S.xdr.LedgerEntryData.fromXDR(row.xdr, "base64").value;
       const instance = data.val.value;
@@ -187,7 +187,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
           instance.executable.type === "contractExecutableWasm" &&
           hex(instance.executable.value.value) ===
             release[i ? "registry" : "panel"],
-        "Contract address or code differs from the reviewed release.",
+        "The contract address or code differs from this release. Check the original invitation before voting.",
       );
       return Object.fromEntries(
         (instance.storage || []).map((x) => [
@@ -196,7 +196,10 @@ function createTestnet(S, release, fetchImpl = fetch) {
         ]),
       );
     });
-    ensure(b.panel === panel, "This registry points to a different panel.");
+    ensure(
+      b.panel === panel,
+      "This registry belongs to another panel. Check both addresses.",
+    );
     const clean = (c) => ({ ...c, motion: hex(c.motion) });
     const config = a.round.config;
     return {
@@ -215,7 +218,10 @@ function createTestnet(S, release, fetchImpl = fetch) {
   }
   async function inspect(bundle) {
     const { panel, registry, packets } = bundle;
-    ensure(packets?.length === 3, "Three proposals are required.");
+    ensure(
+      packets?.length === 3,
+      "Use the original file with all three proposals.",
+    );
     const r = await getInstances(panel, registry);
     packets.forEach((item, i) => {
       checkPacket(item);
@@ -223,16 +229,18 @@ function createTestnet(S, release, fetchImpl = fetch) {
         item.index === i &&
           r.motions[i] === digest(item) &&
           r.states[i].motion === r.motions[i],
-        "The proposal details do not match grant " + (i + 1) + " on Stellar.",
+        "The proposal details do not match grant " +
+          (i + 1) +
+          " on Stellar. Use the original proposal file.",
       );
       ensure(
         equal(r.policy, item.policy),
-        "The on-chain rules differ from this proposal.",
+        "The rules differ from those on Stellar. Check the organizer’s original file.",
       );
       if (r.awards[i])
         ensure(
           equal(r.awards[i], r.states[i]) && r.awards[i].finalized,
-          "The registry and the panel disagree.",
+          "The registry and panel disagree. Check the latest decision before continuing.",
         );
     });
     return r;
@@ -250,7 +258,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
       tx.source === signer.publicKey() &&
         tx.networkPassphrase === pass &&
         BigInt(tx.fee) < 100000000n,
-      "Unexpected Testnet signing request.",
+      "The account, network or test fee is unexpected. Nothing was signed.",
     );
     tx.sign(signer);
     const hash = hex(tx.hash()),
@@ -258,7 +266,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
     const res = await rpc("sendTransaction", { transaction: payload });
     ensure(
       res.hash === hash && ["PENDING", "DUPLICATE"].includes(res.status),
-      "Testnet did not accept the transaction. Refresh the ledger before trying again.",
+      "Testnet didn’t accept this transaction. Check for updates before retrying.",
     );
     for (let n = 0; n < 60; n++) {
       await wait(1500);
@@ -268,21 +276,30 @@ function createTestnet(S, release, fetchImpl = fetch) {
         row.status === "SUCCESS" &&
           row.txHash === hash &&
           row.envelopeXdr === payload,
-        "The transaction did not succeed on Testnet. Refresh and check the current state.",
+        "We couldn’t confirm this transaction. Check for updates before trying again.",
       );
       return { tx: hash, ledger: row.ledger };
     }
-    throw Error("Testnet is slow. Check " + hash + " before trying again.");
+    throw Error(
+      "Confirmation is taking longer than expected. Check transaction " +
+        hash +
+        " before trying again.",
+    );
   }
   async function invoke(signer, op) {
     const acc = await account(signer.publicKey());
-    ensure(acc, "This reviewer account is not funded in this round.");
+    ensure(
+      acc,
+      "This account has no Testnet balance. Check that you joined the right review.",
+    );
     const raw = build(acc, [op]),
       sim = await rpc("simulateTransaction", { transaction: raw.toXDR() });
     if (sim.error) {
       const match = sim.error.match(/Error\(Contract,\s*#(\d+)\)/);
       if (match) return { code: +match[1], tx: null, ledger: sim.latestLedger };
-      throw Error("Testnet preflight failed. Check the round and try again.");
+      throw Error(
+        "Testnet couldn’t simulate this action. Check for updates and try again.",
+      );
     }
     const val = S.scValToNative(V.fromXDR(sim.results[0].xdr, "base64"));
     const signed = await publish(
@@ -297,11 +314,11 @@ function createTestnet(S, release, fetchImpl = fetch) {
     if (external) {
       ensure(
         S.StrKey.isValidEd25519PublicKey(external),
-        "Use a fresh Testnet reviewer address from the reviewer tab.",
+        "Paste Bea’s public address from the reviewer tab. It starts with G.",
       );
       ensure(
         !(await account(external)),
-        "That address already has an account. Generate a fresh reviewer address for this round.",
+        "That address is already in use. Open a new reviewer tab for Bea.",
       );
       signers[1] = null;
     }
@@ -316,12 +333,15 @@ function createTestnet(S, release, fetchImpl = fetch) {
     packets.forEach(checkPacket);
     ensure(
       new Set(packets.map((x) => x.title)).size === 3,
-      "Use distinct grant titles.",
+      "Choose a title other than Signal Garden or Open Atlas.",
     );
     const setup = [];
-    onStatus("Funding the Testnet organizer", 1);
+    onStatus("Getting free test tokens for the organizer…", 1);
     const network = await rpc("getNetwork", {});
-    ensure(network.passphrase === pass, "Unexpected network.");
+    ensure(
+      network.passphrase === pass,
+      "Setup stopped because the network is not Stellar Testnet.",
+    );
     await request(
       "https://friendbot.stellar.org/?addr=" + admin.publicKey(),
       {},
@@ -332,8 +352,14 @@ function createTestnet(S, release, fetchImpl = fetch) {
       funded = await account(admin.publicKey());
       if (!funded) await wait(1400);
     }
-    ensure(funded, "Friendbot funding is still pending. Try again later.");
-    onStatus("Creating six reviewer accounts", 2);
+    ensure(
+      funded,
+      "Stellar’s free test tokens haven’t arrived yet. Try starting again later.",
+    );
+    onStatus(
+      "Creating accounts for three reviewers and three replacements…",
+      2,
+    );
     setup.push({
       label: "Reviewer accounts",
       ...(await publish(
@@ -349,20 +375,20 @@ function createTestnet(S, release, fetchImpl = fetch) {
     async function deploy(role, args) {
       onStatus(
         role === "panel"
-          ? "Deploying your panel"
-          : "Binding the award registry",
+          ? "Saving your panel and voting rules on Testnet…"
+          : "Creating a registry for this panel’s decisions…",
         role === "panel" ? 3 : 4,
       );
       const wasm = Uint8Array.from(atob(wasms[role]), (x) => x.charCodeAt(0));
       ensure(
         hex(S.hash(wasm)) === release[role],
-        "Bundled contract does not match the reviewed release.",
+        "The contract code doesn’t match this release. Setup stopped before upload.",
       );
       const op = S.Operation.uploadContractWasm({ wasm });
       const upload = await invoke(admin, op);
       ensure(
         upload.tx && hex(upload.val) === release[role],
-        "Contract upload failed.",
+        "Testnet couldn’t upload the contract. Start a new review.",
       );
       setup.push({
         label: role + " code",
@@ -377,7 +403,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
       const result = await invoke(admin, create);
       ensure(
         result.tx && S.StrKey.isValidContract(result.val),
-        "Contract deployment failed.",
+        "Testnet couldn’t create the contract. Start a new review.",
       );
       setup.push({
         label: role + " instance",
@@ -395,7 +421,7 @@ function createTestnet(S, release, fetchImpl = fetch) {
     ]);
     const registry = await deploy("registry", [address(panel)]),
       bundle = { panel, registry, packets };
-    onStatus("Reading the deployed rules", 5);
+    onStatus("Checking the public record against your grant terms…", 5);
     const state = await inspect(bundle);
     return { bundle, admin, signers, setup, state };
   }
@@ -404,20 +430,20 @@ function createTestnet(S, release, fetchImpl = fetch) {
     ensure(
       ["approve", "accept", "leave", "timeout", "record"].includes(fn) &&
         [0, 1, 2].includes(i),
-      "Unknown panel action.",
+      "Choose an available action for this grant.",
     );
     const s = await inspect(bundle),
       c = s.states[i];
     ensure(
       c.rev === revision,
-      "The seat changed. Read the new offer before signing.",
+      "The seat changed. Check who holds it before signing.",
     );
     const signer = fn === "record" || fn === "timeout" ? admin : signers[rank];
-    ensure(signer, "This seat signs from its own reviewer tab.");
+    ensure(signer, "Use the reviewer tab to sign for this seat.");
     if (fn !== "record" && fn !== "timeout")
       ensure(
         s.policy.order[rank] === signer.publicKey(),
-        "This address cannot act for the selected seat.",
+        "This account cannot act for that reviewer. Check the active seat.",
       );
     const args = [U(i)];
     if (fn !== "record") args.push(U(fn === "timeout" ? c.rank : rank));
