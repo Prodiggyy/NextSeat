@@ -1,59 +1,156 @@
 1
-00:00:00,000 --> 00:00:05,500
-A fictional panel inspired by the
-Stellar Community Fund.
+00:00:00,000 --> 00:00:02,950
+If I add just one dollar to an approved grant,
 
 2
-00:00:05,500 --> 00:00:08,500
-Civic Archive requests $12,500.
+00:00:02,950 --> 00:00:05,850
+will the money still go through?
 
 3
-00:00:08,500 --> 00:00:11,500
-Digitize 200 public records.
-Publish an open index.
+00:00:05,900 --> 00:00:07,000
+Let’s find out.
 
 4
-00:00:11,500 --> 00:00:16,500
-Two of three reviewers must vote yes.
-Ari and Bea both do.
+00:00:07,000 --> 00:00:09,620
+I’ll start a new review in NextSeat.
 
 5
-00:00:16,500 --> 00:00:22,500
-Ari works for Civic Archive and steps
-aside. Only Bea’s vote still counts.
+00:00:09,620 --> 00:00:12,780
+Civic Archive wants $12,500
 
 6
-00:00:22,500 --> 00:00:25,500
-Dee accepts the seat. Bea’s vote stays.
+00:00:12,780 --> 00:00:15,990
+to digitize 200 public records.
 
 7
-00:00:25,500 --> 00:00:28,500
-Dee casts a new yes vote.
+00:00:16,000 --> 00:00:19,930
+I’ll require two yes votes from three reviewers.
 
 8
-00:00:28,500 --> 00:00:31,500
-Reviewers can still flag a conflict.
+00:00:20,000 --> 00:00:22,220
+We’re on Stellar Testnet.
 
 9
-00:00:31,500 --> 00:00:34,500
-The panel records approval on Stellar.
+00:00:22,220 --> 00:00:24,390
+I’m playing each role.
 
 10
-00:00:34,500 --> 00:00:38,000
-The sponsor contract checks the
-$12,500 budget.
+00:00:24,450 --> 00:00:26,000
+Ari votes yes.
 
 11
-00:00:38,000 --> 00:00:42,500
-In a simulation, it rejects a copy
-asking for $12,501.
+00:00:26,000 --> 00:00:27,350
+Bea votes yes.
 
 12
-00:00:42,500 --> 00:00:47,000
-On the original terms, the sponsor
-releases 1 test XLM for milestone one.
+00:00:27,350 --> 00:00:28,440
+That’s enough.
 
 13
-00:00:47,000 --> 00:00:50,000
-No dollars or real money moved.
+00:00:28,450 --> 00:00:30,550
+But Ari works for Civic Archive.
+
+14
+00:00:30,550 --> 00:00:33,200
+Watch what happens when Ari steps aside.
+
+15
+00:00:33,200 --> 00:00:35,200
+We lose one vote.
+
+16
+00:00:35,200 --> 00:00:38,340
+The other approval still counts.
+
+17
+00:00:38,520 --> 00:00:41,100
+Dee takes the empty seat.
+
+18
+00:00:41,100 --> 00:00:42,600
+Look at the count.
+
+19
+00:00:42,600 --> 00:00:44,120
+Still one.
+
+20
+00:00:44,120 --> 00:00:46,560
+Dee has to vote independently.
+
+21
+00:00:46,560 --> 00:00:49,170
+Now we have two approvals.
+
+22
+00:00:49,300 --> 00:00:51,620
+Once the review period ends,
+
+23
+00:00:51,620 --> 00:00:54,160
+I record the decision on Stellar.
+
+24
+00:00:54,210 --> 00:00:58,300
+A separate contract checks the proposal for the sponsor.
+
+25
+00:00:58,650 --> 00:01:00,000
+Here’s the test.
+
+26
+00:01:00,050 --> 00:01:02,350
+Same votes, same project.
+
+27
+00:01:02,360 --> 00:01:04,540
+I add one dollar.
+
+28
+00:01:04,550 --> 00:01:06,250
+Refused.
+
+29
+00:01:06,280 --> 00:01:10,060
+In this simulation, the sponsor catches the extra dollar.
+
+30
+00:01:10,120 --> 00:01:12,780
+Now I use the approved budget.
+
+31
+00:01:12,780 --> 00:01:14,350
+One test token goes through.
+
+32
+00:01:14,350 --> 00:01:16,390
+No real money changes hands.
+
+33
+00:01:16,590 --> 00:01:19,450
+What if I try to pay twice?
+
+34
+00:01:19,680 --> 00:01:21,250
+Blocked again.
+
+35
+00:01:21,330 --> 00:01:22,740
+Here’s the receipt.
+
+36
+00:01:22,850 --> 00:01:27,550
+You can check the votes and the transfer yourself on Stellar.
+
+37
+00:01:27,760 --> 00:01:29,120
+Open NextSeat,
+
+38
+00:01:29,120 --> 00:01:31,350
+change the budget by one dollar,
+
+39
+00:01:31,350 --> 00:01:34,950
+and see exactly where the approval stops.
 

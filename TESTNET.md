@@ -1,5 +1,7 @@
 # NextSeat on Stellar Testnet
 
+The [narrated video](https://prodiggyy.github.io/NextSeat/watch.html) shows a separate run of the same fictional proposal. [Verify the filmed decision](demo/README.md) or [open all 12 filmed transactions and two simulations](examples/film/activity.json). The replay and film have different contract addresses.
+
 The [current demo](https://prodiggyy.github.io/NextSeat/#room) replays our first V3 run. Both runs used temporary accounts we operated. The application supports a separate reviewer device. The published exercises used a separate signing key through the same automated test process. There was no outside pilot.
 
 ## V3 approved · Civic Archive

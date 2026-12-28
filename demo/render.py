@@ -380,7 +380,7 @@ assert all(len(s.splitlines()) <= 2 and max(map(len, s.splitlines())) <= 42
 def captions():
     def stamp(t):
         return f"00:00:{int(t):02},{round(t*1000)%1000:03}"
-    path = HERE / "NextSeat.srt"
+    path = HERE / "Story.srt"
     path.write_text("".join(f"{i+1}\n{stamp(a)} --> {stamp(b)}\n{s}\n\n"
                             for i, (a, b, s) in enumerate(CAPTIONS)), encoding="utf-8")
     return path
@@ -396,7 +396,7 @@ def preview(path):
 
 
 def render():
-    destination = HERE / "NextSeat.mp4"
+    destination = HERE / "Story.mp4"
     cmd = [ff.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", str(captions()), "-map", "0:v:0", "-map", "1:s:0", "-an",

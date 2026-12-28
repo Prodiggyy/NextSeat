@@ -2,6 +2,8 @@
 
 **Replace a grant reviewer without restarting the vote.**
 
+[Watch the 95-second walkthrough](https://prodiggyy.github.io/NextSeat/watch.html) · [Inspect the filmed review](demo/README.md)
+
 When a reviewer reports a conflict of interest, NextSeat removes that person's vote and offers the seat to a backup. A separate sponsor contract checks the exact proposal and the panel's final decision before releasing one test token.
 
 [Try the replay](https://prodiggyy.github.io/NextSeat/#room) · [Change the amount by $1](https://prodiggyy.github.io/NextSeat/#terms) · [Run your own review](https://prodiggyy.github.io/NextSeat/#live) · [See the receipt](https://prodiggyy.github.io/NextSeat/#proof)
