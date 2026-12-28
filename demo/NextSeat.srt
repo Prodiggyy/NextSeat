@@ -1,57 +1,56 @@
 1
 00:00:00,000 --> 00:00:05,500
-Ari and Bea approved Civic Archive.
-Who gets Ari’s vote if Ari leaves?
+Ari and Bea voted to fund Civic Archive.
+Can Ari’s vote count if Ari works there?
 
 2
 00:00:05,500 --> 00:00:08,550
-Ari steps away from Civic Archive.
-Only Bea’s approval remains.
+Ari steps aside. Only Bea’s vote counts.
 
 3
 00:00:08,550 --> 00:00:11,500
-Ari’s vote on Signal Garden still counts.
-A simulated registration is blocked.
+Two votes needed. NextSeat invites Dee.
 
 4
 00:00:11,500 --> 00:00:15,000
-Two more seats open. If Dee takes the first,
-both remaining grants need Flo.
+Two more seats open.
+If Dee says yes, both need Flo.
 
 5
 00:00:15,000 --> 00:00:19,500
-Each backup can cover one grant.
-NextSeat offers the seats to Eli, Dee and Flo.
+One grant per replacement.
+Inviting Eli frees Dee and Flo.
 
 6
 00:00:19,500 --> 00:00:25,000
-Eli accepts the seat. Bea still has the only vote.
-A simulated registration fails.
+Eli accepts the seat. Ari’s vote is gone.
+Only Bea has voted yes so far.
 
 7
 00:00:25,000 --> 00:00:28,500
-Eli approves. The registry waits six ledgers.
+Eli votes yes. There’s still time
+to report a conflict.
 
 8
 00:00:28,500 --> 00:00:32,000
-An early attempt to record the award
-is rejected in simulation.
+A test confirms it’s too early
+to record the decision.
 
 9
 00:00:32,000 --> 00:00:38,500
-The registry checks the panel contract directly.
-It records Civic Archive at ledger 6,462,181.
+NextSeat checks Bea’s and Eli’s votes.
+Anyone can verify the decision on Stellar.
 
 10
 00:00:38,500 --> 00:00:41,500
-A simulated second registration is refused.
+NextSeat blocks a duplicate in a test.
 
 11
 00:00:41,500 --> 00:00:44,500
-All three grants have one award each.
+Each grant has one final decision.
 
 12
 00:00:44,500 --> 00:00:50,000
-Inspect the 22 signed Testnet transactions
-and seven rejected simulations in Evidence.
+The Activity log shows 22 Testnet actions
+and 7 blocked attempts in simulations.
 

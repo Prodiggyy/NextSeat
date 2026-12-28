@@ -24,18 +24,18 @@ const studio = (function () {
   const input = (name, title, value, size, extra = "") =>
     `<label>${title}<input name="${name}" value="${escape(value)}" maxlength="${size}" ${extra} required></label>`;
   const errors = {
-    3: "This request uses an old seat revision.",
-    4: "That seat belongs to a different reviewer.",
-    6: "The offer has expired.",
-    7: "The deadline hasn’t passed.",
-    8: "The replacement hasn’t accepted.",
-    9: "A reviewer is missing.",
-    10: "The proposal terms do not match.",
-    11: "That approval already counts.",
-    12: "The second approval is missing.",
-    13: "The review period is still open.",
+    3: "The seat changed. Check who holds it before trying again.",
+    4: "Choose the reviewer who now holds this seat.",
+    6: "The offer expired. Close it to look for another reviewer.",
+    7: "The reviewer still has time to accept or decline.",
+    8: "The replacement must accept the seat first.",
+    9: "The seat is empty. A replacement must join before you can record the decision.",
+    10: "The terms changed. Record the amount the reviewers approved.",
+    11: "This reviewer’s approval already counts.",
+    12: "Two reviewers must approve this grant.",
+    13: "Wait until the review period ends, then record the decision.",
     14: "This decision is final.",
-    15: "The registry already holds this award.",
+    15: "This decision is already on record. Download it to keep a copy.",
   };
   const money = (n) => usd(n) + " USD";
   const ctrl = (txt, act, cls = "text", attrs = "") =>
@@ -44,7 +44,7 @@ const studio = (function () {
   const protect = (msg) =>
     msg instanceof Error && msg.message
       ? escape(msg.message).slice(0, 250)
-      : "Testnet did not respond. Refresh the decision before retrying.";
+      : "Testnet didn’t respond. Check the latest votes before you try again.";
   let draft = { ...defaults },
     owner = null,
     reviewer = null,
@@ -72,13 +72,13 @@ const studio = (function () {
     packets: b.packets,
   });
   function setup() {
-    main.innerHTML = `<section class="deskhead"><div>${label("Live round · Stellar Testnet")}<h1>Put a grant to a vote.</h1><p>Draft the proposal and choose who signs. You can play every role or let a second tab cast its own vote.</p></div>${link("Check a finished award " + icon("right"), "terms", "outline")}</section>
+    main.innerHTML = `<section class="deskhead"><div>${label("Run a review · Stellar Testnet")}<h1>Who approves this grant?</h1><p>Edit the first of three sample grants. Approve it as Ari and Bea, then have Ari step aside. Watch whose vote still counts.</p></div>${link("Check a grant " + icon("right"), "terms", "outline")}</section>
   <form class="lab new-panel" id="new-panel">
-    <section class="paper brief"><div class="sectionhead"><h2>What’s up for a vote?</h2></div>
+    <section class="paper brief"><div class="sectionhead"><h2>Grant proposal</h2></div>
     ${input("title", "Proposal title", draft.title, 60, 'autocomplete="off"')}
-    <label>Deliverable<textarea maxlength="260" name="scope" rows="3" required>${escape(draft.scope)}</textarea></label>
-    <div class="amounts">${input("amount", "Requested USD", draft.budgetUSD, 9, 'type="number" min="1" max="999999999" step="1"')}${input("version", "Version", draft.version, 3, 'type="number" min="1" max="999"')}</div>
-    <div class="enroll"><span>Eligible substitutes</span>${link("Edit rules " + icon("right"), "matches")}</div>
+    <label>What will the grant fund?<textarea maxlength="260" name="scope" rows="3" required>${escape(draft.scope)}</textarea></label>
+    <div class="amounts">${input("amount", "Budget in USD", draft.budgetUSD, 9, 'type="number" min="1" max="999999999" step="1"')}${input("version", "Version", draft.version, 3, 'type="number" min="1" max="999"')}</div>
+    <div class="enroll"><span>Who can step in?</span>${link("Choose replacements " + icon("right"), "matches")}</div>
     <div class="compact-rules">${[draft.title, "Signal Garden", "Open Atlas"]
       .map(
         (title, i) =>
@@ -91,18 +91,18 @@ const studio = (function () {
       )
       .join("")}</div>
     </section>
-    <section class="paper output operator"><h2>Who holds the keys?</h2><p>Two of three reviewers must approve. After six ledgers, the registry can seal the award.</p>
-    <div class="option"><label><input type="radio" name="mode" value="solo" ${mode === "solo" ? "checked" : ""}><span><strong>Run it myself</strong><small>Control every disposable account in this tab.</small></span></label>
-    <label><input type="radio" name="mode" value="paired" ${mode === "paired" ? "checked" : ""}><span><strong>Give Bea a separate key</strong><small>Use a second tab or another device to cast Bea’s vote.</small></span></label></div>
+    <section class="paper output operator"><h2>Who will vote?</h2><p>Two of three reviewers must approve. Then wait six Stellar updates, called ledgers, before recording the decision.</p>
+    <div class="option"><label><input type="radio" name="mode" value="solo" ${mode === "solo" ? "checked" : ""}><span><strong>Play all six roles</strong><small>Vote as each reviewer and replacement in this tab.</small></span></label>
+    <label><input type="radio" name="mode" value="paired" ${mode === "paired" ? "checked" : ""}><span><strong>Let Bea vote separately</strong><small>Only Bea’s tab or device can sign her vote.</small></span></label></div>
     <div id="guest-controls" ${mode === "solo" ? "hidden" : ""}>
     <a href="#reviewer/${pairID}" target="_blank" rel="noopener" class="text">Open reviewer tab ${icon("out")}</a>
     <label>Bea’s public address<input maxlength="56" autocomplete="off" spellcheck="false" placeholder="G…" name="guest" value="${escape(external)}"></label>
-    <p class="hint" id="paired-state">${external ? "Address received. Keep the reviewer tab open." : "A new tab on this browser can pair automatically. For another device, open the reviewer page there and paste its new public address here."}</p></div>
-    <p class="notice">Use example data only. Proposal details stay in the page and exported files. Stellar records their digest, public account addresses and decisions. No money moves.</p>
+    <p class="hint" id="paired-state">${external ? "Address received. Keep both tabs open." : "Open the reviewer tab to fill in Bea’s address. For another device, open the reviewer page there and paste its public address here."}</p></div>
+    <p class="notice">Use sample data. Downloaded files include the proposal. Stellar publicly records a fingerprint of its terms, the account addresses and the votes.</p>
     <button type="submit" class="primary">Start on Testnet ${icon("right")}</button>
-    <p class="hint">Publishes five setup transactions with free Testnet assets. Refreshing or closing the tab discards its keys.</p>
+    <p class="hint">Five setup transactions use free test tokens. No grant money moves. Keep this tab open. Reloading erases its signing keys.</p>
     <div role="alert" id="form-error">${issue}</div></section>
-  </form><div class="after">${link("Use the local Python runner", "local")}${link("Open the reviewer page " + icon("out"), "reviewer")}</div>`;
+  </form><div class="after">${link("Run the original demo with Python", "local")}${link("Open the reviewer page " + icon("out"), "reviewer")}</div>`;
     const f = $id("new-panel");
     f.addEventListener("input", () => {
       draft = {
@@ -121,7 +121,7 @@ const studio = (function () {
       if (waiting) return;
       if (mode === "paired" && !external) {
         $id("form-error").textContent =
-          "Open the reviewer tab first or enter Bea’s new public address.";
+          "Open the reviewer tab or paste Bea’s public address to continue.";
         return;
       }
       waiting = true;
@@ -182,7 +182,7 @@ const studio = (function () {
           if (f) {
             f.guest.value = external;
             $id("paired-state").textContent =
-              "Public address received. The reviewer key stays in the other tab.";
+              "Bea’s address is ready. Keep both tabs open so Bea can vote.";
           }
         }
       } else if (data?.op === "update" && inRoom()) sync();
@@ -194,7 +194,7 @@ const studio = (function () {
       const check = await api.inspect(x);
       if (!reviewer || check.policy.order[1] !== reviewer.publicKey())
         throw Error(
-          "This invitation names a different reviewer. Check Bea’s address.",
+          "This invitation uses a different address for Bea. Open it in the tab that supplied the address.",
         );
       guest = {
         bundle: x,
@@ -214,9 +214,9 @@ const studio = (function () {
   function joinForm() {
     if (!reviewer) reviewer = StellarSdk.Keypair.random();
     pairing?.postMessage({ op: "address", address: reviewer.publicKey() });
-    main.innerHTML = `<div class="intro">${label("Independent reviewer · Seat 02")}<h1>You hold Bea’s key.</h1><p>Keep this page open. The organizer receives a public address. Only this tab can sign for Bea.</p></div>
-  <div class="lab"><section class="paper">${label("Before deployment")}<h2>Share this address</h2>${addr("Disposable Testnet account", reviewer.publicKey())}<p>Use this address in the organizer’s round setup. When paired tabs share an origin, the public address and invitation pass automatically.</p></section>
-  <section class="paper output">${label("After deployment")}<h2>Read the invitation</h2><p>Waiting for your organizer tab. On another device, open the invitation file here. Check the registry address and terms before voting.</p><label class="pick">Choose public invitation<input id="join-file" type="file" accept=".json,application/json"></label><div id="join-error" role="alert">${authError}</div></section></div>`;
+    main.innerHTML = `<div class="intro">${label("Stellar Testnet · Reviewer 2")}<h1>You’re voting as Bea.</h1><p>Only this tab can sign Bea’s vote. Keep it open. Reloading erases your key.</p></div>
+  <div class="lab"><section class="paper">${label("Before voting starts")}<h2>Share your public address</h2>${addr("Bea’s public address", reviewer.publicKey())}<p>If the organizer opened this tab, we’ll send the address automatically. On another device, copy it to the organizer’s setup form.</p></section>
+  <section class="paper output">${label("Once the review starts")}<h2>Join the review</h2><p>Paired tabs join automatically. On another device, open the organizer’s invitation file here. Confirm the registry address and grant terms before voting.</p><label class="pick">Open invitation<input id="join-file" type="file" accept=".json,application/json"></label><div id="join-error" role="alert">${authError}</div></section></div>`;
     $id("join-file").onchange = async (e) => {
       try {
         const file = e.target.files[0];
@@ -225,7 +225,7 @@ const studio = (function () {
         await join(JSON.parse(await file.text()));
       } catch {
         $id("join-error").textContent =
-          "Choose a NextSeat invitation under 64 KB.";
+          "Choose the organizer’s NextSeat invitation file, up to 64 KB.";
       }
     };
   }
@@ -257,75 +257,90 @@ const studio = (function () {
         else if (!hasKey) control = "";
         else if (open)
           control = offered
-            ? action("accept", r, "Accept") +
+            ? action("accept", r, "Accept seat") +
               action("leave", r, "Decline", "text")
-            : action("timeout", -1, "Expire offer");
+            : action("timeout", -1, "Close expired offer");
         else control = action("approve", r, "Approve");
         if (!j && !open && hasKey && !c.finalized)
-          control += action("leave", r, "Recuse", "text");
+          control += action("leave", r, "Step aside", "text");
         const role =
           r === 6
-            ? "No eligible substitute"
-            : r === 1 && guestOnly
-              ? "Your seat"
-              : r === 1 && !hasKey
-                ? "Signs in another tab"
-                : open
-                  ? "Invited to review"
-                  : c.finalized && !v
-                    ? "Didn’t vote"
+            ? "No replacement available"
+            : c.finalized
+              ? v
+                ? "Approved"
+                : "Didn’t vote"
+              : r === 1 && guestOnly
+                ? "Your seat"
+                : r === 1 && !hasKey
+                  ? "Votes in the other tab"
+                  : open
+                    ? offered
+                      ? "Seat offered"
+                      : "Offer expired"
                     : j
-                      ? "Fixed reviewer"
-                      : "Review seat";
+                      ? "Stays on the panel"
+                      : "Can step aside";
         return voterLine(people[r] || "Vacant", role, control);
       })
       .join("");
+    const actionLabel = {
+      approve: "Approve",
+      leave: "Step aside or decline",
+      accept: "Accept seat",
+      timeout: "Close offer",
+      record: "Record decision",
+    };
     const linkRow = (entry) =>
-      `<div class="logline"><span>${escape(entry.label || bundle.packets[entry.i].title)}</span><span>${entry.fn ? `${entry.rank < 0 ? "Registry" : people[entry.rank]} · ${entry.fn}${entry.extraDollar ? " (+$1)" : ""}` : "Deployment"}</span><span>${entry.tx ? explorer(entry.tx, "Ledger " + nk(entry.ledger)) : tag("Simulated · #" + entry.code, "amber")}</span></div>`;
+      `<div class="logline"><span>${escape(entry.label || bundle.packets[entry.i].title)}</span><span>${entry.fn ? `${entry.rank < 0 ? "Organizer" : people[entry.rank]} · ${actionLabel[entry.fn]}${entry.extraDollar ? " (+$1)" : ""}` : "Setup"}</span><span>${entry.tx ? explorer(entry.tx, "Ledger " + nk(entry.ledger)) : tag("Simulation · #" + entry.code, "amber")}</span></div>`;
     const controls = guestOnly
       ? ""
       : c.finalized
-        ? action("record", -1, "Try a duplicate", "outline")
+        ? action("record", -1, "Try recording again", "outline")
         : action(
             "record",
             -1,
-            ready ? "Record award" : "Try to record",
+            ready ? "Record decision" : "Try to record",
             "primary",
-          ) + action("record", -1, "Try with $1 added", "text", true);
+          ) + action("record", -1, "Test a $1 increase", "text", true);
     const tip = c.finalized
-      ? "The registry holds the final decision."
+      ? "The registry saved this decision. A second request can’t replace it."
       : c.pending
         ? offered
-          ? `Offer expires at ledger ${nk(c.deadline)}.`
-          : "The offer expired. Release it to rematch."
+          ? `${people[c.rank]} has until ledger ${nk(c.deadline)} to accept. Taking the seat adds no vote.`
+          : "The offer expired. The organizer can close it to check for another replacement."
         : c.rank === 6
-          ? "The seat cannot be filled under these rules."
+          ? "No eligible replacement is available. This grant must wait."
           : ready
-            ? "The review period has ended."
+            ? guestOnly
+              ? "The organizer can record this decision now."
+              : "Record the decision now, or test whether the registry accepts a $1 increase."
             : c.ready
-              ? "Review until ledger " + nk(c.ready) + "."
-              : "The registry requires two votes and a six-ledger wait.";
+              ? "The organizer can record this decision at ledger " +
+                nk(c.ready) +
+                "."
+              : "Two approvals start a six-ledger wait. The registry rejects early requests.";
     const last = history[0],
       message =
         issue ||
         progress ||
         (last?.code
-          ? `Refused in simulation · #${last.code}. ${errors[last.code] || "No transaction sent."}`
+          ? `Testnet refused this in simulation (#${last.code}). ${errors[last.code] || "Check the grant terms."} No transaction was sent.`
           : last
             ? `Confirmed · ${escape(bundle.packets[last.i].title)} · ledger ${nk(last.ledger)}`
-            : "The panel and registry match the selected terms.");
-    main.innerHTML = `<section class="live-head"><div class="sectionhead">${label(`${guestOnly ? "Reviewer" : "Live round"} · Testnet · <span id="live-ledger">${nk(ledger)}</span>`)}${ctrl(icon("reset") + " Refresh", "sync")}</div>
-   <h2>${guestOnly ? "Review as Bea" : "Review panel"}</h2><p>${guestOnly ? "Check the terms before approving. Your signature comes from this tab." : session.signers[1] ? "You sign for all six reviewers. Keep this tab open to retain their keys." : "Bea signs in the reviewer tab. Other seats are controlled here."}</p>
-   ${!guestOnly && !session.signers[1] ? ctrl("Save public invitation " + icon("file"), "invite", "outline") : ""}</section>
+            : "The grant terms and reviewers match the public record.");
+    main.innerHTML = `<section class="live-head"><div class="sectionhead">${label(`${guestOnly ? "Reviewer" : "Run a review"} · Testnet ledger <span id="live-ledger">${nk(ledger)}</span>`)}${ctrl(icon("reset") + " Check for updates", "sync")}</div>
+   <h2>${guestOnly ? "Vote as Bea" : "Choose a grant"}</h2><p>${guestOnly ? "Check the terms, then select Approve to sign Bea’s vote for this grant only." : session.signers[1] ? "You control all six roles. Select Approve to sign a vote. If a reviewer steps aside, only their vote on this grant disappears." : "Bea votes in the other tab. You control the other five roles. If a reviewer steps aside, only their vote on this grant disappears."}</p>
+   ${!guestOnly && !session.signers[1] ? ctrl("Download invitation " + icon("file"), "invite", "outline") : ""}</section>
    <div class="chooser">${bundle.packets.map((g, j) => ctrl(`<span>${escape(g.title)}</span>`, "select", "choose", `aria-pressed="${j === i}" data-index="${j}"`)).join("")}</div>
    <div class="livebody"><section class="paper liveboard"><div class="sectionhead"><h2>${ballot(c)}</h2></div>
    <div class="liveset">${seats}</div></section>
    <section class="paper review current"><div class="sectionhead"><h2>${money(item.budgetUSD)}</h2>${label("Version " + item.version)}</div>
    <p>${escape(item.scope)}</p><p class="hint">${tip}</p>${controls}<div class="feedback ${waiting ? "busy" : last?.code || issue ? "caution" : ""}" role="status">${message}</div>
-   ${ctrl("Inspect terms " + icon("out"), "policy")}${c.finalized ? ctrl("Download decision " + icon("file"), "decision", "outline") : ""}</section></div>
-   <section class="round"><div class="sectionhead"><h2>Actions in this tab</h2>${ctrl("Export activity " + icon("file"), "export")}</div>
+   ${ctrl("Review grant terms " + icon("out"), "policy")}${c.finalized ? ctrl("Download decision " + icon("file"), "decision", "outline") : ""}</section></div>
+   <section class="round"><div class="sectionhead"><h2>Actions in this tab</h2>${ctrl("Download activity " + icon("file"), "export")}</div>
     ${history.map(linkRow).join("")}${session.setup.slice().reverse().map(linkRow).join("")}
-    <div class="after">${explorer(bundle.panel, "Panel contract", "contract")}${explorer(bundle.registry, "Award registry", "contract")}</div></section>`;
+    <div class="after">${explorer(bundle.panel, "Panel contract", "contract")}${explorer(bundle.registry, "Decision registry", "contract")}</div></section>`;
   }
 
   function source() {
@@ -351,7 +366,7 @@ const studio = (function () {
       refreshTimer = setTimeout(sync, 6500);
     } else if (page === "reviewer") joinForm();
     else if (waiting)
-      main.innerHTML = `<section class="intro">${label("Publishing to Stellar Testnet")}<h1>Opening the round.</h1><p role="status">${progress}</p><progress aria-label="Deploying your round"></progress><p class="hint">Keep this tab open. Your temporary signing keys live only in this page.</p></section>`;
+      main.innerHTML = `<section class="intro">${label("Stellar Testnet")}<h1>Setting up your review</h1><p role="status">${progress}</p><progress aria-label="Setting up your review"></progress><p class="hint">Keep this tab open. Reloading deletes the keys you need to vote.</p></section>`;
     else setup();
   }
   async function sync() {
@@ -364,7 +379,7 @@ const studio = (function () {
       if (id !== updateId || s !== source()) return;
       const previous = s.state;
       s.state = state;
-      const restored = issue.startsWith("Read failed");
+      const restored = issue.startsWith("Couldn’t update the votes");
       if (restored) issue = "";
       const changed = state.states.some((c) =>
         [c.deadline, c.ready].some(
@@ -377,7 +392,7 @@ const studio = (function () {
         $id("live-ledger").textContent = nk(state.ledger);
     } catch (e) {
       if (id === updateId) {
-        issue = "Read failed. " + protect(e);
+        issue = "Couldn’t update the votes. " + protect(e);
         draw();
       }
     } finally {
@@ -395,7 +410,7 @@ const studio = (function () {
     ++updateId;
     waiting = true;
     issue = "";
-    progress = "Checking the contract on Testnet…";
+    progress = "Checking your action on Testnet…";
     draw();
     try {
       const e = await api.decide(s, n, +d.pos, d.fn, +d.rev, !!d.alter);
@@ -413,18 +428,18 @@ const studio = (function () {
   function statement(b, j, award) {
     const a = b.packets[j];
     return (
-      `<h2>${escape(a.title)}</h2><p>${escape(a.scope)}</p><dl><dt>Requested</dt><dd>${money(a.budgetUSD)}</dd><dt>Version</dt><dd>${a.version}</dd><dt>Required votes</dt><dd>2 of 3</dd><dt>Eligibility</dt><dd>${
+      `<h2>${escape(a.title)}</h2><p>${escape(a.scope)}</p><dl><dt>Budget</dt><dd>${money(a.budgetUSD)}</dd><dt>Version</dt><dd>${a.version}</dd><dt>Approvals needed</dt><dd>2 of 3</dd><dt>Who can step in</dt><dd>${
         people
           .slice(3)
           .filter((_, k) => a.policy.masks[j] & (1 << k))
-          .join(", ") || "No alternates"
-      }</dd><dt>Offer expiry</dt><dd>120 ledgers</dd><dt>Review period</dt><dd>6 ledgers</dd>${award ? `<dt>Approved by</dt><dd>${names(award)}</dd>` : ""}</dl>` +
-      addr("Motion digest", api.digest(a)) +
-      addr("Registry", b.registry) +
-      addr("Panel", b.panel) +
+          .join(", ") || "No replacements"
+      }</dd><dt>Time to accept</dt><dd>120 ledgers</dd><dt>Wait after approval</dt><dd>6 ledgers</dd>${award ? `<dt>Approved by</dt><dd>${names(award)}</dd>` : ""}</dl>` +
+      addr("Proposal fingerprint (SHA-256)", api.digest(a)) +
+      addr("Registry address", b.registry) +
+      addr("Panel address", b.panel) +
       a.policy.order
         .map((key, i) =>
-          addr(people[i] + " · " + (i < 3 ? "reviewer" : "alternate"), key),
+          addr(people[i] + " · " + (i < 3 ? "reviewer" : "replacement"), key),
         )
         .join("")
     );
@@ -464,7 +479,10 @@ const studio = (function () {
         );
         break;
       case "policy":
-        show("Vote terms", statement(s.bundle, active, s.state.awards[active]));
+        show(
+          "Grant terms",
+          statement(s.bundle, active, s.state.awards[active]),
+        );
         break;
       case "call":
         call(d);

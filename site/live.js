@@ -13,36 +13,36 @@ const liveRoom = (() => {
     loading = true;
   const buttonLabel = {
     approve: "Approve",
-    leave: "Leave",
-    record: "Record",
-    timeout: "Expire offer",
-    accept: "Accept",
+    leave: "Step aside or decline",
+    record: "Record decision",
+    timeout: "Close expired offer",
+    accept: "Accept seat",
   };
   const errors = {
-    1: "Invalid setup",
-    2: "No such grant",
-    3: "The seat has changed. Refresh the current revision.",
+    1: "Check the reviewers and replacement rules.",
+    2: "Select one of the three grants.",
+    3: "The seat changed. Check who holds it now.",
     4: "The seat belongs to another reviewer.",
-    5: "There’s no offer to accept.",
-    6: "The offer expired.",
-    7: "The deadline has not passed.",
-    8: "A replacement still needs to accept.",
-    9: "No eligible alternate is available.",
-    10: "The grant does not match.",
+    5: "There’s no open offer for this seat.",
+    6: "The offer expired. Close it to check for a replacement.",
+    7: "The reviewer still has time to respond.",
+    8: "The replacement must accept the seat first.",
+    9: "No eligible replacement is available.",
+    10: "Check the grant title against the original proposal.",
     11: "That reviewer already voted.",
-    12: "Two valid approvals are required.",
-    13: "The review window is still open.",
+    12: "Two reviewers must approve this grant.",
+    13: "Wait until the review period ends.",
     14: "The decision is final.",
-    15: "This award is already recorded.",
+    15: "The registry already has this decision.",
     16: "The panel is unavailable.",
-    17: "The requested window is too long.",
+    17: "Choose a shorter review period.",
   };
   function intro() {
     const online = !!sessionToken;
     const info = heading(
-      "Live round · Stellar Testnet",
-      "You run <em>the panel.</em>",
-      "Start with three empty ballots. Approve a grant, disclose a conflict or decline an offer. You control all six reviewer accounts for this exercise.",
+      "Local Python demo · Stellar Testnet",
+      "Run a review <em>locally</em>",
+      "You play all six roles. In this original demo, reviewers approve the grant title only. Choose Run a review to include a budget and a description.",
     );
     const matrix = assignment(masks, true);
     const seatList = p.grants
@@ -64,28 +64,28 @@ const liveRoom = (() => {
       )
       .join("");
     const panel =
-      '<section class="paper"><div class="sectionhead"><h2>Eligible alternates</h2>' +
-      link("Edit in lab " + icon("right"), "matches") +
+      '<section class="paper"><div class="sectionhead"><h2>Who can step in?</h2>' +
+      link("Choose replacements " + icon("right"), "matches") +
       "</div>" +
       seatList +
-      '<p class="hint">If all three seats open at once, this list can cover ' +
+      '<p class="hint">If all three grants need replacements, these reviewers can cover ' +
       matrix.score +
-      " of 3. The rules lock at deployment.</p></section>";
+      " of 3. You can’t change the list after the review starts.</p></section>";
     let start;
-    if (loading) start = "<h2>Checking local runner…</h2>";
+    if (loading) start = "<h2>Checking your Python server…</h2>";
     else if (online)
       start =
-        "<h2>Ready to deploy</h2><p>Publishing creates disposable Testnet accounts and two new contracts. Each valid action you choose sends a public Testnet transaction. Invalid calls stop at simulation.</p>" +
+        "<h2>Ready to start</h2><p>Starting creates temporary accounts and two public Testnet contracts. NextSeat tests each action before signing. Only actions that pass go to Testnet as transactions.</p>" +
         button(
-          "Deploy my Testnet round " + icon("right"),
+          "Start on Testnet " + icon("right"),
           'data-live-action="start"',
           "primary",
         ) +
-        '<p class="hint">No wallet or real funds. Keep this local server running. Stopping it discards the keys.</p>';
+        '<p class="hint">Fees use free test tokens. No wallet or grant money is needed. Stopping the server deletes the keys.</p>';
     else
       start =
-        "<h2>Enable the Python runner</h2><p>For the original title-only round, use Python 3.11 or later in the project folder.</p><pre>python -m pip install -r stellar/requirements.txt\npython serve.py --enable-testnet</pre><p>Open the printed address with #local appended. The browser-native Live round works without Python.</p>" +
-        link("Explore the recorded round " + icon("right"), "room", "outline");
+        "<h2>Start the Python server</h2><p>Run these commands in the project folder with Python 3.11 or later.</p><pre>python -m pip install -r stellar/requirements.txt\npython serve.py --enable-testnet</pre><p>Add #local to the end of the address the server prints, then open it in your browser. For a review without Python, choose Run a review.</p>" +
+        link("Grant review demo " + icon("right"), "room", "outline");
     return (
       info +
       '<div class="lab live-config">' +
@@ -101,7 +101,10 @@ const liveRoom = (() => {
     if (c.pending)
       return tag(number >= c.deadline ? "Expired" : "Offer open", "amber");
     if (c.ready)
-      return tag(number >= c.ready ? "Ready" : "Review window", "purple");
+      return tag(
+        number >= c.ready ? "Ready to record" : "Waiting period",
+        "purple",
+      );
     return tag(count(c) ? "In review" : "No votes");
   }
   function current() {
@@ -143,64 +146,70 @@ const liveRoom = (() => {
         if (!c.finalized && !empty) {
           if (pending)
             action = expired
-              ? submit("Expire offer", "timeout", null)
-              : submit("Accept", "accept", rank) +
+              ? submit("Close expired offer", "timeout", null)
+              : submit("Accept seat", "accept", rank) +
                 submit("Decline", "leave", rank, "text");
           else
             action =
               (v ? autograph(ns[rank]) : submit("Approve", "approve", rank)) +
-              (i === 0 ? submit("Recuse", "leave", rank, "text") : "");
+              (i === 0 ? submit("Step aside", "leave", rank, "text") : "");
         } else if (v) action = autograph(ns[rank]);
         return voterLine(
           ns[rank] || "Vacant",
-          pending
-            ? "Offer pending"
-            : empty
-              ? "No alternate"
-              : i
-                ? "Fixed reviewer"
-                : "Review seat",
+          c.finalized
+            ? v
+              ? "Approved"
+              : "Didn’t vote"
+            : pending
+              ? expired
+                ? "Offer expired"
+                : "Seat offered"
+              : empty
+                ? "No replacement"
+                : i
+                  ? "Stays on the panel"
+                  : "Can step aside",
           action,
         );
       })
       .join("");
     const ready = c.ready && ledger >= c.ready;
     const hint = c.finalized
-      ? "The award is sealed. Repeating the request will test duplicate protection."
+      ? "The decision is final. Try recording again to see the registry refuse a duplicate."
       : offered
         ? expired
-          ? "This offer expired. Ask the panel to rematch."
+          ? "Close the expired offer to check for another replacement."
           : "Offer to " +
             ns[c.rank] +
             " expires in " +
             (c.deadline - ledger) +
             (c.deadline - ledger === 1 ? " ledger." : " ledgers.") +
-            " Declining triggers a new assignment."
+            " Accepting adds no vote. Declining starts a search for another reviewer."
         : c.rank === 6
           ? "No eligible reviewer is available to fill this seat."
           : c.ready
             ? ready
-              ? "The review window has closed. You can record the award."
-              : "Review window · " +
+              ? "The wait is over. You can record the decision now."
+              : "Wait " +
                 (c.ready - ledger) +
                 (c.ready - ledger === 1
-                  ? " more ledger before registration."
-                  : " more ledgers before registration.")
-            : "Two votes are needed. You can try recording early to see the contract refuse.";
+                  ? " more ledger to record the decision."
+                  : " more ledgers to record the decision.")
+            : "Two approvals start a six-ledger wait. Try recording early to see why the registry refuses.";
     const record = submit(
       c.finalized
-        ? "Try recording twice"
+        ? "Try recording again"
         : ready
-          ? "Record award"
+          ? "Record decision"
           : "Try to record",
       "record",
       null,
       "primary",
     );
     const status = networkIssue
-      ? "Lost contact with the runner. Reconnecting…"
+      ? "Lost contact with the Python server. Reconnecting…"
       : busy
-        ? "Checking the call on Stellar Testnet…"
+        ? "Checking your action on Stellar Testnet…"
         : last
           ? last.tx
             ? "Confirmed · " +
@@ -209,11 +218,11 @@ const liveRoom = (() => {
               buttonLabel[last.fn] +
               " · ledger " +
               nk(last.ledger)
-            : "Simulation refused · #" +
+            : "No transaction sent · simulation #" +
               last.code +
               " · " +
               (errors[last.code] || "No transaction sent.")
-          : "Contracts deployed. Choose a grant, then act for a reviewer.";
+          : "The panel is ready. Choose a grant and approve as a reviewer.";
     const history = proof.steps
       .slice()
       .reverse()
@@ -234,7 +243,7 @@ const liveRoom = (() => {
     return (
       '<div class="live-head">' +
       label("<i></i> Your Testnet round · ledger " + nk(ledger)) +
-      '<h2>Choose a grant to review</h2><p>Each action uses a disposable account. Successful calls are public. You control all the seats.</p></div><div class="chooser">' +
+      '<h2>Choose a grant to review</h2><p>Select Approve to sign a public Testnet vote. If a reviewer steps aside, only their vote on this grant disappears.</p></div><div class="chooser">' +
       select +
       '</div><div class="livebody"><section class="paper liveboard"><div class="sectionhead"><h2>' +
       g[active] +
@@ -246,7 +255,7 @@ const liveRoom = (() => {
       '<section class="paper review"><div class="sectionhead"><h2>' +
       ballot(c) +
       "</h2>" +
-      label("Rev " + c.rev) +
+      label("Seat revision " + c.rev) +
       "</div><p>" +
       hint +
       "</p>" +
@@ -258,19 +267,19 @@ const liveRoom = (() => {
       "</div>" +
       (c.finalized
         ? button(
-            "Check live receipt " + icon("right"),
+            "Check this decision " + icon("right"),
             "data-live-verify",
             "text",
           ) + '<p id="live-verdict"></p>'
         : "") +
       "</section></div>" +
-      '<div class="round"><div class="sectionhead"><h2>Round history</h2>' +
-      button("Export run " + icon("file"), "data-live-export") +
+      '<div class="round"><div class="sectionhead"><h2>Review activity</h2>' +
+      button("Download activity " + icon("file"), "data-live-export") +
       "</div>" +
       history +
       '<div class="after">' +
       explorer(proof.panel, "Panel contract", "contract") +
-      explorer(proof.registry, "Award registry", "contract") +
+      explorer(proof.registry, "Decision registry", "contract") +
       "</div></div>"
     );
   }
@@ -295,17 +304,17 @@ const liveRoom = (() => {
     else if (view.phase === "error")
       main.innerHTML =
         heading(
-          "Live round",
-          "Round <em>interrupted.</em>",
-          "The runner could not finish this request. Check the terminal and your Testnet connection. Restart the server to clear this session.",
-        ) + link("Open recorded round", "room", "outline");
+          "Local Python demo",
+          "Review <em>interrupted</em>",
+          "Check the Python terminal and your Testnet connection. Restarting the server clears this review and deletes its keys.",
+        ) + link("Grant review demo", "room", "outline");
     else if (view.phase === "starting" || !view.states?.length)
       main.innerHTML =
         heading(
-          "Stellar Testnet · deploying",
-          "Setting <em>the table.</em>",
-          "Funding disposable accounts and deploying your panel and award registry. This can take a minute. You can visit another tab while the server works.",
-        ) + '<progress aria-label="Deploying on Testnet"></progress>';
+          "Local Python demo · Stellar Testnet",
+          "Setting up <em>your review</em>",
+          "The server is creating temporary accounts, a review panel and a decision registry. Keep it running. This can take a minute.",
+        ) + '<progress aria-label="Setting up your Testnet review"></progress>';
     else main.innerHTML = current();
     if (key && keyRank !== undefined)
       document
@@ -362,7 +371,7 @@ const liveRoom = (() => {
       });
       networkIssue = false;
     } catch {
-      toast("Request interrupted. Check the live round before retrying.");
+      toast("Request interrupted. Check the latest votes before trying again.");
       sessionToken = "";
     } finally {
       requesting = false;
@@ -392,17 +401,17 @@ const liveRoom = (() => {
         (x) => x.fn === "record" && x.i === active && x.tx,
       );
       show(
-        "Live award",
+        "Testnet decision",
         "<h2>" +
           view.proof.grants[active] +
-          '</h2><p>Check the live registry and confirmed transaction for your custom award.</p><div id="audit-status" role="status"></div>' +
+          '</h2><p>Checking the decision against the public registry and Testnet transaction.</p><div id="audit-status" role="status"></div>' +
           explorer(row.tx, "Open transaction") +
           button(
-            "Save live receipt " + icon("file"),
+            "Download receipt " + icon("file"),
             "data-live-save",
             "outline",
           ) +
-          '<label class="pick">Check another copy from this round<input id="receipt-file" type="file" accept=".json,application/json"></label>',
+          '<label class="pick">Check another receipt from this review<input id="receipt-file" type="file" accept=".json,application/json"></label>',
       );
       document.getElementById("receipt-file").round = view.proof;
       audit(receipt(active, view.proof), auditTarget(), view.proof);

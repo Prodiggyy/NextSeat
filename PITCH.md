@@ -1,34 +1,25 @@
-# NextSeat
+# NextSeat in one minute
 
-**The panel approved $12,500. What happens if the award adds one dollar?**
+**NextSeat helps grant committees replace a reviewer who has a conflict of interest. The other votes still count, and the replacement votes independently.**
 
-That extra dollar is an easy way to test a harder question. After a reviewer steps away, can an applicant still prove who approved the terms that reached the sponsor?
+## 1. Remove a vote
 
-[Try the one-dollar test](https://prodiggyy.github.io/NextSeat/#terms) · [Run a review](https://prodiggyy.github.io/NextSeat/#live) · [Inspect the code](https://github.com/Prodiggyy/NextSeat)
+Open the [Grant review demo](https://prodiggyy.github.io/NextSeat/#room). A panel of three people decides whether to fund Civic Archive. Two approvals are required. Ari and Bea have both voted yes.
 
-## One minute at the judges’ table
+Imagine Ari works for Civic Archive. That conflict means Ari should step aside. Select **Remove Ari’s vote**. The count drops to one. Ari’s vote on another grant still stands.
 
-**0–20 seconds · Change the amount.** Open [Civic Archive](https://prodiggyy.github.io/NextSeat/#terms). Add $1 to the declared budget. The copy in your browser no longer matches the recorded decision. Restore the amount and change the deliverable instead. The mismatch follows the edit.
+## 2. Watch the replacement decide
 
-**20–40 seconds · Check who voted.** Restore the original terms and read the live registry. Ari’s approval disappeared when Ari stepped aside. Dee accepted the vacant seat, then voted separately. Bea’s approval survived. The panel sealed revision 2 with **Dee and Bea**.
+Continue through the demo. Two more seats open on other grants. Eli takes Civic Archive so Dee and Flo can cover the others. **Accepting the seat leaves the count at one.** Only when Eli chooses to approve does the panel have two votes again.
 
-**40–60 seconds · Follow the transaction.** After the six-ledger wait, we tried $12,501 under the same revision. Testnet simulation returned proposal mismatch, error 10. The unchanged decision [succeeded at the next ledger](https://stellar.expert/explorer/testnet/tx/47ddcacbaef3bc76361fb7e2f8dd3c9afd2d4e3a36349825638f4dd9972279c5). A duplicate attempt returned error 15 in simulation. [One JSON file](examples/packet/receipt.json) contains the 11 signed transactions and both simulation results. The [standalone verifier](verify/PACKET.md) checks the file against a registry address you supply separately.
+## 3. Change one dollar
 
-## What Stellar enforces
+Open [Check a grant](https://prodiggyy.github.io/NextSeat/#terms). This is a **separate review**. Only one seat opened, so Dee replaced Ari. Dee and Bea approved $12,500 to digitize 200 public records and publish an open index.
 
-The panel controls who may vote. Each approval names the proposal digest and current revision. Leaving clears that seat’s approval only for the affected grant. The panel considers all pending vacancies together so the same alternate cannot take two seats.
+Select **Add $1**, then **Check on Stellar**. The amount no longer matches. Restore the original amount and check again. The sponsor’s registry [recorded the exact decision](https://stellar.expert/explorer/testnet/tx/47ddcacbaef3bc76361fb7e2f8dd3c9afd2d4e3a36349825638f4dd9972279c5) after checking the panel directly.
 
-The sponsor’s registry fixes its panel at deployment. A relayer asks it to record a decision. The registry calls the panel to seal the exact motion, checks the result and stores the award once. A copied tally alone cannot authorize that write.
+**An applicant can check who approved the work and what budget they approved.** NextSeat records the decision. It pays out no money.
 
-## The customer we built for
+[Run a review](https://prodiggyy.github.io/NextSeat/#live) · [Verify the receipt](verify/PACKET.md) · [Read the real grant committee case](research/grants.md)
 
-An open-source fund runs a public review committee. A separate sponsor recognizes the awards. The applicant wants a receipt that both parties can check without asking for access to the committee’s internal system.
-
-The [July 6 grant minutes](https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577) document one reviewer stepping aside on a specific proposal while participating elsewhere. A per-proposal database solved [all six permission checks](research/grants.md) in our study. The reason to use Stellar here is the sponsor’s ability to enforce a decision directly across that organizational boundary.
-
-## Give it a harder test
-
-- **Try two signing contexts.** In a [fresh Testnet round](https://prodiggyy.github.io/NextSeat/#live), put Bea’s key in a second tab. Approve, recuse, replace and try recording with one vote. [Our own two-tab run](TESTNET.md) recorded a separate award at ledger 6,481,739.
-- **Open three seats.** The [original V1 replay](https://prodiggyy.github.io/NextSeat/#room) shows why the first offer can strand another grant. [Change eligibility](https://prodiggyy.github.io/NextSeat/#matches) and see whether all three seats can still be filled. The [50-second animation](demo/NextSeat.mp4) covers this earlier title-only round. The current app looks different.
-
-All demos use fictional proposals and Testnet accounts controlled by our team. No grant funds moved. We have no external pilot or evidence of adoption. The system enforces disclosed eligibility and voting rules. It cannot detect a hidden conflict.
+We ran these fictional examples ourselves on Stellar Testnet. No outside grant program participated.

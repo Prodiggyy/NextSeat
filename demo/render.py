@@ -170,7 +170,7 @@ def seat(key, x, bottom, width, shadow=True):
 
 def vote(name, state, x, y, color=GREEN):
     text(name, x, y, 37, 680, INK, "c")
-    if state == "Approved":
+    if state == "Voted yes":
         check(x-60, y+33, color, 10)
         text(state, x+12, y+42, 26, 600, color, "c")
     else:
@@ -198,21 +198,21 @@ def demo_flag(t, words, x, y, width):
 
 def panel(t, after=False):
     if not after:
-        headline(t, "Who gets", "Ari’s vote?",
-                 ["Ari and Bea approved Civic Archive.", "That’s the two votes this grant needs."],
+        headline(t, "Can Ari’s", "vote count?",
+                 ["Ari and Bea voted to fund Civic Archive.", "But Ari works there."],
                  649, tag="01    /    Grant review", size=119)
     else:
-        headline(t, "Ari leaves.", "One vote stays.",
-                 ["Bea’s approval still counts here.", "Ari’s vote on Signal Garden stays put."],
-                 654, tag="02    /    Recusal", size=96)
-        demo_flag(t, "Simulation   /   Recording blocked while the seat is open", 95, 671, 642)
+        headline(t, "Ari steps aside.", "Bea’s vote stays.",
+                 ["This grant needs two yes votes.", "NextSeat invites Dee to replace Ari."],
+                 654, tag="02    /    A conflict of interest", size=96)
+        demo_flag(t, "Test   /   An empty seat blocks approval", 95, 671, 642)
     change = ease((t-.12)/.58) if after else 0
     rect(791, 181, 720, 548, LILAC, 35)
     text("Civic Archive", 831, 247, 35, 650)
     tally = 1 if change >= .5 else 2
-    text(f"{tally} of 2 approvals", 1468, 245, 29, 650, AMBER if tally == 1 else IRIS, "r")
-    for i, (key, name, status) in enumerate([("iris","Ari","Approved"),
-                                             ("center","Bea","Approved"),
+    text(f"{tally} of 2 yes votes", 1468, 245, 29, 650, AMBER if tally == 1 else IRIS, "r")
+    for i, (key, name, status) in enumerate([("iris","Ari","Voted yes"),
+                                             ("center","Bea","Voted yes"),
                                              ("stone","Cam","No vote")]):
         x = 925+i*224
         with enter(2 if after else t, .27+i*.12, 45):
@@ -223,27 +223,27 @@ def panel(t, after=False):
     if after:
         with layer(change, y=(1-change)*30):
             seat("open", 925, 574, 230)
-            vote("Dee", "Offered", 925, 631, AMBER)
+            vote("Dee", "Invited", 925, 631, AMBER)
 
 
 def match(t):
     shift = ease((t-3.30)/.74)
     with enter(t):
-        label("03    /    Replacement offers", 95, 207, LIGHT)
+        label("03    /    Ari leaves all three grants", 95, 207, LIGHT)
     with enter(t, .11):
         text("Three open seats.", 92, 322, 90, 590, PAPER, limit=685)
     with enter(t, .20):
         text("One grant each.", 92, 426, 97, "i", LEAF, limit=675)
     with layer(1-ease((t-3.04)/.4), y=-18*shift):
-        for i, line in enumerate(["If Dee takes Civic Archive,", "both other grants will need Flo."]):
+        for i, line in enumerate(["If Dee takes Civic Archive,", "only Flo can review the other two."]):
             with enter(t, .36+i*.06):
                 text(line, 96, 537+i*50, 39, 465, PAPER)
     with layer(ease((t-3.56)/.40), y=25*(1-shift)):
-        for i, line in enumerate(["NextSeat offers Eli the first seat.", "Dee and Flo can cover the rest."]):
+        for i, line in enumerate(["NextSeat invites Eli instead.", "Now Dee and Flo can take one each."]):
             text(line, 96, 537+i*50, 39, 465, PAPER)
     with enter(t, .25):
         label("Grant", 849, 243, LIGHT)
-        label("Offer", 1456, 243, LIGHT, "r")
+        label("Invited", 1456, 243, LIGHT, "r")
         for i, grant in enumerate(GRANTS):
             y = 327+i*126
             rule(849, y-59, 1464, y-59, DARKLINE, 1.6)
@@ -265,16 +265,16 @@ def match(t):
 
 
 def accepted(t):
-    headline(t, "Eli takes", "the seat.",
-             ["Bea is still the only yes vote.", "Eli must decide for themselves."],
+    headline(t, "Eli joins", "the panel.",
+             ["Eli must cast a fresh vote.", "So far, only Bea has voted yes."],
              680, tag="04    /    Civic Archive", size=118)
-    demo_flag(t, "Simulation   /   One approval falls short", 95, 673, 586)
+    demo_flag(t, "Test   /   One vote isn’t enough", 95, 673, 586)
     with enter(t, .08, 55, .86):
         circle(1142, 445, 301, LILAC)
         seat("mint", 1143, 669, 377+8*ease(t/4))
     with enter(t, .46):
         rect(1035, 667, 214, 61, WHITE, 31)
-        text("Eli   /   Seated", 1142, 708, 31, 640, VIOLET, "c")
+        text("Eli   /   No vote", 1142, 708, 31, 640, VIOLET, "c")
 
 
 def waiting(t):
@@ -283,10 +283,10 @@ def waiting(t):
     with enter(t, .09):
         text("Eli votes yes.", 92, 318, 103, 595)
     with enter(t, .20):
-        text("Six ledgers to wait.", 92, 422, 107, "i", IRIS)
+        text("Time to flag a conflict.", 92, 422, 107, "i", IRIS, limit=1010)
     with enter(t, .27):
         text("Bea + Eli", 1486, 304, 46, 630, INK, "r")
-        text("2 of 2 approvals", 1486, 359, 35, 565, GREEN, "r")
+        text("2 of 2 yes votes", 1486, 359, 35, 565, GREEN, "r")
     x, y, span = 122, 584, 1356
     progress = clamp((t-1.18)/4.36)
     with enter(t, .41):
@@ -301,30 +301,30 @@ def waiting(t):
                 check(pos, y, WHITE, 8)
             else:
                 circle(pos, y, 11, PAPER)
-        text("Vote recorded", x-15, 660, 32, 610)
-        text(f"{FRESH['ledger']:,}", x-15, 704, 31, 500, MUTED)
-        text("Eligible to record", x+span+15, 660, 32, 610, INK, "r")
-        text(f"{FRESH['states'][0]['ready']:,}", x+span+15, 704, 31, 500, MUTED, "r")
+        text("Second yes vote", x-15, 660, 32, 610)
+        text(f"Ledger {FRESH['ledger']:,}", x-15, 704, 31, 500, MUTED)
+        text("Review ends", x+span+15, 660, 32, 610, INK, "r")
+        text(f"Ledger {FRESH['states'][0]['ready']:,}", x+span+15, 704, 31, 500, MUTED, "r")
     with layer(1-ease((t-5.03)/.35)):
-        demo_flag(t, "Simulation   /   Early record refused", 546, 658, 508)
+        demo_flag(t, "Test   /   Too early to record", 546, 658, 508)
     with layer(ease((t-5.42)/.3)):
-        text("Review window closed", 800, 698, 33, 620, GREEN, "c")
+        text("Ready to record", 800, 698, 33, 620, GREEN, "c")
 
 
 def registered(t):
-    headline(t, "A second", "contract checks.",
-             ["The award registry reads the panel", "directly and seals its decision."],
+    headline(t, "Civic Archive", "gets approval.",
+             ["NextSeat checks the votes and records", "the decision. Anyone can verify it."],
              658, tag="06    /    On Stellar Testnet", size=98)
     with enter(t, .1, 59, .77):
         x = 822
         rect(x+9, 186, 651, 551, 0xffdad8ed, 18)
         rect(x, 174, 651, 551, WHITE, 18)
-        label("Award registry", x+46, 240, GREEN)
+        label("Final decision", x+46, 240, GREEN)
         text(GRANTS[0], x+43, 323, 64, 595)
         rule(x+45, 354, x+606, 354, LINE, 2)
         for i, (key, value) in enumerate([
             ("Approved by", "Eli + Bea"), ("Ledger", f"{DECISION['ledger']:,}"),
-            ("Transaction", DECISION["tx"][:9]+"…"+DECISION["tx"][-7:])]):
+            ("Transaction ID", DECISION["tx"][:9]+"…"+DECISION["tx"][-7:])]):
             y = 418+i*69
             with enter(t, .41+i*.18, 18):
                 text(key, x+46, y, 31, 500, MUTED)
@@ -338,13 +338,13 @@ def registered(t):
 
 def replay(t):
     with enter(t):
-        label("07    /    Award registry", 95, 206, LIGHT)
+        label("07    /    Final decisions", 95, 206, LIGHT)
     with enter(t, .1):
         text("Can it count twice?", 92, 322, 96, 590, PAPER, limit=900)
     with enter(t, .33):
-        text("Replay refused.", 1498, 319, 77, "i", LEAF, "r", limit=499)
+        text("Only once.", 1498, 319, 77, "i", LEAF, "r", limit=499)
     with enter(t, .50):
-        text("Simulation   /   Civic Archive was already recorded. The registry returned error #15.",
+        text("In a test, NextSeat blocked a second entry for Civic Archive.",
              96, 397, 36, 500, PAPER, limit=1404)
     for i, (name, signers, sid) in enumerate(zip(
             GRANTS, ["Eli + Bea", "Dee + Bea", "Flo + Cam"],
@@ -360,11 +360,11 @@ def replay(t):
 
 def ending(t):
     headline(t, "Follow", "every vote.",
-             [f"Inspect all {COUNT} Testnet transactions", f"and {REJECTED} rejected simulations in Evidence."],
+             [f"See {COUNT} actions on Stellar Testnet", f"and {REJECTED} blocked attempts in simulations."],
              690, tag="08    /    Example grants only", size=116)
     with enter(t, .60):
         rect(95, 665, 417, 77, IRIS, 17)
-        text("Inspect the evidence", 125, 715, 33, 630, WHITE)
+        text("Open Activity log", 125, 715, 33, 630, WHITE)
         x, y = 459+4*sin(t*2.8), 704
         rule(x-16, y, x+12, y, WHITE, 3.7)
         rule(x-1, y-13, x+12, y, WHITE, 3.7)
@@ -379,13 +379,13 @@ def ending(t):
 
 SCENES = [
     (0, lambda t: panel(t), PAPER, "Grant review", "ari-garden"),
-    (5.5, lambda t: panel(t, True), PAPER, "Recusal", "leave-archive"),
-    (11.5, match, IRIS, "Rematch", "leave-atlas"),
-    (19.5, accepted, PAPER, "Acceptance", "accept-archive"),
-    (25, waiting, PAPER, "Review window", "approve-archive"),
-    (32, registered, LILAC, "Award", "record-archive"),
-    (38.5, replay, IRIS, "Replay check", None),
-    (44.5, ending, PAPER, "Evidence", None),
+    (5.5, lambda t: panel(t, True), PAPER, "Ari steps aside", "leave-archive"),
+    (11.5, match, IRIS, "Replacements", "leave-atlas"),
+    (19.5, accepted, PAPER, "Eli joins", "accept-archive"),
+    (25, waiting, PAPER, "Two yes votes", "approve-archive"),
+    (32, registered, LILAC, "Final decision", "record-archive"),
+    (38.5, replay, IRIS, "Duplicate check", None),
+    (44.5, ending, PAPER, "Activity log", None),
 ]
 
 
@@ -424,19 +424,24 @@ def frame(t):
 
 
 CAPTIONS = [
-    (0, 5.5, "Ari and Bea approved Civic Archive.\nWho gets Ari’s vote if Ari leaves?"),
-    (5.5, 8.55, "Ari steps away from Civic Archive.\nOnly Bea’s approval remains."),
-    (8.55, 11.5, "Ari’s vote on Signal Garden still counts.\nA simulated registration is blocked."),
-    (11.5, 15, "Two more seats open. If Dee takes the first,\nboth remaining grants need Flo."),
-    (15, 19.5, "Each backup can cover one grant.\nNextSeat offers the seats to Eli, Dee and Flo."),
-    (19.5, 25, "Eli accepts the seat. Bea still has the only vote.\nA simulated registration fails."),
-    (25, 28.5, "Eli approves. The registry waits six ledgers."),
-    (28.5, 32, "An early attempt to record the award\nis rejected in simulation."),
-    (32, 38.5, "The registry checks the panel contract directly.\nIt records Civic Archive at ledger 6,462,181."),
-    (38.5, 41.5, "A simulated second registration is refused."),
-    (41.5, 44.5, "All three grants have one award each."),
-    (44.5, 50, "Inspect the 22 signed Testnet transactions\nand seven rejected simulations in Evidence."),
+    (0, 5.5, "Ari and Bea voted to fund Civic Archive.\nCan Ari’s vote count if Ari works there?"),
+    (5.5, 8.55, "Ari steps aside. Only Bea’s vote counts."),
+    (8.55, 11.5, "Two votes needed. NextSeat invites Dee."),
+    (11.5, 15, "Two more seats open.\nIf Dee says yes, both need Flo."),
+    (15, 19.5, "One grant per replacement.\nInviting Eli frees Dee and Flo."),
+    (19.5, 25, "Eli accepts the seat. Ari’s vote is gone.\nOnly Bea has voted yes so far."),
+    (25, 28.5, "Eli votes yes. There’s still time\nto report a conflict."),
+    (28.5, 32, "A test confirms it’s too early\nto record the decision."),
+    (32, 38.5, "NextSeat checks Bea’s and Eli’s votes.\nAnyone can verify the decision on Stellar."),
+    (38.5, 41.5, "NextSeat blocks a duplicate in a test."),
+    (41.5, 44.5, "Each grant has one final decision."),
+    (44.5, 50, f"The Activity log shows {COUNT} Testnet actions\nand {REJECTED} blocked attempts in simulations."),
 ]
+
+assert CAPTIONS[0][0] == 0 and CAPTIONS[-1][1] == DURATION
+assert all(a[1] == b[0] for a, b in zip(CAPTIONS, CAPTIONS[1:]))
+assert all(len(s.splitlines()) <= 2 and max(map(len, s.splitlines())) <= 42
+           and len(s) <= 17 * (b - a) for a, b, s in CAPTIONS)
 
 
 def captions():

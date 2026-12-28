@@ -1,50 +1,58 @@
 # NextSeat
 
-**A reviewer can give up a seat. They can’t give away their vote.**
+**Replace a grant reviewer without restarting the vote.**
 
-NextSeat lets a public grant panel change reviewers without losing track of who approved what. On Stellar, one Soroban contract manages the panel. A second contract records the award only after checking the proposal, the current panel revision and the votes that still count.
+A grant committee decides which projects should get funding. If a reviewer reports a conflict of interest, NextSeat removes that reviewer’s vote on the affected grant, keeps the other votes and invites a replacement. Applicants can check who approved their grant and what the reviewers agreed to.
 
-[**Try changing one dollar**](https://prodiggyy.github.io/NextSeat/#terms) · [Start a live Testnet round](https://prodiggyy.github.io/NextSeat/#live) · [Judge walkthrough](PITCH.md) · [Source](https://github.com/Prodiggyy/NextSeat)
+[**Grant review demo**](https://prodiggyy.github.io/NextSeat/#room) · [Run a review](https://prodiggyy.github.io/NextSeat/#live) · [Check a grant](https://prodiggyy.github.io/NextSeat/#terms) · [One-minute walkthrough](PITCH.md)
 
-## The $12,501 test
+## Try the demo
 
-Civic Archive asked for **$12,500 to digitize 200 public records and publish an open index**. Ari and Bea approved. Ari then stepped aside. Dee accepted the vacant seat with only Bea’s vote on the board. Dee had to vote separately.
+Civic Archive wants to digitize public records. It needs two approvals from three reviewers. Ari and Bea say yes. Then Ari discloses a conflict. In our fictional example, **Ari works for Civic Archive**.
 
-After the review period, we added one dollar and kept the reviewers, revision and relayer the same. The registry’s Testnet simulation refused $12,501. The original decision [went on record at ledger 6,481,553](https://stellar.expert/explorer/testnet/tx/47ddcacbaef3bc76361fb7e2f8dd3c9afd2d4e3a36349825638f4dd9972279c5). A simulated second registration failed too.
+Select **Remove Ari’s vote**. Bea’s approval stays. Ari’s vote on a different proposal still counts. The replacement gets a seat and must decide how to vote.
 
-[Edit the budget or deliverable](https://prodiggyy.github.io/NextSeat/#terms) and compare it with the award. Edits stay in your browser. You can read the live registry or [download the complete V2 receipt](examples/packet/receipt.json). This round contains **11 confirmed transactions and two unsigned simulations**. The award records a decision. No grant funds moved.
+The demo replays a completed review on **Stellar Testnet**, a public practice network. **No grant money moves.** You can try it without a wallet or account.
 
-## Run the panel yourself
+## Why are there two different replacements?
 
-1. Open a [new round](https://prodiggyy.github.io/NextSeat/#live) and enter a public example proposal. Use one tab or give Bea a separate signing key in a [reviewer tab](https://prodiggyy.github.io/NextSeat/#reviewer).
-2. Deploy to **public Stellar Testnet**. The browser creates disposable accounts and two contracts. No wallet extension, existing account or local signing server is required.
-3. Approve as Ari and Bea. Have Ari leave before sealing. Accept as the first eligible alternate. Try recording with one approval, then cast a fresh vote and wait six ledgers.
-4. Record the award and save the decision file. Supply the registry address you trust separately when [checking the file](https://prodiggyy.github.io/NextSeat/#terms).
+We ran two separate reviews of Civic Archive.
 
-Keep the tabs open until you save the result. Temporary keys disappear on reload. The invitation and decision files contain proposal details. Use non-sensitive examples. [Two-tab and separate-device instructions](BROWSER.md) · [Testnet run log](TESTNET.md)
+- **Eli in the [Grant review demo](https://prodiggyy.github.io/NextSeat/#room) (V1).** Three seats opened. Eli took Civic Archive so Dee and Flo could cover the others. Follow the votes in [Grant decisions](https://prodiggyy.github.io/NextSeat/#registry) and the [Activity log](https://prodiggyy.github.io/NextSeat/#log). V1 identified proposals by title.
+- **Dee in [Check a grant](https://prodiggyy.github.io/NextSeat/#terms) (V2).** Only one seat opened, and Dee was first in line. Dee and Bea approved **USD 12,500**. Select **Add $1**, then **Check on Stellar**. The amount no longer matches. V2 also checks the work promised, proposal version and voting rules.
 
-## Why a separate registry?
+[Choose replacements](https://prodiggyy.github.io/NextSeat/#matches) lets you change who can serve. Each backup can take one seat. Of [512 possible combinations](research/results.json), 247 let us fill all three seats. NextSeat found all 247. Taking the first eligible person for each grant filled all seats in 168.
 
-The [July 6 Zcash Community Grants minutes](https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577) show why permission belongs to each proposal. One reviewer commented on ten decided items and recused from discussion and voting on Zaino. Other reviewers approved it. [Our public-data study](research/grants.md) found that a per-proposal SQLite allow list passed all six permission checks.
+## Run your own review
 
-NextSeat is for the case where a sponsor wants its **own registry** to enforce the panel’s decision. The registry calls the panel fixed at deployment, checks the exact motion and revision, and stores the sealed result once. Anyone can relay the decision. The applicant can inspect which account held each seat and which approvals counted.
+Open [Run a review](https://prodiggyy.github.io/NextSeat/#live). Play all six roles or let Bea vote in a second tab. Starting a review creates temporary accounts and publishes Testnet transactions. Use fictional details. Save your decision before closing the tab.
 
-The V2 proposal digest covers the round, proposal index, title, version, deliverable, declared whole-dollar budget and policy. That policy includes the ordered accounts, eligibility, deadlines and voting threshold. The contracts compare digests. People still decide which rules to publish and when to disclose a conflict.
+[Browser instructions](BROWSER.md) · [Testnet results](TESTNET.md) · [50-second animation of the earlier V1 review](demo/NextSeat.mp4)
 
-## Verify it independently
+## Why use Stellar?
 
-Python 3.11+ and the Stellar SDK are enough for the [standalone V2 check](verify/PACKET.md). Obtain the registry ID independently of the receipt. The command below uses the Open Works 01 registry. Run from the repository root.
+A sponsor can keep a separate public record of the decisions it recognizes. One Soroban contract manages the panel. A second contract, the award registry, asks that panel to confirm the proposal and the votes that still count. It can record each decision once.
+
+The [July 6 grant committee minutes](https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577) document a real reviewer stepping aside on one proposal while participating elsewhere. A database passed [our six permission checks](research/grants.md). Stellar lets a separate sponsor enforce the panel’s decision directly.
+
+We ran the examples ourselves. No outside reviewers or sponsors took part. The software records that a reviewer stepped aside. It cannot discover a conflict or verify someone’s employment.
+
+## Verify the V2 decision
+
+The [full receipt](examples/packet/receipt.json) includes 11 signed transactions and two refused simulations. The [standalone verifier](verify/PACKET.md) checks the proposal, eligible reviewers, signatures, contract code and [recorded decision](https://stellar.expert/explorer/testnet/tx/47ddcacbaef3bc76361fb7e2f8dd3c9afd2d4e3a36349825638f4dd9972279c5). Supply the registry address independently of the file.
+
+From the project root with Python 3.11+, run
 
 ~~~sh
 python -m pip install -r stellar/requirements.txt
 python -B verify/packet.py examples/packet/receipt.json --registry CDB5NEW4BH55VFAR5WAYEU2ZR45KYOW74UKAD6BF7PZCX6KISBFJRBY4 --online
 ~~~
 
-Omit `--online` for a local consistency check. The online check compares signed transactions, deployed code, panel and registry with Testnet. The browser’s smaller decision download has a [separate verification path](BROWSER.md#verify-the-exact-terms).
+Omit `--online` to check the saved evidence offline. Only the online check can confirm inclusion on Testnet. Network history may expire.
 
-### Offline checks
+### Run locally
 
-After installing the Python dependencies, use Node 22.12+ for the browser tests. The Stellar JavaScript SDK is bundled.
+Start `python -B serve.py` and open [127.0.0.1:48768](http://127.0.0.1:48768/). Live reviews still use public Testnet. For offline tests, use the installed Python dependencies and Node 22.12+.
 
 ~~~sh
 python -B verify/test_packet.py -v
@@ -53,24 +61,4 @@ node --test scripts/test-browser-testnet.cjs
 node scripts/check-ui.cjs
 ~~~
 
-[Contract tests and release hashes](contracts/README.md) · [Python runners](stellar/README.md) · [All recorded exercises](TESTNET.md)
-
-## Explore the original round
-
-The [V1 replay](https://prodiggyy.github.io/NextSeat/#room) focuses on three competing vacancies. Its motions bind grant titles only. When more seats open, a pending offer can move. An accepted seat stays assigned. The panel tries up to 64 assignments, maximizing filled seats and breaking ties by proposal order and reviewer priority.
-
-In the [matching lab](https://prodiggyy.github.io/NextSeat/#matches), change who can serve. Of [512 possible eligibility grids](research/results.json), 247 admit a complete assignment. NextSeat fills all seats in all 247. Choosing the first eligible reviewer in proposal order fills all seats in 168. Starting with the fewest options fills all seats in 232.
-
-[Original awards](https://prodiggyy.github.io/NextSeat/#registry) · [V1 evidence](https://prodiggyy.github.io/NextSeat/#log) · [50-second motion explainer](demo/NextSeat.mp4). The film illustrates the original V1 round. The current interface has changed.
-
-## Run locally
-
-~~~sh
-python -B serve.py
-~~~
-
-Open [127.0.0.1:48768](http://127.0.0.1:48768/). The static site lives in [site/](site/). Browser Testnet actions communicate directly with Stellar even when the optional Python signing service is disabled. [Legacy local controls](stellar/README.md) are separate.
-
-## Boundaries
-
-We ran every exercise ourselves with fictional grants and disposable accounts. Separate signing contexts demonstrate account separation. We have no outside users, sponsor pilot or endorsement. The MVP supports three grants, three seats each, one replaceable seat per grant and three shared alternates. It cannot discover undisclosed conflicts, verify human identities, compel acceptance or assess delivery. Testnet storage and transaction history may expire. This release has no Mainnet workflow.
+[Contract tests](contracts/README.md) · [Python runners](stellar/README.md) · [Source](https://github.com/Prodiggyy/NextSeat)
