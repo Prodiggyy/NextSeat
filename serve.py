@@ -103,22 +103,35 @@ class Handler(BaseHTTPRequestHandler):
                 and self.headers.get_all("Host") == [host]
                 and (origins == ["http://" + host] or (not origins and self.command != "POST")))
 
+    def reject_post(self, status, message):
+        # Return the error immediately. Windows can reset a connection if we
+        # close it with an unread body, hiding the response from the client.
+        self.respond(status, {"error": message})
+        lengths = self.headers.get_all("Content-Length") or []
+        if (not self.headers.get("Transfer-Encoding") and len(lengths) == 1
+                and re.fullmatch(r"[0-9]{1,4}", lengths[0]) and 0 < int(lengths[0]) <= 512):
+            self.connection.settimeout(1)
+            try:
+                self.rfile.read(int(lengths[0]))
+            except OSError:
+                pass
+
     def do_POST(self):
         jobs = self.server.jobs
         if not self.permitted() or not jobs.enabled:
-            return self.respond(403, {"error": "Local Testnet mode required"})
+            return self.reject_post(403, "Local Testnet mode required")
         if self.path not in ("/api/runs", "/api/room"):
-            return self.respond(404, {"error": "Unknown route"})
+            return self.reject_post(404, "Unknown route")
         tokens = self.headers.get_all("X-NextSeat") or []
         if len(tokens) != 1 or not secrets.compare_digest(tokens[0].encode(), jobs.token.encode()):
-            return self.respond(403, {"error": "Reload the page and try again"})
+            return self.reject_post(403, "Reload the page and try again")
         if self.path == "/api/room":
             lengths = self.headers.get_all("Content-Length") or []
             if (len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,4}", lengths[0])
                     or not 1 <= int(lengths[0]) <= 512
                     or self.headers.get("Transfer-Encoding")
                     or self.headers.get_content_type() != "application/json"):
-                return self.respond(400, {"error": "Expected a small JSON command"})
+                return self.reject_post(400, "Expected a small JSON command")
             try:
                 self.connection.settimeout(5)
                 command = parse_request(self.rfile.read(int(lengths[0])))
@@ -128,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(409, {"error": "Room unavailable for this action"})
             return self.respond(202, jobs.room.status())
         if self.headers.get("Transfer-Encoding") or self.headers.get("Content-Length", "0") != "0":
-            return self.respond(400, {"error": "This endpoint accepts no parameters"})
+            return self.reject_post(400, "This endpoint accepts no parameters")
         if not jobs.begin():
             return self.respond(409, {"error": "A round is already running"})
         self.respond(202, jobs.status())

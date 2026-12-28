@@ -1,5 +1,5 @@
 [workspace]
-members = ["panel", "registry"]
+members = ["panel", "registry", "review", "sponsor"]
 resolver = "2"
 
 [workspace.package]

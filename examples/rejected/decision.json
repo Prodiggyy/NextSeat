@@ -1,0 +1,42 @@
+{
+  "schema": "nextseat/decision-3",
+  "bundle": {
+    "packet": {
+      "schema": "nextseat/3",
+      "network": "Test SDF Network ; September 2015",
+      "form": {
+        "title": "Canopy",
+        "scope": "Map 12 shade sites.",
+        "budgetUSD": 2400,
+        "version": 2,
+        "size": 3,
+        "threshold": 3,
+        "mask": 7
+      },
+      "order": [
+        "GARD47C2A3I2Q57CRDWS6YXK7ZQPIXEPWY6KEMVKE6L7SC7S5FIXXGY5",
+        "GC64G27ITNCH5OJ4CGC2X7HUAAJNWO2DZBQCT27QDBGEDJ66DX735LXD",
+        "GCFIK2JPSDLHIZ2BWVJ6J6KM6ZKZ2ILAQRFBKTVSDZ4S2WEXUIS3DM3X",
+        "GBDVGYGYPWUUM2TRZ2C4XUH5OJEBAF27AVNOL2SIAQQMOJB7EBECO5QF",
+        "GCGPZB7DYSWMWY6QOLTSBG47W527GKN4NSQ3JAV6LN3UVMREEALQST4P",
+        "GC53MM6QLO55XUCBSXNK4FCHI7MVVGHMQYO7BE3RT5EUR2L7ZKEJXCZW"
+      ],
+      "sponsor": "GCWL2DBQLL2N7YGMLQ5CZQU7ZM42B54J3TF2AXTTYDRUVXHJHTTV3DRF",
+      "recipient": "GDZJL2GPVGEHFDFRVUHTWQQU7USLR35TFOUKLKDVIBGPJSTZIRZNX3TY",
+      "amount": "10000000",
+      "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "delay": 6,
+      "window": 120
+    },
+    "panel": "CCRAGN55ZMKBFEN4WM5TLPLC7CRYYCSFFHSSGMXEF2CSLJQHMHDMDV3W",
+    "sponsor": "CD3PXYNN7KL2HPMBFMUKJVRHYIV6MRT2PO4F6QWEFBVS5JBDZSTKGTXO"
+  },
+  "decision": {
+    "motion": "c0eb083a445f010ae945eb80bc49e154001ce07665af169fc054459501cd12ee",
+    "result": 2,
+    "rev": 4,
+    "votes": 1,
+    "no": 16,
+    "active": 25
+  }
+}

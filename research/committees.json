@@ -1,0 +1,78 @@
+[
+  {
+    "id": "two-reviewers",
+    "title": "One reviewer steps aside",
+    "change": "Two reviewers signed. One leaves before the community vote.",
+    "note": "The other review still counts. The replacement must review the same proposal.",
+    "committee": ["Ari", "Bea"],
+    "threshold": 2,
+    "ballot": true,
+    "proposals": [
+      {"id": "A", "signed": ["Ari", "Bea"], "leave": "Ari", "eligible": ["Dee", "Eli"]}
+    ]
+  },
+  {
+    "id": "revision",
+    "title": "The applicant revises the budget",
+    "change": "Both reviewers signed version 1. The applicant adds $1 in version 2.",
+    "note": "The earlier reviews cover the old amount. Both reviewers must sign again.",
+    "committee": ["Ari", "Bea"],
+    "threshold": 2,
+    "ballot": true,
+    "proposals": [
+      {"id": "A", "signed": ["Ari", "Bea"], "revise": true}
+    ]
+  },
+  {
+    "id": "mixed",
+    "title": "Three proposals before a vote",
+    "change": "One reviewer leaves the first proposal. The second changes. The third stays as submitted.",
+    "note": "One new review for the first, two for the second and none for the third.",
+    "committee": ["Ari", "Bea"],
+    "threshold": 2,
+    "ballot": true,
+    "proposals": [
+      {"id": "A", "signed": ["Ari", "Bea"], "leave": "Ari", "eligible": ["Dee"]},
+      {"id": "B", "signed": ["Ari", "Bea"], "revise": true},
+      {"id": "C", "signed": ["Ari", "Bea"]}
+    ]
+  },
+  {
+    "id": "five-person",
+    "title": "Five reviewers, three approvals needed",
+    "change": "Two proposals each lose one of their three approvals.",
+    "note": "Each proposal keeps two approvals. The second proposal needs the only backup who can cover both.",
+    "committee": ["Ari", "Bea", "Cam", "Jo", "Kai"],
+    "threshold": 3,
+    "ballot": false,
+    "proposals": [
+      {"id": "A", "signed": ["Ari", "Bea", "Jo"], "leave": "Ari", "eligible": ["Dee", "Eli"]},
+      {"id": "B", "signed": ["Bea", "Cam", "Kai"], "leave": "Cam", "eligible": ["Dee"]}
+    ]
+  },
+  {
+    "id": "early",
+    "title": "A reviewer leaves early",
+    "change": "Ari steps aside before anyone has voted.",
+    "note": "There are no earlier approvals to keep.",
+    "committee": ["Ari", "Bea", "Cam"],
+    "threshold": 2,
+    "ballot": false,
+    "proposals": [
+      {"id": "A", "signed": [], "leave": "Ari", "eligible": ["Dee", "Eli"]}
+    ]
+  },
+  {
+    "id": "shortage",
+    "title": "One backup for two vacancies",
+    "change": "Only Dee can cover either proposal. Each has lost one review.",
+    "note": "Only one proposal can move on to a vote. These counts cover the one that can proceed.",
+    "committee": ["Ari", "Bea"],
+    "threshold": 2,
+    "ballot": true,
+    "proposals": [
+      {"id": "A", "signed": ["Ari", "Bea"], "leave": "Ari", "eligible": ["Dee"]},
+      {"id": "B", "signed": ["Ari", "Bea"], "leave": "Ari", "eligible": ["Dee"]}
+    ]
+  }
+]

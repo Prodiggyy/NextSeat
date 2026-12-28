@@ -1,0 +1,160 @@
+{
+  "decision": {
+    "schema": "nextseat/decision-3",
+    "bundle": {
+      "packet": {
+        "schema": "nextseat/3",
+        "network": "Test SDF Network ; September 2015",
+        "form": {
+          "title": "Canopy",
+          "scope": "Map 12 shade sites.",
+          "budgetUSD": 2400,
+          "version": 2,
+          "size": 3,
+          "threshold": 3,
+          "mask": 7
+        },
+        "order": [
+          "GARD47C2A3I2Q57CRDWS6YXK7ZQPIXEPWY6KEMVKE6L7SC7S5FIXXGY5",
+          "GC64G27ITNCH5OJ4CGC2X7HUAAJNWO2DZBQCT27QDBGEDJ66DX735LXD",
+          "GCFIK2JPSDLHIZ2BWVJ6J6KM6ZKZ2ILAQRFBKTVSDZ4S2WEXUIS3DM3X",
+          "GBDVGYGYPWUUM2TRZ2C4XUH5OJEBAF27AVNOL2SIAQQMOJB7EBECO5QF",
+          "GCGPZB7DYSWMWY6QOLTSBG47W527GKN4NSQ3JAV6LN3UVMREEALQST4P",
+          "GC53MM6QLO55XUCBSXNK4FCHI7MVVGHMQYO7BE3RT5EUR2L7ZKEJXCZW"
+        ],
+        "sponsor": "GCWL2DBQLL2N7YGMLQ5CZQU7ZM42B54J3TF2AXTTYDRUVXHJHTTV3DRF",
+        "recipient": "GDZJL2GPVGEHFDFRVUHTWQQU7USLR35TFOUKLKDVIBGPJSTZIRZNX3TY",
+        "amount": "10000000",
+        "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "delay": 6,
+        "window": 120
+      },
+      "panel": "CCRAGN55ZMKBFEN4WM5TLPLC7CRYYCSFFHSSGMXEF2CSLJQHMHDMDV3W",
+      "sponsor": "CD3PXYNN7KL2HPMBFMUKJVRHYIV6MRT2PO4F6QWEFBVS5JBDZSTKGTXO"
+    },
+    "decision": {
+      "motion": "c0eb083a445f010ae945eb80bc49e154001ce07665af169fc054459501cd12ee",
+      "result": 2,
+      "rev": 4,
+      "votes": 1,
+      "no": 16,
+      "active": 25
+    }
+  },
+  "events": [
+    {
+      "label": "Create test accounts",
+      "tx": "a70daf8eb04759278d521f31a026a1a8703528bceb731ac0e918f90158c51a7b",
+      "ledger": 6492082
+    },
+    {
+      "label": "Upload review",
+      "tx": "9ca928ac40fb2e3682e093b69780ef04589a07a405d18cde46366dc261a61dde",
+      "ledger": 6492083
+    },
+    {
+      "label": "Deploy review",
+      "tx": "6091b47fb7f965afa07034f33d6778499a609c7a743a7096a261860504964a79",
+      "ledger": 6492084
+    },
+    {
+      "label": "Upload sponsor",
+      "tx": "59123e035b6ff265b7059cd367941e0ca119c9769ca0bd6e448258ccdc473102",
+      "ledger": 6492085
+    },
+    {
+      "label": "Deploy sponsor",
+      "tx": "2dc06a28a5437c339797bb8f15d1df956a42b396b72e38ff98899c1f89fca21d",
+      "ledger": 6492086
+    },
+    {
+      "label": "simulate",
+      "budgetUSD": 2400,
+      "code": 12,
+      "ledger": 6492086,
+      "tx": null,
+      "paid": false,
+      "result": 0,
+      "matches": true
+    },
+    {
+      "label": "approve",
+      "rank": 0,
+      "ledger": 6492087,
+      "tx": "fe165b0a6f281984c650e01a3f7c2ba33992ee358ff2be6bcef9941e4fcead7b",
+      "code": 0
+    },
+    {
+      "label": "approve",
+      "rank": 1,
+      "ledger": 6492088,
+      "tx": "fdbe826ad943e18c9264491f50d539000986fce148a52b26f7fabf815fce2436",
+      "code": 0
+    },
+    {
+      "label": "leave",
+      "rank": 1,
+      "ledger": 6492089,
+      "tx": "5529b8ec0c195b9fe21c234dcdead2973b88193adf297e2282ab22918ccdf3b0",
+      "code": 0
+    },
+    {
+      "label": "leave",
+      "rank": 2,
+      "ledger": 6492090,
+      "tx": "6e9a326c2e3ed4de93786a6019b5dbdd7b9a43630497a4f11c7a6598e778c02b",
+      "code": 0
+    },
+    {
+      "label": "accept",
+      "rank": 3,
+      "ledger": 6492091,
+      "tx": "72cfd58ab1699e8871b7e6070601c8fc2a89b8546d3c3adb7a8b26b51c2acb19",
+      "code": 0
+    },
+    {
+      "label": "accept",
+      "rank": 4,
+      "ledger": 6492092,
+      "tx": "836351afd444ffdf3bf0221612c44e9a8f0ac1418b3b63d7cbec5ce2676cb048",
+      "code": 0
+    },
+    {
+      "label": "reject",
+      "rank": 4,
+      "ledger": 6492093,
+      "tx": "79bd66f7d4bc87c57cf334ba5864635df729b25b678215dd48f737de114be739",
+      "code": 0
+    },
+    {
+      "label": "seal",
+      "rank": -1,
+      "ledger": 6492100,
+      "tx": "bb40513608884ef7c1db0d177654e99b07ad5f5ca74ee54d4a31088f9d1eb796",
+      "code": 0
+    },
+    {
+      "label": "simulate",
+      "budgetUSD": 2401,
+      "code": 10,
+      "ledger": 6492100,
+      "tx": null,
+      "paid": false,
+      "result": 2,
+      "matches": false
+    },
+    {
+      "label": "simulate",
+      "budgetUSD": 2400,
+      "code": 12,
+      "ledger": 6492100,
+      "tx": null,
+      "paid": false,
+      "result": 2,
+      "matches": true
+    }
+  ],
+  "before": 200000000,
+  "after": 200000000,
+  "ledger": 6492100
+}

@@ -1,8 +1,31 @@
-# Follow the decisions on Stellar Testnet
+# NextSeat on Stellar Testnet
 
-Start with the [one-dollar experiment](https://prodiggyy.github.io/NextSeat/#terms). The saved evidence contains a full award record plus two refusals. Only a signed, successful transaction counts as a recorded decision. A simulation previews a call and has no transaction hash.
+The [current demo](https://prodiggyy.github.io/NextSeat/#room) replays our first V3 run. Both runs used temporary accounts we operated. The application supports a separate reviewer device. The published exercises used a separate signing key through the same automated test process. There was no outside pilot.
 
-We operated every account in these exercises. They establish software behavior with fictional grants. We did not involve outside reviewers, recruit users or move grant funds.
+## V3 approved · Civic Archive
+
+[Decision](examples/milestone/decision.json) · [Activity](examples/milestone/activity.json) · [Panel](https://stellar.expert/explorer/testnet/contract/CDLOF326XEJVDS5TEFFGM6J5MCOAZ2DHUFSNRTS2KXL4UGZJBJ2Q7IFD) · [Sponsor](https://stellar.expert/explorer/testnet/contract/CC2SE5RDF35TZGXKGQRVOO65ZMXDPBM6YXAID2WV6A6U64MN5SG6HJD7)
+
+Twelve confirmed transactions, including five setup actions. Ari and Bea voted yes. [Ari stepped aside](https://stellar.expert/explorer/testnet/tx/705533edc0f7712c449fae481d2c44624468475719f4f1414d00b85f22bc98c7). Dee accepted and the panel still lacked a second vote. Dee voted yes and [the panel sealed the approval](https://stellar.expert/explorer/testnet/tx/38389e148b71330584a6ce562e5c4f9ed2ae681cc540d1db1508a435cd05b64f). The sponsor refused $12,501 in simulation. The unchanged $12,500 proposal unlocked [one test XLM](https://stellar.expert/explorer/testnet/tx/da4a25bc5cad593888e3cdfeaaef6e21d72d439643f63a0f850658799e2cbc54) at ledger 6,492,080. The recipient increased from 20 to 21 test XLM. An attempted duplicate failed in simulation.
+
+## V3 rejected · Canopy
+
+[Decision](examples/rejected/decision.json) · [Activity](examples/rejected/activity.json) · [Panel](https://stellar.expert/explorer/testnet/contract/CCRAGN55ZMKBFEN4WM5TLPLC7CRYYCSFFHSSGMXEF2CSLJQHMHDMDV3W) · [Sponsor](https://stellar.expert/explorer/testnet/contract/CD3PXYNN7KL2HPMBFMUKJVRHYIV6MRT2PO4F6QWEFBVS5JBDZSTKGTXO)
+
+Thirteen confirmed transactions. This proposal required all three votes. [Bea](https://stellar.expert/explorer/testnet/tx/5529b8ec0c195b9fe21c234dcdead2973b88193adf297e2282ab22918ccdf3b0) and [Cam](https://stellar.expert/explorer/testnet/tx/6e9a326c2e3ed4de93786a6019b5dbdd7b9a43630497a4f11c7a6598e778c02b) stepped aside. Dee and Eli joined. Eli voted no, so the panel [recorded a rejection](https://stellar.expert/explorer/testnet/tx/bb40513608884ef7c1db0d177654e99b07ad5f5ca74ee54d4a31088f9d1eb796). A sponsor simulation refused the original request. The recipient stayed at 20 test XLM.
+
+~~~sh
+node scripts/verify-decision.cjs examples/milestone/decision.json --sponsor CC2SE5RDF35TZGXKGQRVOO65ZMXDPBM6YXAID2WV6A6U64MN5SG6HJD7
+node scripts/verify-decision.cjs examples/rejected/decision.json --sponsor CD3PXYNN7KL2HPMBFMUKJVRHYIV6MRT2PO4F6QWEFBVS5JBDZSTKGTXO
+~~~
+
+Verification reads current contract state. The activity files include local observations of balances, transaction IDs and unsigned simulation results. Only successful transactions were published. No grant dollars changed hands. Testnet data can expire. See [reproduction steps](BROWSER.md).
+
+## Earlier V1 and V2 exercises
+
+Start with the [one-dollar experiment](https://prodiggyy.github.io/NextSeat/#oldterms). The saved evidence contains a full award record plus two refusals. Only a signed, successful transaction counts as a recorded decision. A simulation previews a call and has no transaction hash.
+
+We operated every account in these earlier exercises. They establish software behavior with fictional grants. We did not involve outside reviewers, recruit users or move grant funds.
 
 ## V2 · The $12,500 award
 
@@ -40,15 +63,15 @@ The online verifier matched all 11 transactions and both deployed contracts at T
 
 **One tab.** In a fresh run of the redesigned panel, Ari and Bea voted at ledgers 6,482,167 and 6,482,174. At 6,482,175 Ari stepped aside and Bea's vote remained. Dee accepted at 6,482,178 and [voted separately](https://stellar.expert/explorer/testnet/tx/a49a78ef04ee00ad3cd3c13f07994636f1b83de6d77ada5e01628376eaf2cffb) at 6,482,179. After the review period, the browser showed simulation refusal #10 for $12,501. The registry [recorded the original $12,500 decision at 6,482,188](https://stellar.expert/explorer/testnet/tx/985c9f290428a9d8b1ec83fa2d61b3954f27442248120ef7dc0a6910eb48fe75). This was a self-test with disposable accounts.
 
-**Two tabs.** We opened a [fresh browser round](https://prodiggyy.github.io/NextSeat/#live). Bea signed in the reviewer tab at ledger 6,481,718. Ari stepped aside at 6,481,726. Dee accepted at 6,481,730 and approved at 6,481,731. The [browser registry](https://stellar.expert/explorer/testnet/contract/CC3DYIFHY5H4B5QTSPVNQ3TZM3UNJ73K2WAV3F5C255IBYUX2ATR2MWW) [recorded revision 2 at 6,481,739](https://stellar.expert/explorer/testnet/tx/7cd6d5a680f075ee1b7e8509e0510471014cce44f82c3a1a3e9fe265f916bd17). The final transaction is the public check for this separate manual run. [Repeat it in your browser](BROWSER.md).
+**Two tabs.** We opened a [fresh browser round](https://prodiggyy.github.io/NextSeat/#batch). Bea signed in the reviewer tab at ledger 6,481,718. Ari stepped aside at 6,481,726. Dee accepted at 6,481,730 and approved at 6,481,731. The [browser registry](https://stellar.expert/explorer/testnet/contract/CC3DYIFHY5H4B5QTSPVNQ3TZM3UNJ73K2WAV3F5C255IBYUX2ATR2MWW) [recorded revision 2 at 6,481,739](https://stellar.expert/explorer/testnet/tx/7cd6d5a680f075ee1b7e8509e0510471014cce44f82c3a1a3e9fe265f916bd17). The final transaction is the public check for this separate manual run. [Repeat it in your browser](BROWSER.md).
 
 **The browser adapter in Node.** [Open Library](examples/adapter.json) used the same [JavaScript adapter](site/testnet.js) with a separate reviewer key, version 3, a $4,900 budget and a commitment to index 60 public-domain books. The [script](scripts/round.cjs) exercised 11 signed transactions and three refused simulations. The refusals covered missing quorum, changed terms and a duplicate. The [award was recorded at 6,481,694](https://stellar.expert/explorer/testnet/tx/89c3bdb6b0af4f82cbd78c36e4dcac2eefe7a87ece0901485e0bea79fc96b13a). Its log includes transaction hashes, terms and final state.
 
-A decision saved by the live browser is a smaller `nextseat/decision-2` file. Check it against a separately obtained registry address [in the browser](https://prodiggyy.github.io/NextSeat/#terms). The standalone Python packet verifier expects the full historical Open Works receipt, which includes signed transaction metadata.
+A decision saved by the live browser is a smaller `nextseat/decision-2` file. Check it against a separately obtained registry address [in the browser](https://prodiggyy.github.io/NextSeat/#oldterms). The standalone Python packet verifier expects the full historical Open Works receipt, which includes signed transaction metadata.
 
 ## V1 · Three-grant replay and variants
 
-These earlier rounds commit to grant titles only. The [original replay](https://prodiggyy.github.io/NextSeat/#room), [awards](https://prodiggyy.github.io/NextSeat/#registry) and [evidence](https://prodiggyy.github.io/NextSeat/#log) are separate from V2.
+These earlier rounds commit to grant titles only. The [original replay](https://prodiggyy.github.io/NextSeat/#archive), [awards](https://prodiggyy.github.io/NextSeat/#registry) and [evidence](https://prodiggyy.github.io/NextSeat/#log) are separate from V2.
 
 | Run | Eligibility masks | Signed successes including setup | Refused simulations | Awards |
 |---|---|---:|---:|---:|

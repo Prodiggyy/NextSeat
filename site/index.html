@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      NextSeat — Grant reviews on Stellar
+      NextSeat — Verify grant decisions and test payments on Stellar
     </title>
     <meta
       name="description"
@@ -42,18 +42,26 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="desk.css" />
-    <link rel="stylesheet" href="cinema.css?scf=1" />
+    <link rel="stylesheet" href="cinema.css?v=3" />
+    <link rel="stylesheet" href="focus.css?v=3" />
     <link rel="preload" as="image" href="auditorium.jpg" />
     <script src="vendor/stellar-sdk.min.js" defer></script>
-    <script src="testnet.js" defer></script>
+    <script src="testnet.js?v=3" defer></script>
     <script src="data/wasm.js" defer></script>
     <script src="data/award.js" defer></script>
     <script src="data/record.js" defer></script>
     <script src="logic.js" defer></script>
     <script src="live.js" defer></script>
-    <script src="studio.js?scf=1" defer></script>
-    <script src="terms.js?scf=1" defer></script>
-    <script src="app.js?scf=1" defer></script>
+    <script src="studio.js?v=3" defer></script>
+    <script src="terms.js?v=3" defer></script>
+    <script src="data/release.js?v=3" defer></script>
+    <script src="data/rejected.js?v=3" defer></script>
+    <script src="data/milestone.js?v=3" defer></script>
+    <script src="review.js?v=3" defer></script>
+    <script src="comparison.js?v=3" defer></script>
+    <script src="stage.js?v=3" defer></script>
+    <script src="committee.js?v=3" defer></script>
+    <script src="app.js?v=3" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -90,17 +98,21 @@
           <span aria-hidden="true">×</span> Close
         </button>
         <nav aria-label="Primary">
-          <a href="#room">Grant review demo</a><a href="#live">Run a review</a
-          ><a href="#terms">Check a grant</a>
-          <a href="#matches">Choose replacements</a
-          ><a href="#registry">Grant decisions</a
-          ><a href="#log">Activity log</a>
+          <a href="#room">Grant review demo</a>
+          <a href="#live">Run a review</a>
+          <a href="#terms">Test the $1 change</a>
+          <a href="#proof">Payment receipt</a>
+          <a href="#verify">Verify a decision</a>
+          <a href="#compare">Compare workflows</a>
         </nav>
         <div class="extras">
-          <button data-open="about">How it works ↗</button>
-          <button data-open="network">Stellar Testnet ↗</button>
+          <button data-open="overview">How it works ↗</button>
+          <a href="#matches">Match reviewers ↗</a>
+          <a href="#batch">Three-grant review ↗</a>
+          <a href="#archive">Earlier demo ↗</a>
+          <a href="#log">Earlier activity ↗</a>
           <a
-            href="https://prodiggyy.github.io/NextSeat/NextSeat.mp4?scf=1"
+            href="https://prodiggyy.github.io/NextSeat/NextSeat.mp4?v=3"
             target="_blank"
             rel="noopener"
             >Watch the 50-second demo ↗</a

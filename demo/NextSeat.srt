@@ -1,57 +1,59 @@
 1
 00:00:00,000 --> 00:00:05,500
-Stellar Community Fund panels inspired
-this fictional vote on Civic Archive.
+A fictional panel inspired by the
+Stellar Community Fund.
 
 2
-00:00:05,500 --> 00:00:08,550
-Ari works there and steps aside.
-Bea’s vote stays.
+00:00:05,500 --> 00:00:08,500
+Civic Archive requests $12,500.
 
 3
-00:00:08,550 --> 00:00:11,500
-Our panel needs two votes. Dee is invited.
+00:00:08,500 --> 00:00:11,500
+Digitize 200 public records.
+Publish an open index.
 
 4
-00:00:11,500 --> 00:00:15,000
-Two more seats open.
-If Dee says yes, both need Flo.
+00:00:11,500 --> 00:00:16,500
+Two of three reviewers must vote yes.
+Ari and Bea both do.
 
 5
-00:00:15,000 --> 00:00:19,500
-One grant per replacement.
-Inviting Eli frees Dee and Flo.
+00:00:16,500 --> 00:00:22,500
+Ari works for Civic Archive and steps
+aside. Only Bea’s vote still counts.
 
 6
-00:00:19,500 --> 00:00:25,000
-Eli accepts the seat. Ari’s vote is gone.
-Only Bea has voted yes so far.
+00:00:22,500 --> 00:00:25,500
+Dee accepts the seat. Bea’s vote stays.
 
 7
-00:00:25,000 --> 00:00:28,500
-Eli votes yes. There’s still time
-to report a conflict.
+00:00:25,500 --> 00:00:28,500
+Dee casts a new yes vote.
 
 8
-00:00:28,500 --> 00:00:32,000
-A test confirms it’s too early
-to record the decision.
+00:00:28,500 --> 00:00:31,500
+Reviewers can still flag a conflict.
 
 9
-00:00:32,000 --> 00:00:38,500
-NextSeat checks Bea’s and Eli’s votes.
-Anyone can verify the decision on Stellar.
+00:00:31,500 --> 00:00:34,500
+The panel records approval on Stellar.
 
 10
-00:00:38,500 --> 00:00:41,500
-NextSeat blocks a duplicate in a test.
+00:00:34,500 --> 00:00:38,000
+The sponsor contract checks the
+$12,500 budget.
 
 11
-00:00:41,500 --> 00:00:44,500
-Each grant has one final decision.
+00:00:38,000 --> 00:00:42,500
+In a simulation, it rejects a copy
+asking for $12,501.
 
 12
-00:00:44,500 --> 00:00:50,000
-The Activity log shows 22 Testnet actions
-and 7 blocked attempts in simulations.
+00:00:42,500 --> 00:00:47,000
+On the original terms, the sponsor
+releases 1 test XLM for milestone one.
+
+13
+00:00:47,000 --> 00:00:50,000
+No dollars or real money moved.
 
