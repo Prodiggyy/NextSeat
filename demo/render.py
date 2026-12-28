@@ -177,10 +177,7 @@ def vote(name, state, x, y, color=GREEN):
         text(state, x, y+42, 26, 540, color, "c")
 
 
-def headline(t, one, two, body, width=690, x=91, y=341, tag=None, size=99):
-    if tag:
-        with enter(t, .02):
-            label(tag, x+5, y-126, IRIS)
+def headline(t, one, two, body, width=690, x=91, y=341, size=99):
     with enter(t, .07):
         text(one, x, y, size, 600, limit=width)
     with enter(t, .16):
@@ -198,14 +195,17 @@ def demo_flag(t, words, x, y, width):
 
 def panel(t, after=False):
     if not after:
+        with enter(t, 0, 15):
+            text("A fictional review inspired by", 96, 201, 39, 550)
+            text("Stellar Community Fund panels.", 96, 248, 39, 630, IRIS)
         headline(t, "Can Ari’s", "vote count?",
-                 ["Ari and Bea voted to fund Civic Archive.", "But Ari works there."],
-                 649, tag="01    /    Grant review", size=119)
+                 ["Ari and Bea voted to fund Civic Archive.", "Ari works there."],
+                 649, y=398, size=119)
     else:
         headline(t, "Ari steps aside.", "Bea’s vote stays.",
-                 ["This grant needs two yes votes.", "NextSeat invites Dee to replace Ari."],
-                 654, tag="02    /    A conflict of interest", size=96)
-        demo_flag(t, "Test   /   An empty seat blocks approval", 95, 671, 642)
+                 ["Our example needs two yes votes.", "NextSeat invites Dee to replace Ari."],
+                 654, size=96)
+        demo_flag(t, "The grant must wait for a new reviewer.", 95, 671, 642)
     change = ease((t-.12)/.58) if after else 0
     rect(791, 181, 720, 548, LILAC, 35)
     text("Civic Archive", 831, 247, 35, 650)
@@ -229,7 +229,7 @@ def panel(t, after=False):
 def match(t):
     shift = ease((t-3.30)/.74)
     with enter(t):
-        label("03    /    Ari leaves all three grants", 95, 207, LIGHT)
+        text("Ari leaves two more grant panels.", 95, 196, 38, 540, LIGHT)
     with enter(t, .11):
         text("Three open seats.", 92, 322, 90, 590, PAPER, limit=685)
     with enter(t, .20):
@@ -265,25 +265,24 @@ def match(t):
 
 
 def accepted(t):
-    headline(t, "Eli joins", "the panel.",
-             ["Eli must cast a fresh vote.", "So far, only Bea has voted yes."],
-             680, tag="04    /    Civic Archive", size=118)
-    demo_flag(t, "Test   /   One vote isn’t enough", 95, 673, 586)
+    headline(t, "Eli accepts", "the seat.",
+             ["Eli agrees to review Civic Archive.", "Only Bea has voted yes so far."],
+             680, size=118)
+    demo_flag(t, "Eli still needs to vote.", 95, 673, 361)
     with enter(t, .08, 55, .86):
         circle(1142, 445, 301, LILAC)
         seat("mint", 1143, 669, 377+8*ease(t/4))
     with enter(t, .46):
         rect(1035, 667, 214, 61, WHITE, 31)
-        text("Eli   /   No vote", 1142, 708, 31, 640, VIOLET, "c")
+        text("Eli", 1142, 708, 31, 640, VIOLET, "c")
 
 
 def waiting(t):
-    with enter(t):
-        label("05    /    Civic Archive", 97, 203, IRIS)
     with enter(t, .09):
         text("Eli votes yes.", 92, 318, 103, 595)
     with enter(t, .20):
-        text("Time to flag a conflict.", 92, 422, 107, "i", IRIS, limit=1010)
+        text("A short pause.", 92, 422, 107, "i", IRIS, limit=1010)
+        text("Reviewers still have time to report a conflict.", 96, 501, 40, 480, MUTED)
     with enter(t, .27):
         text("Bea + Eli", 1486, 304, 46, 630, INK, "r")
         text("2 of 2 yes votes", 1486, 359, 35, 565, GREEN, "r")
@@ -302,19 +301,17 @@ def waiting(t):
             else:
                 circle(pos, y, 11, PAPER)
         text("Second yes vote", x-15, 660, 32, 610)
-        text(f"Ledger {FRESH['ledger']:,}", x-15, 704, 31, 500, MUTED)
         text("Review ends", x+span+15, 660, 32, 610, INK, "r")
-        text(f"Ledger {FRESH['states'][0]['ready']:,}", x+span+15, 704, 31, 500, MUTED, "r")
     with layer(1-ease((t-5.03)/.35)):
-        demo_flag(t, "Test   /   Too early to record", 546, 658, 508)
+        demo_flag(t, "Too early to record the decision", 546, 635, 508)
     with layer(ease((t-5.42)/.3)):
-        text("Ready to record", 800, 698, 33, 620, GREEN, "c")
+        text("Ready to record", 800, 660, 33, 620, GREEN, "c")
 
 
 def registered(t):
     headline(t, "Civic Archive", "gets approval.",
-             ["NextSeat checks the votes and records", "the decision. Anyone can verify it."],
-             658, tag="06    /    On Stellar Testnet", size=98)
+             ["NextSeat records both votes on", "Stellar Testnet. Anyone can check."],
+             658, size=98)
     with enter(t, .1, 59, .77):
         x = 822
         rect(x+9, 186, 651, 551, 0xffdad8ed, 18)
@@ -333,12 +330,9 @@ def registered(t):
             rect(x+45, 600, 561, 83, 0xffe5f3e8, 13)
             check(x+84, 642, GREEN, 14)
             text("Recorded", x+118, 654, 36, 660, GREEN)
-            text("01 / 03", x+574, 653, 29, 550, GREEN, "r")
 
 
 def replay(t):
-    with enter(t):
-        label("07    /    Final decisions", 95, 206, LIGHT)
     with enter(t, .1):
         text("Can it count twice?", 92, 322, 96, 590, PAPER, limit=900)
     with enter(t, .33):
@@ -360,8 +354,8 @@ def replay(t):
 
 def ending(t):
     headline(t, "Follow", "every vote.",
-             [f"See {COUNT} actions on Stellar Testnet", f"and {REJECTED} blocked attempts in simulations."],
-             690, tag="08    /    Example grants only", size=116)
+             [f"See {COUNT} actions on Stellar Testnet", f"and {REJECTED} blocked attempts in simulations.", "No money moved."],
+             690, size=116, y=320)
     with enter(t, .60):
         rect(95, 665, 417, 77, IRIS, 17)
         text("Open Activity log", 125, 715, 33, 630, WHITE)
@@ -378,24 +372,24 @@ def ending(t):
 
 
 SCENES = [
-    (0, lambda t: panel(t), PAPER, "Grant review", "ari-garden"),
-    (5.5, lambda t: panel(t, True), PAPER, "Ari steps aside", "leave-archive"),
-    (11.5, match, IRIS, "Replacements", "leave-atlas"),
-    (19.5, accepted, PAPER, "Eli joins", "accept-archive"),
-    (25, waiting, PAPER, "Two yes votes", "approve-archive"),
-    (32, registered, LILAC, "Final decision", "record-archive"),
-    (38.5, replay, IRIS, "Duplicate check", None),
-    (44.5, ending, PAPER, "Activity log", None),
+    (0, lambda t: panel(t), PAPER),
+    (5.5, lambda t: panel(t, True), PAPER),
+    (11.5, match, IRIS),
+    (19.5, accepted, PAPER),
+    (25, waiting, PAPER),
+    (32, registered, LILAC),
+    (38.5, replay, IRIS),
+    (44.5, ending, PAPER),
 ]
 
 
 def frame(t):
     i = max(k for k, scene in enumerate(SCENES) if scene[0] <= t)
-    start, draw, bg, title, key = SCENES[i]
+    start, draw, bg = SCENES[i]
     C.clear(bg)
     local = t-start
     dark = bg == IRIS
-    fg, soft, quiet = (PAPER, LIGHT, DARKLINE) if dark else (INK, MUTED, LINE)
+    fg, quiet = (PAPER, DARKLINE) if dark else (INK, LINE)
     draw(local)
     if dark:
         rect(93, 51, 48, 48, PAPER, 11)
@@ -403,17 +397,9 @@ def frame(t):
     else:
         C.drawImageRect(MARK, sk.Rect.MakeXYWH(92, 52, 45, 45), SAMPLE)
     text("NextSeat", 151, 89, 41, 770, fg, tracking=-2.3)
-    circle(1075, 75, 7, LEAF if dark else GREEN)
-    text("Stellar Testnet   /   Animated walkthrough", 1502, 85, 26, 535, soft, "r", limit=405)
     rule(96, 126, 1502, 126, quiet, 1.6)
     rule(96, 798, 1502, 798, quiet, 3)
     rule(96, 798, 96+1406*t/DURATION, 798, LEAF if dark else IRIS, 4)
-    text(f"{i+1:02}   /   {len(SCENES):02}        {title}", 96, 853, 27, 600, fg)
-    if key:
-        label_text = f"Ledger {STEP[key]['ledger']:,}"
-    else:
-        label_text = "Three awards recorded" if i == 6 else "Testnet only    /    No grant funds moved"
-    text(label_text, 1502, 853, 27, 520, soft, "r")
     # Short page-turn transitions only at major changes in background.
     if i+1 < len(SCENES) and SCENES[i+1][2] != bg:
         q = ease((t-SCENES[i+1][0]+.36)/.36)
@@ -424,9 +410,9 @@ def frame(t):
 
 
 CAPTIONS = [
-    (0, 5.5, "Ari and Bea voted to fund Civic Archive.\nCan Ari’s vote count if Ari works there?"),
-    (5.5, 8.55, "Ari steps aside. Only Bea’s vote counts."),
-    (8.55, 11.5, "Two votes needed. NextSeat invites Dee."),
+    (0, 5.5, "Stellar Community Fund panels inspired\nthis fictional vote on Civic Archive."),
+    (5.5, 8.55, "Ari works there and steps aside.\nBea’s vote stays."),
+    (8.55, 11.5, "Our panel needs two votes. Dee is invited."),
     (11.5, 15, "Two more seats open.\nIf Dee says yes, both need Flo."),
     (15, 19.5, "One grant per replacement.\nInviting Eli frees Dee and Flo."),
     (19.5, 25, "Eli accepts the seat. Ari’s vote is gone.\nOnly Bea has voted yes so far."),

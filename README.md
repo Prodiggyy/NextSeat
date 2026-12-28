@@ -2,13 +2,15 @@
 
 **Replace a grant reviewer without restarting the vote.**
 
-A grant committee decides which projects should get funding. If a reviewer reports a conflict of interest, NextSeat removes that reviewer’s vote on the affected grant, keeps the other votes and invites a replacement. Applicants can check who approved their grant and what the reviewers agreed to.
+A grant committee decides which projects should get funding. If a reviewer reports a conflict of interest, NextSeat removes that reviewer’s vote on the affected grant, keeps the other votes and invites a replacement. Applicants can check who approved their grant and what the reviewers agreed to on Stellar.
 
 [**Grant review demo**](https://prodiggyy.github.io/NextSeat/#room) · [Run a review](https://prodiggyy.github.io/NextSeat/#live) · [Check a grant](https://prodiggyy.github.io/NextSeat/#terms) · [One-minute walkthrough](PITCH.md)
 
 ## Try the demo
 
-Civic Archive wants to digitize public records. It needs two approvals from three reviewers. Ari and Bea say yes. Then Ari discloses a conflict. In our fictional example, **Ari works for Civic Archive**.
+The [Stellar Community Fund’s review panels](https://communityfund.stellar.org/governance) inspired this fictional example. We designed the voting and replacement rules for NextSeat.
+
+Civic Archive wants to digitize public records. Our example panel needs two approvals from three reviewers. Ari and Bea say yes. Then Ari discloses a conflict. **Ari works for Civic Archive**, the group asking for funding.
 
 Select **Remove Ari’s vote**. Bea’s approval stays. Ari’s vote on a different proposal still counts. The replacement gets a seat and must decide how to vote.
 
@@ -19,7 +21,7 @@ The demo replays a completed review on **Stellar Testnet**, a public practice ne
 We ran two separate reviews of Civic Archive.
 
 - **Eli in the [Grant review demo](https://prodiggyy.github.io/NextSeat/#room) (V1).** Three seats opened. Eli took Civic Archive so Dee and Flo could cover the others. Follow the votes in [Grant decisions](https://prodiggyy.github.io/NextSeat/#registry) and the [Activity log](https://prodiggyy.github.io/NextSeat/#log). V1 identified proposals by title.
-- **Dee in [Check a grant](https://prodiggyy.github.io/NextSeat/#terms) (V2).** Only one seat opened, and Dee was first in line. Dee and Bea approved **USD 12,500**. Select **Add $1**, then **Check on Stellar**. The amount no longer matches. V2 also checks the work promised, proposal version and voting rules.
+- **Dee in [Check a grant](https://prodiggyy.github.io/NextSeat/#terms) (V2).** Only one seat opened, and Dee was first in line. Dee and Bea approved **$12,500 to digitize 200 public records and publish an open index**. Select **Add $1**, then **Check on Stellar**. The amount no longer matches. V2 also checks the work promised, proposal version and voting rules.
 
 [Choose replacements](https://prodiggyy.github.io/NextSeat/#matches) lets you change who can serve. Each backup can take one seat. Of [512 possible combinations](research/results.json), 247 let us fill all three seats. NextSeat found all 247. Taking the first eligible person for each grant filled all seats in 168.
 
@@ -31,9 +33,7 @@ Open [Run a review](https://prodiggyy.github.io/NextSeat/#live). Play all six ro
 
 ## Why use Stellar?
 
-A sponsor can keep a separate public record of the decisions it recognizes. One Soroban contract manages the panel. A second contract, the award registry, asks that panel to confirm the proposal and the votes that still count. It can record each decision once.
-
-The [July 6 grant committee minutes](https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577) document a real reviewer stepping aside on one proposal while participating elsewhere. A database passed [our six permission checks](research/grants.md). Stellar lets a separate sponsor enforce the panel’s decision directly.
+A sponsor can check a committee’s decision without needing access to its internal records. Two programs on Stellar, called Soroban contracts, work together. The first manages the panel and its votes. The second, the award registry, asks the panel to confirm the exact proposal and the votes that still count. It records each decision once. The applicant can check the same public record.
 
 We ran the examples ourselves. No outside reviewers or sponsors took part. The software records that a reviewer stepped aside. It cannot discover a conflict or verify someone’s employment.
 

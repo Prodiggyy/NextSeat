@@ -72,7 +72,7 @@ const studio = (function () {
     packets: b.packets,
   });
   function setup() {
-    main.innerHTML = `<section class="deskhead"><div>${label("Run a review · Stellar Testnet")}<h1>Who approves this grant?</h1><p>Edit the first of three sample grants. Approve it as Ari and Bea, then have Ari step aside. Watch whose vote still counts.</p></div>${link("Check a grant " + icon("right"), "terms", "outline")}</section>
+    main.innerHTML = `<section class="deskhead"><div>${label("Run a review · Stellar Testnet")}<h1>Try your own grant review.</h1><p>Play the reviewers on a fictional panel inspired by the Stellar Community Fund. Vote yes as Ari and Bea. Then have Ari step aside and check whose vote still counts. No real money moves.</p></div>${link("Check a grant " + icon("right"), "terms", "outline")}</section>
   <form class="lab new-panel" id="new-panel">
     <section class="paper brief"><div class="sectionhead"><h2>Grant proposal</h2></div>
     ${input("title", "Proposal title", draft.title, 60, 'autocomplete="off"')}

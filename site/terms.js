@@ -14,10 +14,13 @@ const documentsDesk = (function () {
   const capsule = () =>
     `<section class="highlight"><div><span class="label">Check a grant · Separate review</span><h2>Would the votes still count at $12,501?</h2><p>In this review, only one grant needed a replacement, so Dee took Ari’s place. Dee and Bea approved $12,500. Try adding one dollar and see if the amount still matches their votes.</p></div>${link("Check the grant amount " + icon("right"), "terms", "primary")}</section>`;
   const research = () =>
-    `<section class="field"><div>${label("A real grant committee")}<h2>A reviewer can step aside on just one grant.</h2></div><div><p>At a Zcash Community Grants meeting on July 6, 2026, one reviewer commented on ten proposals. When the committee considered a project called Zaino, that reviewer stayed out of the discussion and the vote. The other reviewers approved it.</p><p>That’s why NextSeat tracks who can vote on each grant separately. We studied the public meeting notes. The committee did not use NextSeat.</p><div class="refs">${external("https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577", "Read the meeting notes")}${external(source + "/blob/main/research/grants.md", "See what we tested")}</div></div></section>`;
+    `<section class="field"><h2>Why the Stellar Community Fund?</h2>
+    <div><p>The Stellar Community Fund brings experts together to review projects built on Stellar. What happens if one of those reviewers works for a team asking for funding?</p>
+    <p>We built NextSeat to show how that could work. The panel, projects and voting rules in this demo are fictional. You can check who approved each grant on Stellar Testnet, a public network for testing. No money changed hands.</p>
+    <div class="refs">${external("https://communityfund.stellar.org/governance", "How the Fund reviews projects")}${openBtn("How NextSeat checks votes " + icon("out"), "network")}</div></div></section>`;
   function testing() {
     main.innerHTML = `<section class="deskhead"><div>${label("Check a grant · Separate review")}<h1>Can you add $1 without a new vote?</h1>
-  <p>Dee and Bea approved $12,500 for Civic Archive. Select <strong>Add $1</strong>, then <strong>Check on Stellar</strong>. You’ll see why the same votes can’t approve $12,501.</p></div>${link("Run a review " + icon("right"), "live", "outline")}</section>
+  <p>In this separate demo, Dee and Bea approved $12,500 for Civic Archive to digitize 200 public records. Select <strong>Add $1</strong>, then <strong>Check on Stellar</strong> to see why their votes can’t approve $12,501.</p></div>${link("Run a review " + icon("right"), "live", "outline")}</section>
   <div class="lab terms"><form class="paper brief" id="term-form">
   <div class="sectionhead"><h2>Edit a copy</h2>${btn("Reset " + icon("reset"), "reset")}</div>
   <div class="amounts"><label>Budget in USD<input type="number" name="amount" value="12500" min="1" max="999999999" required></label>

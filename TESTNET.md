@@ -67,4 +67,4 @@ python -B verify/check.py --data examples/repeat
 python -B verify/exercises.py
 ~~~
 
-[Reproduction instructions](stellar/README.md) · [Original verifier](verify/README.md) · [Public grant case study](research/grants.md)
+[Reproduction instructions](stellar/README.md) · [Original verifier](verify/README.md) · [Stellar grant review experiments](research/grants.md)

@@ -1,6 +1,8 @@
 # Run a grant review in your browser
 
-Three people review Civic Archive’s request to digitize public records. Two must approve. Imagine Ari works for Civic Archive and has to step aside. Can a replacement approve the project?
+The [Stellar Community Fund’s review panels](https://communityfund.stellar.org/governance) inspired this fictional exercise. We chose the rules for this demo.
+
+Three people review Civic Archive’s request for funding to digitize public records. Two must approve. Ari works for Civic Archive, so Ari steps aside. Watch what happens to the vote when a replacement joins.
 
 [Run a review](https://prodiggyy.github.io/NextSeat/#live) uses **Stellar Testnet**, a public practice network. Use fictional details only. No wallet is required. No grant money moves.
 
@@ -35,7 +37,9 @@ The invitation contains all three proposals and public accounts. The reviewer pa
 
 Get the registry address separately from the decision file. In [Check a grant](https://prodiggyy.github.io/NextSeat/#terms), enter that address and select your downloaded decision. The browser checks the terms and votes against Testnet. The file stays on your device.
 
-The site also offers a [full V2 receipt](examples/packet/receipt.json) for a separate, completed example. Use its [Python verifier](verify/PACKET.md) to check signed transactions. The [Grant review demo](https://prodiggyy.github.io/NextSeat/#room) is an earlier V1 replay in which Eli replaces Ari after three seats open.
+The site also has two completed examples. In the [Grant review demo](https://prodiggyy.github.io/NextSeat/#room) (V1), three seats opened and Eli replaced Ari. In [Check a grant](https://prodiggyy.github.io/NextSeat/#terms) (V2), only one seat opened. Dee and Bea approved $12,500 to digitize 200 public records and publish an open index. Select **Add $1**, then **Check on Stellar** to see the mismatch.
+
+The [full V2 receipt](examples/packet/receipt.json) includes the signed transactions for that second example. Use the [Python verifier](verify/PACKET.md) to check them independently.
 
 ## For developers
 

@@ -1,50 +1,91 @@
-# What happens when a reviewer leaves?
+# Who reviewed which version of a grant?
 
-**One reviewer, eleven decisions, one recusal.** The [July 6 Zcash Community
-Grants minutes](https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577)
-attribute remarks to the same reviewer on ten decided items. On Zaino, the
-reviewer stepped away from discussion and voting. The committee approved
-the grant. Our [case study](grants.md) examines all 16 agenda items, compares
-three permission policies and tests the corresponding rule in a separate
-fictional Testnet round.
+The Stellar Community Fund (SCF) [Open Track](https://stellar.gitbook.io/scf-handbook/scf-awards/build-award/open-track)
+assigns two reviewers from the quarter’s delegate panel to a submission.
+Teams can revise their proposals after feedback. Eligible submissions then
+go to a community vote. SCF also [asks delegates](https://stellar.gitbook.io/scf-handbook/scf-awards/build-award/quarterly-governance-process)
+to confirm participation after selection and flag changes in availability early.
+
+That sequence raises a practical question for a grant sponsor. **If a
+reviewer steps aside or the budget changes, which approvals still count?**
+The handbook describes the workflow. We have no evidence of a voting
+error at SCF or of demand from SCF for NextSeat.
+
+## What we tested on Stellar
+
+In our fictional **Open Works 01** round, Civic Archive requested $12,500
+to digitize 200 records and publish an open index. Ari and Bea approved.
+When Ari stepped aside, only Bea’s approval remained. Dee took the seat
+and cast a new vote. The registry refused $12,501 in a simulation and
+[recorded $12,500 on Testnet](https://stellar.expert/explorer/testnet/tx/47ddcacbaef3bc76361fb7e2f8dd3c9afd2d4e3a36349825638f4dd9972279c5).
+
+We chose three seats, two required approvals and a six-ledger wait for
+this experiment. SCF runs its own review and voting process. We controlled
+every account, moved no grant funds and ran no outside pilot.
+
+[Follow the two Testnet experiments](grants.md) · [Check the V2 receipt](../verify/PACKET.md)
+
+## Can three replacements cover three grants?
+
+In the [original three-grant replay](../site/data/proof.json), Civic Archive
+can use Dee or Eli. Signal Garden and Open Atlas can each use Dee or Flo.
+If Dee takes Civic Archive first, only Flo remains for two grants. With all
+three offers still open, assigning **Eli, Dee and Flo** in grant order covers
+all three. The panel can change a pending offer. It leaves accepted seats in place.
+
+We checked all 512 ways to mark three replacements eligible or ineligible
+for three grants. Each person could fill one vacancy. Taking the first
+available person filled all three seats in **168** cases. Starting with the
+grant that had the fewest choices raised that to **232**. Checking every
+assignment found all **247** cases with a full solution. Ties follow grant
+order, then reviewer priority.
+
+A centralized solver can achieve the same result. Stellar lets a separate
+registry check the current panel and the exact proposal before it records
+a decision. These counts measure coverage. User demand remains untested.
+
+## Supplementary research from other programs
+
+### Grant committees
+
+The [July 6 Zcash Community Grants minutes](https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577)
+attribute remarks to one reviewer on ten decided items. That reviewer
+stepped aside on Zaino. Our [historical case study](grants.md#supplementary-research-from-another-grant-committee)
+examines all 16 agenda items and compares three permission policies.
 
 An earlier [Zcash Foundation vacancy](https://zfnd.org/moving-forward-addressing-the-zomgs-seat-vacancy/)
-involved a different problem. A committee member resigned. The sixth-ranked
-candidate declined and the seventh accepted.
+involved a resignation. The sixth-ranked candidate declined and the
+seventh accepted. These records describe other committees’ decisions.
 
-NextSeat targets public grant panels where an independent sponsor needs
-to verify who could approve a decision. The [Stellar Community Fund](https://stellar.gitbook.io/scf-handbook/scf-awards/build-award/quarterly-governance-process)
-has its own selection and confirmation rules. We have no evidence that it
-would adopt NextSeat. **These records establish the problem. Product-market
-fit remains untested.** No users were recruited and no sponsor ran a pilot.
+### Conference reviewer assignments
 
-## Can three alternates cover three vacancies?
+We tested the three matching methods on hypothetical groups drawn from
+conference bids. Each cell counts groups where all three seats could be
+filled. Two files contain the eligibility pattern from the fictional
+grant example when tentative bids count as positive.
 
-If proposal 1 can use A or B and proposals 2 and 3 can each use A or C,
-assigning A first leaves only C for two jobs. Assigning **B, A, C** covers
-all three. This pattern appears in two sets of historical conference bids
-under the positive-or-tentative assumption. The grant scenario is fictional.
-
-Each cell counts groups where all three seats could be filled. Each
-alternate can serve once and all vacancies are open at the same time.
-The exact method maximizes coverage, then breaks ties in proposal and
-reviewer order. Accepted assignments stay fixed in the live contract.
-
-| Scenarios | First available | Fewest options first | Exact |
+| Eligibility assumption | First available | Fewest options first | Exact |
 | --- | ---: | ---: | ---: |
-| All 512 eligibility maps | 168 | 232 | 247 |
 | Positive bid only | 1,177 | 1,450 | 1,482 |
 | Positive or tentative | 5,094 | 6,733 | 7,024 |
 | Any nonmissing bid | 143,841 | 149,502 | 149,591 |
 
-The last three rows reuse the same 150,000 hypothetical groups, 50,000 per
+The three rows reuse the same 150,000 hypothetical groups, 50,000 per
 [PrefLib conference file](https://preflib.github.io/PrefLib-Jekyll/dataset/00039).
 Each sample draws three distinct reviewers and three distinct papers.
 Samples can repeat. Broad eligibility includes nonresponses and is optimistic.
 The exact method improves on the stronger heuristic by 291 groups under
-positive or tentative bids, or 0.194 percentage points. A centralized solver
-can match this coverage. The separate question for Stellar is whether an
-award registry will reject a stale decision.
+positive or tentative bids, or 0.194 percentage points.
+
+### Historical selection records
+
+[Numeric archive inputs](archive.json) reproduce 43 ranked positions
+and 30 announced seats across the [2024 correction](https://mailarchive.ietf.org/arch/msg/ietf-announce/GfCeGkAv3VEymrzBf-PasOB0WzU/),
+[2025 decline](https://datatracker.ietf.org/nomcom/ann/1874742/) and
+[2026 affiliation cap](https://datatracker.ietf.org/nomcom/ann/2704326/)
+with [later confirmation](https://datatracker.ietf.org/nomcom/ann/2705334/).
+The replay uses recorded groupings, declines and [historical RFC 3797](https://www.rfc-editor.org/rfc/rfc3797.html).
+NextSeat starts from a supplied roster and runs no lottery.
 
 ## Reproduce offline
 
@@ -56,11 +97,3 @@ contract fixture. It recalculates totals from [saved histograms](benchmark.json)
 To regenerate the samples from local copies of the three linked source
 files, use Python 3.11 and `python3 benchmark.py --raw-dir PATH`. The script
 checks each file's SHA-256. Raw bids are excluded from this package.
-
-[Numeric archive inputs](archive.json) also reproduce 43 ranked positions
-and 30 announced seats across the [2024 correction](https://mailarchive.ietf.org/arch/msg/ietf-announce/GfCeGkAv3VEymrzBf-PasOB0WzU/),
-[2025 decline](https://datatracker.ietf.org/nomcom/ann/1874742/) and
-[2026 affiliation cap](https://datatracker.ietf.org/nomcom/ann/2704326/)
-with [later confirmation](https://datatracker.ietf.org/nomcom/ann/2705334/).
-The replay uses recorded groupings, declines and [historical RFC 3797](https://www.rfc-editor.org/rfc/rfc3797.html).
-NextSeat starts from a supplied roster and runs no lottery.

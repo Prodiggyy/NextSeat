@@ -1,12 +1,14 @@
 # NextSeat in one minute
 
-**NextSeat helps grant committees replace a reviewer who has a conflict of interest. The other votes still count, and the replacement votes independently.**
+**NextSeat helps grant committees on Stellar replace a reviewer who has a conflict of interest. The other votes still count, and the replacement votes independently.**
+
+The [Stellar Community Fund’s review panels](https://communityfund.stellar.org/governance) inspired this fictional exercise. The rules are our own.
 
 ## 1. Remove a vote
 
-Open the [Grant review demo](https://prodiggyy.github.io/NextSeat/#room). A panel of three people decides whether to fund Civic Archive. Two approvals are required. Ari and Bea have both voted yes.
+Open the [Grant review demo](https://prodiggyy.github.io/NextSeat/#room). Three reviewers decide whether to fund Civic Archive’s work to digitize public records. Two approvals are required. Ari and Bea have both voted yes.
 
-Imagine Ari works for Civic Archive. That conflict means Ari should step aside. Select **Remove Ari’s vote**. The count drops to one. Ari’s vote on another grant still stands.
+Ari works for Civic Archive, the group asking for the money. That’s a conflict of interest. Select **Remove Ari’s vote**. The count drops to one. Ari’s vote on another grant still stands.
 
 ## 2. Watch the replacement decide
 
@@ -20,6 +22,6 @@ Select **Add $1**, then **Check on Stellar**. The amount no longer matches. Rest
 
 **An applicant can check who approved the work and what budget they approved.** NextSeat records the decision. It pays out no money.
 
-[Run a review](https://prodiggyy.github.io/NextSeat/#live) · [Verify the receipt](verify/PACKET.md) · [Read the real grant committee case](research/grants.md)
+[Run a review](https://prodiggyy.github.io/NextSeat/#live) · [Verify the receipt](verify/PACKET.md) · [See what ran on Stellar Testnet](TESTNET.md)
 
 We ran these fictional examples ourselves on Stellar Testnet. No outside grant program participated.
