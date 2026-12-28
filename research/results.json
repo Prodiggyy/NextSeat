@@ -1,0 +1,157 @@
+{
+  "archive": {
+    "2024": {
+      "raw_order": [
+        33,
+        122,
+        43,
+        127,
+        115,
+        100,
+        132,
+        145,
+        76,
+        45,
+        129,
+        89,
+        97,
+        16,
+        57
+      ],
+      "published_count": 15,
+      "superseded_order": [
+        98,
+        151,
+        54,
+        121,
+        9,
+        60,
+        70,
+        111,
+        101,
+        141
+      ],
+      "selected": [
+        33,
+        122,
+        43,
+        127,
+        115,
+        100,
+        145,
+        76,
+        45,
+        89
+      ],
+      "skipped": [
+        [
+          7,
+          "group at cap"
+        ],
+        [
+          11,
+          "group at cap"
+        ]
+      ],
+      "confirmed_later": []
+    },
+    "2025": {
+      "raw_order": [
+        163,
+        179,
+        107,
+        186,
+        136,
+        93,
+        19,
+        49,
+        97,
+        177,
+        145,
+        131,
+        147,
+        67,
+        166
+      ],
+      "published_count": 15,
+      "selected": [
+        163,
+        179,
+        107,
+        186,
+        136,
+        93,
+        49,
+        97,
+        177,
+        145
+      ],
+      "skipped": [
+        [
+          7,
+          "declined"
+        ]
+      ],
+      "confirmed_later": []
+    },
+    "2026": {
+      "raw_order": [
+        21,
+        14,
+        90,
+        93,
+        147,
+        98,
+        86,
+        20,
+        40,
+        47,
+        77,
+        118,
+        108
+      ],
+      "published_count": 13,
+      "selected": [
+        21,
+        14,
+        90,
+        93,
+        147,
+        98,
+        20,
+        47,
+        118,
+        108
+      ],
+      "skipped": [
+        [
+          7,
+          "group at cap"
+        ],
+        [
+          9,
+          "group at cap"
+        ],
+        [
+          11,
+          "group at cap"
+        ]
+      ],
+      "confirmed_later": [
+        90
+      ]
+    }
+  },
+  "model": {
+    "graphs": 512,
+    "graphs_with_each_row_nonempty": 343,
+    "max_slots": 1236,
+    "greedy_slots": 1141,
+    "scarce_first_slots": 1221,
+    "complete": 247,
+    "complete_greedy": 168,
+    "complete_scarce_first": 232,
+    "infeasible": 265,
+    "nontrivial_infeasible": 96
+  }
+}

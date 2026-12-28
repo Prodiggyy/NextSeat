@@ -1,0 +1,1391 @@
+{
+  "version": 1,
+  "network": "stellar:testnet",
+  "protocol": 30,
+  "panel": "CBECDKOTL7KEKRQWFOPJXDEPHR3G3KXB4N4UU7FA2XNYGC3DDWARUZTI",
+  "registry": "CAJJ4KMG5AFYD7NCZECZYQ44HM2N7XC6OIH4XNDEYM6656BCMDOWUTOZ",
+  "wasm": {
+    "panel": "13eda1ac18f41b0c1fbf43d66be62543634f8252f684063541f2a111dab56a7f",
+    "registry": "6c0b4a2a8eff0f07ee747ad4070631b191404143c8a72259e5f98ade336f9112"
+  },
+  "admin": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+  "order": [
+    "GCPORXLVI3BELAZMIGQ3HDBG45HDRNMYMXGAYDGGQPBQ5IXRVLKEJFRV",
+    "GAVEPEAYSN4EH5DRR4Y724ONUORTAMVLQ5EMV5KDQFVFI2GOF3COVBYH",
+    "GDHI7DOR7RQ2PQGSVTD25O7KN6YKH4EG6L455JH3OHJQPA6JDRGG53ID",
+    "GCJ53K3C3OLJ56AERGGJIRJUP2IQYRBJJ4R7LV32KGWZOSVXN4D6YQBC",
+    "GCSGKFVOUQTTAEA3BREMFB5KTM272DYEOGPEWMXKUEYAGTJMRDAJMOV3",
+    "GDDYCH346T5VTPBW7QFJCK5LGBLD5CGOXPSCIKALTYSLWPWCBY2JIFKC"
+  ],
+  "names": [
+    "Ari",
+    "Bea",
+    "Cam",
+    "Dee",
+    "Eli",
+    "Flo"
+  ],
+  "grants": [
+    "Civic Archive",
+    "Signal Garden",
+    "Open Atlas"
+  ],
+  "motions": [
+    "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+    "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+    "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166"
+  ],
+  "masks": [
+    3,
+    5,
+    5
+  ],
+  "window": 120,
+  "delay": 6,
+  "setup": [
+    {
+      "id": "fund",
+      "tx": "3aa58dd68a62a7ac8aa6af3f6c66161ce41b8230d637d3bd218dde4a1fea363d",
+      "status": "SUCCESS",
+      "ledger": 6462145
+    },
+    {
+      "id": "upload-panel",
+      "tx": "2de9dadce917c8e82a64a8dd94c6f17623abc948abbf751c4f2f1b9eccc829de",
+      "status": "SUCCESS",
+      "ledger": 6462163
+    },
+    {
+      "id": "deploy-panel",
+      "tx": "f1049ea41044b08ecf6301def28982bd033c56be89d7a37b1be796f534c28fd5",
+      "status": "SUCCESS",
+      "ledger": 6462164
+    },
+    {
+      "id": "upload-registry",
+      "tx": "39904f80d8144ac119b06ba44132fd7879bbc8d8c9673b6acae3a448456357a0",
+      "status": "SUCCESS",
+      "ledger": 6462165
+    },
+    {
+      "id": "deploy-registry",
+      "tx": "b5f2abe5287fa8744d6cfe8d73cf0e3d33d280f58e00bbec586ea96aa9cb284d",
+      "status": "SUCCESS",
+      "ledger": 6462166
+    }
+  ],
+  "steps": [
+    {
+      "id": "ari-archive",
+      "label": "Ari approves Civic Archive",
+      "fn": "approve",
+      "i": 0,
+      "rank": 0,
+      "rev": 0,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCPORXLVI3BELAZMIGQ3HDBG45HDRNMYMXGAYDGGQPBQ5IXRVLKEJFRV",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 1
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462167,
+        6462167,
+        6462167
+      ],
+      "tx": "f212060db18873a54b26eec52a1882432fa84faeb1d0066b1ddc280e9a24050d",
+      "status": "SUCCESS",
+      "ledger": 6462167
+    },
+    {
+      "id": "bea-archive",
+      "label": "Bea adds the second approval",
+      "fn": "approve",
+      "i": 0,
+      "rank": 1,
+      "rev": 0,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GAVEPEAYSN4EH5DRR4Y724ONUORTAMVLQ5EMV5KDQFVFI2GOF3COVBYH",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 0,
+          "ready": 6462174,
+          "rev": 0,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462168,
+        6462168,
+        6462168
+      ],
+      "tx": "60b779d0c4c120e61991ef44de5d94cbb12bacccd0bcc6749da7e2553aa8d340",
+      "status": "SUCCESS",
+      "ledger": 6462168
+    },
+    {
+      "id": "ari-garden",
+      "label": "Ari also approves Signal Garden",
+      "fn": "approve",
+      "i": 1,
+      "rank": 0,
+      "rev": 0,
+      "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+      "source": "GCPORXLVI3BELAZMIGQ3HDBG45HDRNMYMXGAYDGGQPBQ5IXRVLKEJFRV",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 0,
+          "ready": 6462174,
+          "rev": 0,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 1
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462169,
+        6462169,
+        6462169
+      ],
+      "tx": "392e8a5ee0e1f577b54f07ad88f47163d74bd717d91a546e2a168e4cbccc01c6",
+      "status": "SUCCESS",
+      "ledger": 6462169
+    },
+    {
+      "id": "leave-archive",
+      "label": "Ari steps away from Civic Archive",
+      "fn": "leave",
+      "i": 0,
+      "rank": 0,
+      "rev": 0,
+      "motion": null,
+      "source": "GCPORXLVI3BELAZMIGQ3HDBG45HDRNMYMXGAYDGGQPBQ5IXRVLKEJFRV",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 6462290,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 1,
+          "votes": 2
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 1
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462170,
+        6462170,
+        6462170
+      ],
+      "tx": "2c74c42b8ca3f93686e3a7970f114b4d005febea0dfd6c11cd4ff9dc79b10cc2",
+      "status": "SUCCESS",
+      "ledger": 6462170
+    },
+    {
+      "id": "blocked-record",
+      "label": "The registry refuses a pending seat",
+      "fn": "record",
+      "i": 0,
+      "rank": null,
+      "rev": 1,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+      "code": 8,
+      "error": "Pending",
+      "states": [
+        {
+          "deadline": 6462290,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 1,
+          "votes": 2
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 1
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462170,
+        6462170,
+        6462170
+      ],
+      "tx": null,
+      "status": "REJECTED",
+      "ledger": 6462170
+    },
+    {
+      "id": "skip",
+      "label": "Flo cannot skip the offer to Dee",
+      "fn": "accept",
+      "i": 0,
+      "rank": 5,
+      "rev": 1,
+      "motion": null,
+      "source": "GDDYCH346T5VTPBW7QFJCK5LGBLD5CGOXPSCIKALTYSLWPWCBY2JIFKC",
+      "code": 4,
+      "error": "WrongRank",
+      "states": [
+        {
+          "deadline": 6462290,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 1,
+          "votes": 2
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 1
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462170,
+        6462170,
+        6462170
+      ],
+      "tx": null,
+      "status": "REJECTED",
+      "ledger": 6462170
+    },
+    {
+      "id": "leave-garden",
+      "label": "Ari steps away from Signal Garden",
+      "fn": "leave",
+      "i": 1,
+      "rank": 0,
+      "rev": 0,
+      "motion": null,
+      "source": "GCPORXLVI3BELAZMIGQ3HDBG45HDRNMYMXGAYDGGQPBQ5IXRVLKEJFRV",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 6462290,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 1,
+          "votes": 2
+        },
+        {
+          "deadline": 6462291,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 0,
+          "ready": 0,
+          "rev": 0,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462171,
+        6462171,
+        6462171
+      ],
+      "tx": "f0888b3c033c17cf721f8b5bbf9b5dc6c0d4ee1b045a27103bbbec728bdc83d8",
+      "status": "SUCCESS",
+      "ledger": 6462171
+    },
+    {
+      "id": "leave-atlas",
+      "label": "A third vacancy changes the first two offers",
+      "fn": "leave",
+      "i": 2,
+      "rank": 0,
+      "rev": 0,
+      "motion": null,
+      "source": "GCPORXLVI3BELAZMIGQ3HDBG45HDRNMYMXGAYDGGQPBQ5IXRVLKEJFRV",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": true,
+          "rank": 4,
+          "ready": 0,
+          "rev": 2,
+          "votes": 2
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462172,
+        6462172,
+        6462172
+      ],
+      "tx": "56df551408eb647a75f61618786cfcb26c8a2b57547079fbba7efd31a5d620ba",
+      "status": "SUCCESS",
+      "ledger": 6462172
+    },
+    {
+      "id": "stale",
+      "label": "Ari cannot vote with the original revision",
+      "fn": "approve",
+      "i": 0,
+      "rank": 0,
+      "rev": 0,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCPORXLVI3BELAZMIGQ3HDBG45HDRNMYMXGAYDGGQPBQ5IXRVLKEJFRV",
+      "code": 3,
+      "error": "Stale",
+      "states": [
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": true,
+          "rank": 4,
+          "ready": 0,
+          "rev": 2,
+          "votes": 2
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462172,
+        6462172,
+        6462172
+      ],
+      "tx": null,
+      "status": "REJECTED",
+      "ledger": 6462172
+    },
+    {
+      "id": "wrong-offer",
+      "label": "Dee cannot accept Eli's current offer",
+      "fn": "accept",
+      "i": 0,
+      "rank": 3,
+      "rev": 2,
+      "motion": null,
+      "source": "GCJ53K3C3OLJ56AERGGJIRJUP2IQYRBJJ4R7LV32KGWZOSVXN4D6YQBC",
+      "code": 4,
+      "error": "WrongRank",
+      "states": [
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": true,
+          "rank": 4,
+          "ready": 0,
+          "rev": 2,
+          "votes": 2
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462172,
+        6462172,
+        6462172
+      ],
+      "tx": null,
+      "status": "REJECTED",
+      "ledger": 6462172
+    },
+    {
+      "id": "accept-archive",
+      "label": "Eli accepts Civic Archive",
+      "fn": "accept",
+      "i": 0,
+      "rank": 4,
+      "rev": 2,
+      "motion": null,
+      "source": "GCSGKFVOUQTTAEA3BREMFB5KTM272DYEOGPEWMXKUEYAGTJMRDAJMOV3",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 0,
+          "rev": 3,
+          "votes": 2
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462173,
+        6462173,
+        6462173
+      ],
+      "tx": "15c79f6010fad9dbcb08d60a50bb939b4c32dd3d83b119a532790c619793e3cc",
+      "status": "SUCCESS",
+      "ledger": 6462173
+    },
+    {
+      "id": "no-quorum",
+      "label": "Bea's approval alone is insufficient",
+      "fn": "record",
+      "i": 0,
+      "rank": null,
+      "rev": 3,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+      "code": 12,
+      "error": "NoQuorum",
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 0,
+          "rev": 3,
+          "votes": 2
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462173,
+        6462173,
+        6462173
+      ],
+      "tx": null,
+      "status": "REJECTED",
+      "ledger": 6462173
+    },
+    {
+      "id": "approve-archive",
+      "label": "Eli adds a fresh approval",
+      "fn": "approve",
+      "i": 0,
+      "rank": 4,
+      "rev": 3,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCSGKFVOUQTTAEA3BREMFB5KTM272DYEOGPEWMXKUEYAGTJMRDAJMOV3",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462174,
+        6462174,
+        6462174
+      ],
+      "tx": "9089abe2369e15ff90bfa7c8fb6a2ef40b1073f4b76bc8bcefc817507e9a193e",
+      "status": "SUCCESS",
+      "ledger": 6462174
+    },
+    {
+      "id": "challenge",
+      "label": "The review period is still open",
+      "fn": "record",
+      "i": 0,
+      "rank": null,
+      "rev": 3,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+      "code": 13,
+      "error": "Challenge",
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": true,
+          "rank": 3,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462174,
+        6462174,
+        6462174
+      ],
+      "tx": null,
+      "status": "REJECTED",
+      "ledger": 6462174
+    },
+    {
+      "id": "accept-garden",
+      "label": "Dee accepts Signal Garden",
+      "fn": "accept",
+      "i": 1,
+      "rank": 3,
+      "rev": 2,
+      "motion": null,
+      "source": "GCJ53K3C3OLJ56AERGGJIRJUP2IQYRBJJ4R7LV32KGWZOSVXN4D6YQBC",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 0,
+          "rev": 3,
+          "votes": 0
+        },
+        {
+          "deadline": 6462292,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": true,
+          "rank": 5,
+          "ready": 0,
+          "rev": 1,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462175,
+        6462175,
+        6462175
+      ],
+      "tx": "bd45c8969a862c2f15248baf742611956dfbb9d6e2bab87d1ddcde5257bb68c2",
+      "status": "SUCCESS",
+      "ledger": 6462175
+    },
+    {
+      "id": "accept-atlas",
+      "label": "Flo accepts Open Atlas",
+      "fn": "accept",
+      "i": 2,
+      "rank": 5,
+      "rev": 1,
+      "motion": null,
+      "source": "GDDYCH346T5VTPBW7QFJCK5LGBLD5CGOXPSCIKALTYSLWPWCBY2JIFKC",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 0,
+          "rev": 3,
+          "votes": 0
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462176,
+        6462176,
+        6462176
+      ],
+      "tx": "cb3684e0b74260b29b662f8d2f07b028a57c9e552f784083d874248ed6b75561",
+      "status": "SUCCESS",
+      "ledger": 6462176
+    },
+    {
+      "id": "record-archive",
+      "label": "The registry records Civic Archive",
+      "fn": "record",
+      "i": 0,
+      "rank": null,
+      "rev": 3,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 0,
+          "rev": 3,
+          "votes": 0
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462181,
+        6462181,
+        6462181
+      ],
+      "tx": "3fbe0be3dfa77e28f6fcb74b7ce16a772a14f476867fc50ff1fb6affb1787692",
+      "status": "SUCCESS",
+      "ledger": 6462181
+    },
+    {
+      "id": "replay",
+      "label": "A second registration is refused",
+      "fn": "record",
+      "i": 0,
+      "rank": null,
+      "rev": 3,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "source": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+      "code": 15,
+      "error": "Recorded",
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 0,
+          "rev": 3,
+          "votes": 0
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462181,
+        6462181,
+        6462181
+      ],
+      "tx": null,
+      "status": "REJECTED",
+      "ledger": 6462181
+    },
+    {
+      "id": "bea-garden",
+      "label": "Bea approves Signal Garden",
+      "fn": "approve",
+      "i": 1,
+      "rank": 1,
+      "rev": 3,
+      "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+      "source": "GAVEPEAYSN4EH5DRR4Y724ONUORTAMVLQ5EMV5KDQFVFI2GOF3COVBYH",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 0,
+          "rev": 3,
+          "votes": 2
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462182,
+        6462182,
+        6462182
+      ],
+      "tx": "e946c48ea38e579313f828866c9736be3bafa5a470ce3ee6c12856c75b81d9de",
+      "status": "SUCCESS",
+      "ledger": 6462182
+    },
+    {
+      "id": "approve-garden",
+      "label": "Dee adds a fresh approval",
+      "fn": "approve",
+      "i": 1,
+      "rank": 3,
+      "rev": 3,
+      "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+      "source": "GCJ53K3C3OLJ56AERGGJIRJUP2IQYRBJJ4R7LV32KGWZOSVXN4D6YQBC",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 6462189,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 0,
+          "rev": 2,
+          "votes": 0
+        }
+      ],
+      "readLedgers": [
+        6462183,
+        6462183,
+        6462183
+      ],
+      "tx": "beb3719d7f709f2d2f9c8b783aafa0521412ecaf705b70f51176d8a124f0fd8f",
+      "status": "SUCCESS",
+      "ledger": 6462183
+    },
+    {
+      "id": "cam-atlas",
+      "label": "Cam approves Open Atlas",
+      "fn": "approve",
+      "i": 2,
+      "rank": 2,
+      "rev": 2,
+      "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+      "source": "GDHI7DOR7RQ2PQGSVTD25O7KN6YKH4EG6L455JH3OHJQPA6JDRGG53ID",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 6462189,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 0,
+          "rev": 2,
+          "votes": 4
+        }
+      ],
+      "readLedgers": [
+        6462184,
+        6462184,
+        6462184
+      ],
+      "tx": "5135326603fe62e1b51d672e45869ecda1149f59fbf7808e17a58c5acc16081f",
+      "status": "SUCCESS",
+      "ledger": 6462184
+    },
+    {
+      "id": "approve-atlas",
+      "label": "Flo adds a fresh approval",
+      "fn": "approve",
+      "i": 2,
+      "rank": 5,
+      "rev": 2,
+      "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+      "source": "GDDYCH346T5VTPBW7QFJCK5LGBLD5CGOXPSCIKALTYSLWPWCBY2JIFKC",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 6462189,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 6462191,
+          "rev": 2,
+          "votes": 5
+        }
+      ],
+      "readLedgers": [
+        6462185,
+        6462185,
+        6462185
+      ],
+      "tx": "203dff5bc7b9e4e2a5464c39d7e20e3995c48dd40cb81a13a190282d31f3a34b",
+      "status": "SUCCESS",
+      "ledger": 6462185
+    },
+    {
+      "id": "record-garden",
+      "label": "The registry records Signal Garden",
+      "fn": "record",
+      "i": 1,
+      "rank": null,
+      "rev": 3,
+      "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+      "source": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 6462189,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": false,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 6462191,
+          "rev": 2,
+          "votes": 5
+        }
+      ],
+      "readLedgers": [
+        6462190,
+        6462190,
+        6462190
+      ],
+      "tx": "07cbefb3e2e59846e60ee65baafb3507eb1e92e80ff8541ff4a2b396e674d8e3",
+      "status": "SUCCESS",
+      "ledger": 6462190
+    },
+    {
+      "id": "record-atlas",
+      "label": "The registry records Open Atlas",
+      "fn": "record",
+      "i": 2,
+      "rank": null,
+      "rev": 2,
+      "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+      "source": "GCBYB6WNIYE4W2Q76FR5JQ3YACHEXIPMSC7IITX7T2W6ODUF3Z43QK2L",
+      "code": null,
+      "error": null,
+      "states": [
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+          "pending": false,
+          "rank": 4,
+          "ready": 6462180,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+          "pending": false,
+          "rank": 3,
+          "ready": 6462189,
+          "rev": 3,
+          "votes": 3
+        },
+        {
+          "deadline": 0,
+          "finalized": true,
+          "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+          "pending": false,
+          "rank": 5,
+          "ready": 6462191,
+          "rev": 2,
+          "votes": 5
+        }
+      ],
+      "readLedgers": [
+        6462192,
+        6462192,
+        6462192
+      ],
+      "tx": "f0dfb8626cb681e29815415d6883ddeda43b34def7a98ee219d45ec65c9b0be1",
+      "status": "SUCCESS",
+      "ledger": 6462192
+    }
+  ],
+  "final": [
+    {
+      "deadline": 0,
+      "finalized": true,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "pending": false,
+      "rank": 4,
+      "ready": 6462180,
+      "rev": 3,
+      "votes": 3
+    },
+    {
+      "deadline": 0,
+      "finalized": true,
+      "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+      "pending": false,
+      "rank": 3,
+      "ready": 6462189,
+      "rev": 3,
+      "votes": 3
+    },
+    {
+      "deadline": 0,
+      "finalized": true,
+      "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+      "pending": false,
+      "rank": 5,
+      "ready": 6462191,
+      "rev": 2,
+      "votes": 5
+    }
+  ],
+  "awards": [
+    {
+      "deadline": 0,
+      "finalized": true,
+      "motion": "ce02e19b96f7386b7a263ccf1bc42271762ee205320ae3dd8f8bd9ca83f594f9",
+      "pending": false,
+      "rank": 4,
+      "ready": 6462180,
+      "rev": 3,
+      "votes": 3
+    },
+    {
+      "deadline": 0,
+      "finalized": true,
+      "motion": "08b6785b5fcddcd03946982728444310abccf084bf384ebccadf88fb10f9cdcf",
+      "pending": false,
+      "rank": 3,
+      "ready": 6462189,
+      "rev": 3,
+      "votes": 3
+    },
+    {
+      "deadline": 0,
+      "finalized": true,
+      "motion": "b5182ca0dcfd6abfb39aa8039dcd10fd2c248503c06c3140a86680478bb38166",
+      "pending": false,
+      "rank": 5,
+      "ready": 6462191,
+      "rev": 2,
+      "votes": 5
+    }
+  ]
+}

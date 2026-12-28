@@ -1,0 +1,9 @@
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+target/
+*.tmp
+.env
+*.log
+.DS_Store

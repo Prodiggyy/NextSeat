@@ -1,0 +1,69 @@
+{
+  "meeting": "2026-07-06",
+  "minutes": "https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577",
+  "rule_source": "https://zcashcommunitygrants.org/selection/",
+  "members": ["A", "G", "H", "P", "Z"],
+  "threshold": 3,
+  "reviewer": "H",
+  "zaino": {
+    "item": 7,
+    "request_usd": 50000,
+    "explicit_support": ["A", "P", "Z"]
+  },
+  "scope_checks": [
+    {
+      "date": "2021-03-09",
+      "item": "Weekly news show",
+      "kind": "grant",
+      "scope": "vote",
+      "timing": "current",
+      "result": "postponed",
+      "source": "https://forum.zcashcommunity.com/t/zomg-meeting-minutes-2-23-3-9-2021/38867"
+    },
+    {
+      "date": "2023-08-21",
+      "item": "UniFFI addenda",
+      "kind": "grant",
+      "scope": "vote",
+      "timing": "current",
+      "result": "approved",
+      "source": "https://forum.zcashcommunity.com/t/zcash-community-grants-meeting-minutes-8-21-23/45505"
+    },
+    {
+      "date": "2024-03-18",
+      "item": "Security lead",
+      "kind": "role",
+      "scope": "vote",
+      "timing": "current",
+      "result": "approved",
+      "source": "https://forum.zcashcommunity.com/t/zcash-community-grants-meeting-minutes-3-18-2024/47191"
+    },
+    {
+      "date": "2026-07-06",
+      "item": "Zaino",
+      "kind": "grant",
+      "scope": "discussion_and_vote",
+      "timing": "current",
+      "result": "approved",
+      "source": "https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577"
+    },
+    {
+      "date": "2026-08-31",
+      "item": "PGPZ",
+      "kind": "grant",
+      "scope": "discussion",
+      "timing": "current",
+      "result": "approved",
+      "source": "https://forum.zcashcommunity.com/t/zcash-community-grants-meeting-minutes-8-31-2026/57394"
+    },
+    {
+      "date": "2026-12-21",
+      "item": "ZK AV Club",
+      "kind": "grant",
+      "scope": "discussion_and_vote",
+      "timing": "future",
+      "result": "open",
+      "source": "https://forum.zcashcommunity.com/t/zcash-community-grants-meeting-minutes-12-21-2026/60412"
+    }
+  ]
+}

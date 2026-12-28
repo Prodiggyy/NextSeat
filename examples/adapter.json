@@ -1,0 +1,271 @@
+{
+  "bundle": {
+    "panel": "CCBZKEIFCXR34DZAZCMD3PDI2U7UXK34CT7BNNQKLGTX6LTKDZH4L4RH",
+    "registry": "CDC23LAT3KOYS6F3KVHUKA6SVD4USU3ZOOJX6IVHM244TNZD5DGDIHYF",
+    "packets": [
+      {
+        "schema": "nextseat/2",
+        "round": "Open Works 01",
+        "index": 0,
+        "title": "Open Library",
+        "version": 3,
+        "scope": "Index 60 public-domain books.",
+        "budgetUSD": 4900,
+        "policy": {
+          "masks": [
+            3,
+            5,
+            5
+          ],
+          "order": [
+            "GAV6M5QZIIJQOACRAX7ICOSCBZZJLHA6C32YI54ZVHWPUY66LVBCP5WH",
+            "GAW76DOR4JRQMBTUYJA7YGDQT54Q7CJBGLTHW7V2S23ZYVDPDCJG7TMX",
+            "GCXTMYBD3EI635PK7MIMNG4PIUWDDRXMEBEKI2KWJKLTEOFOWXWD2Q72",
+            "GBKSWXRTTM3QVWZMT5V62TX3JWRE4PPWH2ZFYXEX3JT4AOWYBFIOOXLB",
+            "GBYVJ4XGV46OPP7LLE7XQFWV4RL33WDJSFH35EEYUPBACRBROL2PER2F",
+            "GDEQIJXATLUIN4CRNEJYUOFZZTBQUF7KEXJLGJA2R75U4ECKYEKXOGE3"
+          ],
+          "delay": 6,
+          "window": 120,
+          "threshold": 2
+        }
+      },
+      {
+        "schema": "nextseat/2",
+        "round": "Open Works 01",
+        "index": 1,
+        "title": "Signal Garden",
+        "version": 1,
+        "scope": "Install 12 air quality sensors and release monthly readings.",
+        "budgetUSD": 8600,
+        "policy": {
+          "masks": [
+            3,
+            5,
+            5
+          ],
+          "order": [
+            "GAV6M5QZIIJQOACRAX7ICOSCBZZJLHA6C32YI54ZVHWPUY66LVBCP5WH",
+            "GAW76DOR4JRQMBTUYJA7YGDQT54Q7CJBGLTHW7V2S23ZYVDPDCJG7TMX",
+            "GCXTMYBD3EI635PK7MIMNG4PIUWDDRXMEBEKI2KWJKLTEOFOWXWD2Q72",
+            "GBKSWXRTTM3QVWZMT5V62TX3JWRE4PPWH2ZFYXEX3JT4AOWYBFIOOXLB",
+            "GBYVJ4XGV46OPP7LLE7XQFWV4RL33WDJSFH35EEYUPBACRBROL2PER2F",
+            "GDEQIJXATLUIN4CRNEJYUOFZZTBQUF7KEXJLGJA2R75U4ECKYEKXOGE3"
+          ],
+          "delay": 6,
+          "window": 120,
+          "threshold": 2
+        }
+      },
+      {
+        "schema": "nextseat/2",
+        "round": "Open Works 01",
+        "index": 2,
+        "title": "Open Atlas",
+        "version": 1,
+        "scope": "Map 40 accessible transit stops and publish the survey data.",
+        "budgetUSD": 7200,
+        "policy": {
+          "masks": [
+            3,
+            5,
+            5
+          ],
+          "order": [
+            "GAV6M5QZIIJQOACRAX7ICOSCBZZJLHA6C32YI54ZVHWPUY66LVBCP5WH",
+            "GAW76DOR4JRQMBTUYJA7YGDQT54Q7CJBGLTHW7V2S23ZYVDPDCJG7TMX",
+            "GCXTMYBD3EI635PK7MIMNG4PIUWDDRXMEBEKI2KWJKLTEOFOWXWD2Q72",
+            "GBKSWXRTTM3QVWZMT5V62TX3JWRE4PPWH2ZFYXEX3JT4AOWYBFIOOXLB",
+            "GBYVJ4XGV46OPP7LLE7XQFWV4RL33WDJSFH35EEYUPBACRBROL2PER2F",
+            "GDEQIJXATLUIN4CRNEJYUOFZZTBQUF7KEXJLGJA2R75U4ECKYEKXOGE3"
+          ],
+          "delay": 6,
+          "window": 120,
+          "threshold": 2
+        }
+      }
+    ]
+  },
+  "setup": [
+    {
+      "label": "Reviewer accounts",
+      "tx": "b82c9e6d4f08b3054d2d3ab4a3e0764a4f2272284adac9544dc00501b9aa80eb",
+      "ledger": 6481675
+    },
+    {
+      "label": "panel code",
+      "tx": "147e3ee1c9a5782e684859bc3b52825dd668c463828fdd95df379d3001d78a59",
+      "ledger": 6481676
+    },
+    {
+      "label": "panel instance",
+      "tx": "7ccb8db7071961f3c330300bf835d1eff6b5adbcf013a35571e35153f5b0f1c4",
+      "ledger": 6481678
+    },
+    {
+      "label": "registry code",
+      "tx": "2f34c9bafa4b7ce1923768a37ccd6eaeb8cbc1d727ac0b66524726cbdce68548",
+      "ledger": 6481679
+    },
+    {
+      "label": "registry instance",
+      "tx": "cb39218353af57e09a71840844bbb35f59b4b3c7688083d113e05ec39545ded3",
+      "ledger": 6481680
+    }
+  ],
+  "steps": [
+    {
+      "tx": "1161c610a717425b1d24957b2cdf81d4f7589a5600988476fb2732f85a6ae4fb",
+      "code": null,
+      "ledger": 6481681,
+      "i": 0,
+      "fn": "approve",
+      "rank": 0,
+      "extraDollar": false
+    },
+    {
+      "tx": "8f1127b58c278493688fb7d1b3edabd5e8f98f6bddf08ab26ded2d3e55d7aa9b",
+      "code": null,
+      "ledger": 6481682,
+      "i": 0,
+      "fn": "approve",
+      "rank": 1,
+      "extraDollar": false
+    },
+    {
+      "tx": "432c58a02aff5cb06bbfe729a8f0a574d984c8eb6032a1a9b9cb1a0a02331c86",
+      "code": null,
+      "ledger": 6481683,
+      "i": 0,
+      "fn": "leave",
+      "rank": 0,
+      "extraDollar": false
+    },
+    {
+      "tx": "3038cd0098e0e2ac54e2391fd1de5b0821be4915abf57313e4035cf21d8e8e1f",
+      "code": null,
+      "ledger": 6481684,
+      "i": 0,
+      "fn": "accept",
+      "rank": 3,
+      "extraDollar": false
+    },
+    {
+      "tx": null,
+      "code": 12,
+      "ledger": 6481684,
+      "i": 0,
+      "fn": "record",
+      "rank": -1,
+      "extraDollar": false
+    },
+    {
+      "tx": "d62955326e30fe88bd74f4e320add3f15ad0eb5bb1e29f054976c7ab04f27bfa",
+      "code": null,
+      "ledger": 6481685,
+      "i": 0,
+      "fn": "approve",
+      "rank": 3,
+      "extraDollar": false
+    },
+    {
+      "tx": null,
+      "code": 10,
+      "ledger": 6481691,
+      "i": 0,
+      "fn": "record",
+      "rank": -1,
+      "extraDollar": true
+    },
+    {
+      "tx": "89c3bdb6b0af4f82cbd78c36e4dcac2eefe7a87ece0901485e0bea79fc96b13a",
+      "code": null,
+      "ledger": 6481694,
+      "i": 0,
+      "fn": "record",
+      "rank": -1,
+      "extraDollar": false
+    },
+    {
+      "tx": null,
+      "code": 15,
+      "ledger": 6481694,
+      "i": 0,
+      "fn": "record",
+      "rank": -1,
+      "extraDollar": false
+    }
+  ],
+  "final": {
+    "ledger": 6481694,
+    "policy": {
+      "masks": [
+        3,
+        5,
+        5
+      ],
+      "order": [
+        "GAV6M5QZIIJQOACRAX7ICOSCBZZJLHA6C32YI54ZVHWPUY66LVBCP5WH",
+        "GAW76DOR4JRQMBTUYJA7YGDQT54Q7CJBGLTHW7V2S23ZYVDPDCJG7TMX",
+        "GCXTMYBD3EI635PK7MIMNG4PIUWDDRXMEBEKI2KWJKLTEOFOWXWD2Q72",
+        "GBKSWXRTTM3QVWZMT5V62TX3JWRE4PPWH2ZFYXEX3JT4AOWYBFIOOXLB",
+        "GBYVJ4XGV46OPP7LLE7XQFWV4RL33WDJSFH35EEYUPBACRBROL2PER2F",
+        "GDEQIJXATLUIN4CRNEJYUOFZZTBQUF7KEXJLGJA2R75U4ECKYEKXOGE3"
+      ],
+      "delay": 6,
+      "window": 120,
+      "threshold": 2
+    },
+    "motions": [
+      "82e5ce606aa123b550a1010fab45c80e9c1f4e8cb1216676d317fa616d9c8e2c",
+      "876a479b3e600a5761cddd3e9af7bd23d38e06429f55d353aee02f1ad3cbd7f8",
+      "40d1a8b0b173119c28e21cbf430d64cdb7ac508c329ea1a02df595b4c8ce6516"
+    ],
+    "states": [
+      {
+        "deadline": 0,
+        "finalized": true,
+        "motion": "82e5ce606aa123b550a1010fab45c80e9c1f4e8cb1216676d317fa616d9c8e2c",
+        "pending": false,
+        "rank": 3,
+        "ready": 6481691,
+        "rev": 2,
+        "votes": 3
+      },
+      {
+        "deadline": 0,
+        "finalized": false,
+        "motion": "876a479b3e600a5761cddd3e9af7bd23d38e06429f55d353aee02f1ad3cbd7f8",
+        "pending": false,
+        "rank": 0,
+        "ready": 0,
+        "rev": 0,
+        "votes": 0
+      },
+      {
+        "deadline": 0,
+        "finalized": false,
+        "motion": "40d1a8b0b173119c28e21cbf430d64cdb7ac508c329ea1a02df595b4c8ce6516",
+        "pending": false,
+        "rank": 0,
+        "ready": 0,
+        "rev": 0,
+        "votes": 0
+      }
+    ],
+    "awards": [
+      {
+        "deadline": 0,
+        "finalized": true,
+        "motion": "82e5ce606aa123b550a1010fab45c80e9c1f4e8cb1216676d317fa616d9c8e2c",
+        "pending": false,
+        "rank": 3,
+        "ready": 6481691,
+        "rev": 2,
+        "votes": 3
+      },
+      null,
+      null
+    ]
+  }
+}

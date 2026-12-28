@@ -1,0 +1,17 @@
+item,proposal,outcome,async_label,attributed_reviewers,h_record,topic
+1,Zebra arithmetic,declined,0,AHPZ,opposed,https://forum.zcashcommunity.com/t/grant-application-formal-verification-of-consensus-arithmetic-and-parsing-in-zebra-chain/56220
+2,Zcash Türkiye,approved,1,AHZ,supported,https://forum.zcashcommunity.com/t/zcash-turkiye-2026-q3-4-2027-q1-2-3-4/56274
+3,Batch verification,approved,1,HZ,comment,https://forum.zcashcommunity.com/t/grant-application-batch-vs-single-verification-equivalence-continuous-soundness-fuzzing-for-zcash-shielded-verification-incl-ironwood/56308
+4,Zenith wallet,declined,0,AHZ,opposed,https://forum.zcashcommunity.com/t/zenith-full-node-wallet-2026/56327
+5,red·bridge,approved,1,AHPZ,comment,https://forum.zcashcommunity.com/t/zcash-elastic-subnet-bridge-on-avalanche/44220
+6,ZKPay Campus,declined,0,AHZ,comment,https://forum.zcashcommunity.com/t/grant-application-zkpay-campus-private-everyday-zcash-payments-for-kenyan-university-students/56364
+7,Zaino,approved,0,APZ,recused,https://forum.zcashcommunity.com/t/grant-application-zaino-stability-performance-testing/56367
+8,Rozo,declined,0,AHZ,opposed,https://forum.zcashcommunity.com/t/rozo-merchant-pos-fast-zcash-payments-for-merchants-irl-grant-application/56374
+9,Android reference kit,declined,0,AH,comment,https://forum.zcashcommunity.com/t/grant-application-zcash-reference-flow-kit-v1-android-sdk-smoke-paths/56379
+10,Turkish community growth,declined,0,AHZ,opposed,https://forum.zcashcommunity.com/t/turkish-zcash-education-community-growth-initiative/56436
+11,Privacy stack,open,0,AHPZ,comment,https://forum.zcashcommunity.com/t/grant-application-zcash-in-the-privacy-stack-339/56456
+12,ZK-LoRa,declined,0,AHP,comment,https://forum.zcashcommunity.com/t/grant-application-zk-lora-zero-knowledge-privacy-layer-for-ai-to-ai-mesh-networks/56463
+13,Security assessment,open,0,AHZ,comment,https://forum.zcashcommunity.com/t/grant-application-offensive-security-340/56474
+14,Timing hardening,open,0,,unattributed,https://forum.zcashcommunity.com/t/grant-application-constant-time-hardening-and-explicit-timing-semantics-for-zcash-rust-cryptography/56503
+15,Indexer observatory,open,0,,unattributed,https://forum.zcashcommunity.com/t/grant-application-zcash-indexer-observatory/56506
+16,Amsterdam,open,0,,unattributed,https://forum.zcashcommunity.com/t/grant-application-zecsy-team-marketing-at-cypherpunk-week-in-amsterdam/56509

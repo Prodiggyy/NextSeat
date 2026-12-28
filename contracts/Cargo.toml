@@ -1,0 +1,27 @@
+[workspace]
+members = ["panel", "registry"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+
+[workspace.dependencies]
+soroban-sdk = "=23.5.3"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+panic = "abort"
+codegen-units = 1
+lto = true
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

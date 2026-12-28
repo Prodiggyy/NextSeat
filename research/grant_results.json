@@ -1,0 +1,89 @@
+{
+  "meeting": "2026-07-06",
+  "source": "https://forum.zcashcommunity.com/t/zcash-community-grants-zcg-meeting-minutes-7-6-2026/56577",
+  "agenda": {
+    "items": 16,
+    "outcomes": {
+      "declined": 7,
+      "approved": 4,
+      "open": 5
+    },
+    "explicitly_async": 3,
+    "decided": 11,
+    "decided_items_with_h_remarks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "h_on_decided_items": {
+      "opposed": 4,
+      "supported": 1,
+      "comment": 5,
+      "recused": 1
+    }
+  },
+  "authority_test": {
+    "individual_position_items": [
+      1,
+      2,
+      4,
+      8,
+      10
+    ],
+    "recused_items": [
+      7
+    ],
+    "probes": 6,
+    "mismatches": {
+      "global_on": {
+        "wrongly_enabled": [
+          7
+        ],
+        "wrongly_disabled": []
+      },
+      "global_off": {
+        "wrongly_enabled": [],
+        "wrongly_disabled": [
+          1,
+          2,
+          4,
+          8,
+          10
+        ]
+      },
+      "sqlite_per_item": {
+        "wrongly_enabled": [],
+        "wrongly_disabled": []
+      }
+    }
+  },
+  "threshold_model": {
+    "seats": 5,
+    "threshold": 3,
+    "request_usd": 50000,
+    "attributed_supporters": 3,
+    "named_support_clears_threshold": true,
+    "minimal_coalitions_before": 10,
+    "minimal_coalitions_after": 4,
+    "excluded_coalitions": 6
+  },
+  "scope_controls": {
+    "current_grant_vote_recusals": [
+      "2021-03-09",
+      "2023-08-21",
+      "2026-07-06"
+    ],
+    "excluded_from_that_category": [
+      "2024-03-18",
+      "2026-08-31",
+      "2026-12-21"
+    ]
+  }
+}
