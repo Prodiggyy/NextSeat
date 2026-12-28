@@ -4,19 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      NextSeat — Replace grant reviewers without restarting the vote
+      NextSeat — Grant reviews on Stellar
     </title>
     <meta
       name="description"
-      content="NextSeat helps grant committees replace a reviewer who has a conflict of interest, keep the other votes and verify who approved each grant."
+      content="Replace a grant reviewer who has a conflict of interest, keep the other votes and check the result on Stellar. Try a fictional review inspired by the Stellar Community Fund."
     />
     <meta
       property="og:title"
-      content="NextSeat — Replace a reviewer. Keep the other votes."
+      content="NextSeat — Replace a grant reviewer on Stellar"
     />
     <meta
       property="og:description"
-      content="See how a grant committee can replace a reviewer with a conflict of interest and check who approved the grant."
+      content="A reviewer works for the team asking for funding. Follow a fictional grant review inspired by the Stellar Community Fund and check the votes on Stellar Testnet."
     />
     <meta
       property="og:image"
@@ -42,7 +42,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="desk.css" />
-    <link rel="stylesheet" href="cinema.css" />
+    <link rel="stylesheet" href="cinema.css?scf=1" />
     <link rel="preload" as="image" href="auditorium.jpg" />
     <script src="vendor/stellar-sdk.min.js" defer></script>
     <script src="testnet.js" defer></script>
@@ -51,9 +51,9 @@
     <script src="data/record.js" defer></script>
     <script src="logic.js" defer></script>
     <script src="live.js" defer></script>
-    <script src="studio.js" defer></script>
-    <script src="terms.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="studio.js?scf=1" defer></script>
+    <script src="terms.js?scf=1" defer></script>
+    <script src="app.js?scf=1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -66,36 +66,17 @@
           aria-haspopup="dialog"
           aria-expanded="false"
         >
-          <span class="hamb"></span><span>Menu</span>
+          <span class="hamb" aria-hidden="true"></span>
         </button>
         <a class="signature" href="#room" aria-label="NextSeat, home"
           ><img src="mark.svg" alt="" width="42" height="34" />NextSeat</a
         >
-        <div class="mast-links">
-          <button data-open="network" class="net">Stellar Testnet</button
-          ><a href="#live" class="start">Run a review <span>↗</span></a>
-        </div>
       </div>
     </header>
     <main id="main" class="shell" tabindex="-1">
       <p>Loading the grant review demo…</p>
       <noscript>Turn on JavaScript to see the grant review demo.</noscript>
     </main>
-    <footer class="shell">
-      <span><img src="mark.svg" width="21" height="21" alt="" /> NextSeat</span>
-      <p>
-        Stellar’s test network · No grant money moves ·
-        <a
-          href="https://github.com/Prodiggyy/NextSeat"
-          target="_blank"
-          rel="noopener"
-          >Source code ↗</a
-        >
-      </p>
-      <button class="text" data-open="about">
-        How NextSeat works <span>↗</span>
-      </button>
-    </footer>
     <dialog id="drawer" aria-labelledby="detail">
       <div class="dialogbar">
         <span id="detail"></span
@@ -119,7 +100,7 @@
           <button data-open="about">How it works ↗</button>
           <button data-open="network">Stellar Testnet ↗</button>
           <a
-            href="https://prodiggyy.github.io/NextSeat/NextSeat.mp4"
+            href="https://prodiggyy.github.io/NextSeat/NextSeat.mp4?scf=1"
             target="_blank"
             rel="noopener"
             >Watch the 50-second demo ↗</a

@@ -91,7 +91,7 @@ const steps = [
     "The problem",
     "Replace a reviewer.",
     "Keep the other votes.",
-    "Ari and Bea voted to give Civic Archive a grant. But Ari works there. That’s a conflict of interest. NextSeat keeps Bea’s vote and finds a replacement for Ari.",
+    "Imagine a Stellar Community Fund review. Ari and Bea vote to give Civic Archive a grant. Then Ari says, “I work there.” That’s a conflict of interest. NextSeat removes Ari’s vote and keeps Bea’s.",
     "Remove Ari’s vote",
     "How it works",
     "about",
@@ -101,7 +101,7 @@ const steps = [
     "Ari steps aside",
     "Only Bea’s vote",
     "still counts.",
-    "Civic Archive needs two yes votes. NextSeat invites Dee to replace Ari. Now imagine Ari steps aside from two other grants as well.",
+    "In this demo, a grant needs two yes votes. NextSeat invites Dee to replace Ari. Before Dee accepts, Ari steps aside from two more grant reviews.",
     "See all replacements",
     "Why can’t it pass yet?",
     "blocked-record",
@@ -111,7 +111,7 @@ const steps = [
     "Replacements",
     "Why invite Eli",
     "instead of Dee?",
-    "Ari stepped aside on all three grants. Each replacement can take just one. Only Dee and Flo qualify for the other two, so NextSeat invites Eli to review Civic Archive.",
+    "Each replacement can review just one grant. Only Dee and Flo qualify for the other two grants. NextSeat invites Eli to review Civic Archive so all three grants have a reviewer available.",
     "Accept as Eli",
     "Can Dee still accept?",
     "wrong-offer",
@@ -141,7 +141,7 @@ const steps = [
     "Final decision",
     "Civic Archive",
     "gets approval.",
-    "NextSeat recorded the decision on Stellar’s public test network. Anyone can check that Bea and Eli approved the grant. No money was sent.",
+    "Bea and Eli approved the grant. Anyone can check their votes on Stellar Testnet, a public network for testing. No money was sent.",
     "View all decisions",
     "Can it pass twice?",
     "replay",
@@ -200,15 +200,14 @@ function room() {
     e = here(),
     c = e.states[0];
   const chapters = steps.map((step) => step[1]);
-  const focus = p.names[c.rank];
   const line = (t) =>
     `<span class="roll"><span>${t.replace(/\.$/, "<b>.</b>")}</span></span>`;
   const position = chapter < 2 ? "first" : chapter < 4 ? "second" : "third";
   const rail = chapters
     .map((name, i) =>
       button(
-        `<span>${name}</span>`,
-        `data-go="${i}" aria-label="${name}" ${chapter === i ? 'aria-current="step"' : ""}`,
+        "",
+        `data-go="${i}" aria-label="${name}" title="${name}" ${chapter === i ? 'aria-current="step"' : ""}`,
         "scene" + (i === chapter ? " active" : i < chapter ? " passed" : ""),
       ),
     )
@@ -245,20 +244,22 @@ function room() {
       );
     })
     .join("");
-  const scene = `<section aria-label="Recorded grant review" class="feature" data-shot="${position}">
+  const scene = `<section aria-label="Fictional grant review on Stellar Testnet" class="feature" data-shot="${position}">
      <div class="poster frame">
       <div class="script">
-        <button data-open="about" class="slate"><i aria-hidden="true"></i>Grant review demo · No money moves</button>
         <h1>${line(title)} ${line(end)}</h1>
         <p>${copy}</p>
         <div class="playback">${button(cta + icon("right"), "data-next", "primary")}${openBtn(second + icon("out"), key)}</div>
       </div>
-      <button data-open="seat-0" class="marker" aria-label="What is ${focus}’s role?"><i aria-hidden="true"></i><span>${focus}${c.pending ? " · Invited" : " · Reviewer"}</span></button>
      </div>
-     <div class="track frame" role="group" aria-label="Replay controls"><div class="reel">${rail}</div><div class="arrows">${arrow("left", -1, "Previous")}${chapter === 5 ? button(icon("reset"), 'data-go="0" aria-label="Restart replay"', "transport") : arrow("right", 1, "Next")}</div></div>
+     <div class="track frame" role="group" aria-label="Replay controls">
+       ${arrow("left", -1, "Previous")}
+       <div class="reel">${rail}</div>
+       ${chapter === 5 ? button(icon("reset"), 'data-go="0" aria-label="Restart replay"', "transport") : arrow("right", 1, "Next")}
+     </div>
     </section>`;
   const content = `${scene}<section class="ledger">
-   <div class="sectionhead">${label("Civic Archive reviewers")}${openBtn("View this step" + icon("out"), id)}</div>
+   <div class="sectionhead">${label("Who voted?")}${openBtn("View this step" + icon("out"), id)}</div>
    <div class="cast"><h2>Civic Archive</h2><div>${players}</div></div>
    <div class="sectionhead">${label("All three grants")}${link("Choose replacements " + icon("right"), "matches")}</div>
    ${overview}
@@ -788,17 +789,24 @@ function openDetail(k) {
   if (k === "about")
     return show(
       "About NextSeat",
-      label("Grant review demo") +
-        "<h2>How does NextSeat handle a conflict of interest?</h2><p>A grant committee decides which projects should get funding. If a reviewer works for a project asking for money, that reviewer has a conflict of interest and should step aside.</p><h3>Remove only the affected vote</h3><p>In this example, Ari works for Civic Archive. When Ari steps aside, NextSeat removes Ari’s vote on that grant. Bea’s vote still counts. Ari’s other reviews stay unchanged unless Ari steps aside from those too.</p><h3>Invite a replacement</h3><p>NextSeat picks someone the committee has already cleared to review the grant. Accepting an invitation gives the replacement a chance to vote. It does not count as a yes.</p><h3>Record who approved the grant</h3><p>Two of the three reviewers must vote yes. After a short wait to report conflicts, anyone can check the final decision on Stellar’s test network. No money moves.</p><h3>What this demo covers</h3><p>These are fictional reviewers in a recorded example. Only Ari’s position can change on each grant. Reviewers must report conflicts themselves. The demo buttons show what happened. They don’t send new votes.</p>" +
+      "<h2>What if a reviewer works for the team asking for money?</h2>" +
+        "<p>That reviewer has a conflict of interest. In this fictional example, Ari tells the panel that Civic Archive is Ari’s employer. NextSeat relies on reviewers to report conflicts themselves.</p>" +
+        "<h3>Keep the other votes</h3><p>Ari steps aside. NextSeat removes Ari’s vote on Civic Archive. Bea’s vote still counts. Ari can still review other grants.</p>" +
+        "<h3>Find a replacement</h3><p>NextSeat invites someone the panel has already cleared to review the grant. Accepting only means “I’ll review it.” The replacement still needs to vote.</p>" +
+        "<h3>Check the decision on Stellar</h3><p>In our demo, two of three reviewers must vote yes. After a short wait for anyone to report a conflict, NextSeat records who approved the grant on Stellar Testnet. You’re replaying those steps. No money moves.</p>" +
+        "<p>The Stellar Community Fund’s review panels inspired this example. The people, projects and voting rules are our own.</p>" +
         link("Choose replacements " + icon("right"), "matches", "outline") +
-        openBtn("See the research " + icon("out"), "research"),
+        openBtn("Why Stellar? " + icon("out"), "research"),
     );
   if (k === "research")
     return show(
-      "Research notes",
-      '<h2>Why do reviewers need replacements?</h2><p>When a reviewer left a Zcash grant committee, the next candidate declined the invitation. The following candidate accepted. NextSeat also handles a more specific problem. If someone leaves after voting, which votes should count?</p><a class="outside" rel="noopener" target="_blank" href="https://zfnd.org/moving-forward-addressing-the-zomgs-seat-vacancy/">Read the foundation’s account ' +
+      "Stellar and NextSeat",
+      '<h2>Who can check the final vote?</h2><p>Anyone, including the team that applied. NextSeat uses two programs on Stellar. One keeps track of who can vote. The other checks the votes before it records a grant decision. It can only record that decision once.</p>' +
+        '<h3>Why grant reviews?</h3><p>The Stellar Community Fund uses panels of experts to review projects. We built a fictional panel to test what happens when a reviewer steps aside after voting. The Fund has no role in this demo.</p>' +
+        '<a class="outside" rel="noopener" target="_blank" href="https://communityfund.stellar.org/governance">How the Stellar Community Fund works ' +
         icon("out") +
-        "</a><h3>Testing every combination</h3><p>With three grants and three replacements, there are nine possible pairings. We checked all 512 ways to allow or exclude those pairings. A separate program confirmed that NextSeat always found the largest possible number of replacements.</p><h3>Limits</h3><p>NextSeat can change an invitation until someone accepts. After that, the person stays assigned, even if another grant later needs them. We tested example grants ourselves. No grant committee has piloted NextSeat.</p>",
+        "</a><h3>How we tested replacements</h3><p>We tried all 512 ways to mark which of three people could review each of three grants. A separate program confirmed that NextSeat always covered as many grants as possible. Invitations can change until a reviewer accepts.</p><p>We ran these tests ourselves with fictional grants.</p>" +
+        openBtn("View the two Stellar programs " + icon("out"), "network"),
     );
   const e = entries().find((x) => x.id === k);
   if (e) inspect(e);
@@ -1166,8 +1174,8 @@ function go(n) {
   if (n < 0 || n >= steps.length) return;
   chapter = n;
   room();
-  if (innerWidth <= 800 && main.getBoundingClientRect().top < 0)
-    window.scrollTo(0, 0);
+  if (main.getBoundingClientRect().top < 0)
+    window.scrollTo({ top: 0, behavior: "instant" });
   $("#announce").textContent = steps[n].slice(2, 5).join(" ");
 }
 document.addEventListener("click", async (evt) => {
