@@ -63,7 +63,7 @@ const studio = (function () {
     shareOpen = false,
     authError = "",
     updateId = 0;
-  const inRoom = () => page === "live" || page === "reviewer";
+  const inRoom = () => page === "batch" || page === "reviewer";
   const accountName = (n, s) =>
     n === 1 && (!s?.signers[1] || s === guest) ? "Bea · guest" : people[n];
   const reduceBundle = (b) => ({
@@ -72,7 +72,7 @@ const studio = (function () {
     packets: b.packets,
   });
   function setup() {
-    main.innerHTML = `<section class="deskhead"><div>${label("Run a review · Stellar Testnet")}<h1>Try your own grant review.</h1><p>Play the reviewers on a fictional panel inspired by the Stellar Community Fund. Vote yes as Ari and Bea. Then have Ari step aside and check whose vote still counts. No real money moves.</p></div>${link("Check a grant " + icon("right"), "terms", "outline")}</section>
+    main.innerHTML = `<section class="deskhead"><div>${label("Run a review · Stellar Testnet")}<h1>Three-grant review.</h1><p>This earlier contract coordinates backups across three grants. Only Ari’s seat can change. To replace anyone or test a payment, choose Run a review in the menu.</p></div>${link("Check a grant " + icon("right"), "oldterms", "outline")}</section>
   <form class="lab new-panel" id="new-panel">
     <section class="paper brief"><div class="sectionhead"><h2>Grant proposal</h2></div>
     ${input("title", "Proposal title", draft.title, 60, 'autocomplete="off"')}
@@ -135,7 +135,7 @@ const studio = (function () {
           mode === "paired" ? external : "",
           (msg) => {
             progress = msg;
-            if (page === "live") draw();
+            if (page === "batch") draw();
           },
           window.NS_WASM,
         );
@@ -150,7 +150,7 @@ const studio = (function () {
       } finally {
         waiting = false;
         progress = "";
-        if (page === "live") draw();
+        if (page === "batch") draw();
       }
     });
   }
@@ -176,7 +176,7 @@ const studio = (function () {
       ) {
         if (owner && owner.bundle.packets[0].policy.order[1] === data.address)
           pairing.postMessage({ op: "bundle", bundle: owner.bundle });
-        else if (!owner && !waiting && page === "live") {
+        else if (!owner && !waiting && page === "batch") {
           external = data.address;
           const f = $id("new-panel");
           if (f) {

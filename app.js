@@ -91,7 +91,7 @@ const steps = [
     "The problem",
     "Replace a reviewer.",
     "Keep the other votes.",
-    "Imagine a Stellar Community Fund review. Ari and Bea vote to give Civic Archive a grant. Then Ari says, “I work there.” That’s a conflict of interest. NextSeat removes Ari’s vote and keeps Bea’s.",
+    "Earlier three-grant replay. Ari and Bea vote to give Civic Archive a grant. Then Ari says, “I work there.” That’s a conflict of interest. NextSeat removes Ari’s vote and keeps Bea’s.",
     "Remove Ari’s vote",
     "How it works",
     "about",
@@ -382,13 +382,13 @@ function matches() {
 function registry() {
   main.innerHTML =
     heading(
-      "Grant decisions · Recorded demo",
+      "Earlier demo · Three grants",
       "Who approved each grant?",
       "Open a receipt to see who voted yes and check the decision on Stellar. These three demo receipts cover the grant names and votes. Use the separate $12,500 example to check a grant amount.",
     ) +
     '<div class="registry-check">' +
     openBtn(icon("file") + " Check a demo receipt", "audit", "outline") +
-    link("Check the $12,500 grant " + icon("right"), "terms", "primary") +
+    link("Earlier $12,500 check " + icon("right"), "oldterms", "primary") +
     '</div><section class="awards">' +
     p.awards
       .map((c, i) => {
@@ -459,7 +459,7 @@ function log() {
   );
   main.innerHTML =
     heading(
-      "Activity log · Recorded demo",
+      "Earlier demo · Three grants",
       "What happened during the review?",
       signed().length +
         " actions were recorded on Stellar’s test network. " +
@@ -467,7 +467,7 @@ function log() {
         " other attempts failed in simulation, so they were never submitted. Select any action to see what happened and why.",
     ) +
     '<div class="toolbar">' +
-    link("Check the $12,500 grant " + icon("right"), "terms", "outline") +
+    link("Earlier $12,500 check " + icon("right"), "oldterms", "outline") +
     openBtn("View Stellar contracts " + icon("out"), "network", "outline") +
     button("Download activity " + icon("file"), "data-export", "outline") +
     link("Run a review " + icon("right"), "live", "primary") +
@@ -781,6 +781,7 @@ function network() {
   );
 }
 function openDetail(k) {
+  if (k === "overview") return experience.explanation(true);
   if (k.startsWith("seat-")) return seat(+k.at(-1));
   if (k.startsWith("grant-")) return details(+k.at(-1), false);
   if (k === "network") return network();
@@ -801,8 +802,8 @@ function openDetail(k) {
   if (k === "research")
     return show(
       "Stellar and NextSeat",
-      '<h2>Who can check the final vote?</h2><p>Anyone, including the team that applied. NextSeat uses two programs on Stellar. One keeps track of who can vote. The other checks the votes before it records a grant decision. It can only record that decision once.</p>' +
-        '<h3>Why grant reviews?</h3><p>The Stellar Community Fund uses panels of experts to review projects. We built a fictional panel to test what happens when a reviewer steps aside after voting. The Fund has no role in this demo.</p>' +
+      "<h2>Who can check the final vote?</h2><p>Anyone, including the team that applied. NextSeat uses two programs on Stellar. One keeps track of who can vote. The other checks the votes before it records a grant decision. It can only record that decision once.</p>" +
+        "<h3>Why grant reviews?</h3><p>The Stellar Community Fund uses panels of experts to review projects. We built a fictional panel to test what happens when a reviewer steps aside after voting. The Fund has no role in this demo.</p>" +
         '<a class="outside" rel="noopener" target="_blank" href="https://communityfund.stellar.org/governance">How the Stellar Community Fund works ' +
         icon("out") +
         "</a><h3>How we tested replacements</h3><p>We tried all 512 ways to mark which of three people could review each of three grants. A separate program confirmed that NextSeat always covered as many grants as possible. Invitations can change until a reviewer accepts.</p><p>We ran these tests ourselves with fictional grants.</p>" +
@@ -1123,7 +1124,7 @@ function loadRun(proof) {
   matchMessage = "";
   matchId++;
   drawer.close();
-  location.hash = "room";
+  location.hash = "archive";
   route();
   toast(
     p === base
@@ -1137,6 +1138,13 @@ function route() {
   if (
     ![
       "room",
+      "archive",
+      "proof",
+      "verify",
+      "compare",
+      "delegate",
+      "batch",
+      "oldterms",
       "live",
       "matches",
       "registry",
@@ -1150,6 +1158,7 @@ function route() {
   if (drawer.open) drawer.close();
   if (sheet.open) sheet.close();
   document.body.dataset.page = page;
+  $("#announce").textContent = "";
   document
     .querySelectorAll("nav a")
     .forEach((a) =>
@@ -1158,14 +1167,21 @@ function route() {
         : a.removeAttribute("aria-current"),
     );
   ({
-    room,
-    live: studio.launch,
+    room: experience.home,
+    archive: room,
+    live: committee.render,
+    delegate: committee.render,
+    batch: studio.launch,
+    proof: experience.proof,
+    verify: experience.verifier,
+    compare: experience.compare,
     reviewer: studio.launch,
     local: liveRoom,
     matches,
     registry,
     log,
-    terms: documentsDesk.testing,
+    terms: experience.terms,
+    oldterms: documentsDesk.testing,
   })[page]();
   window.scrollTo(0, 0);
   if (page === "registry" && /^[012]$/.test(key)) details(+key, true);
