@@ -1069,9 +1069,6 @@ progress {
   border-color: var(--iris);
   background: #eae4d9;
 }
-.choose[aria-pressed="true"] {
-  box-shadow: 0 0 0 1px var(--iris);
-}
 .live-seat small {
   display: block;
   font-weight: 490;

@@ -133,8 +133,8 @@ const studio = (function () {
           { ...draft, title: draft.title.trim(), scope: draft.scope.trim() },
           [...masks],
           mode === "paired" ? external : "",
-          (msg, n) => {
-            progress = `${n} / 5 · ${msg}`;
+          (msg) => {
+            progress = msg;
             if (page === "live") draw();
           },
           window.NS_WASM,
