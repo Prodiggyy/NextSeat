@@ -36,7 +36,9 @@ python -B verify/test_packet.py -v
 
 The online verifier matched all 11 transactions and both deployed contracts at Testnet ledger 6,481,556. Omit `--online` to compare signed envelopes, calls, metadata and saved reads locally. An offline pass cannot establish network inclusion. The online check depends on Testnet history and storage retention.
 
-## V2 · Two browser paths
+## V2 · Browser and adapter runs
+
+**One tab.** In a fresh run of the redesigned panel, Ari and Bea voted at ledgers 6,482,167 and 6,482,174. At 6,482,175 Ari stepped aside and Bea's vote remained. Dee accepted at 6,482,178 and [voted separately](https://stellar.expert/explorer/testnet/tx/a49a78ef04ee00ad3cd3c13f07994636f1b83de6d77ada5e01628376eaf2cffb) at 6,482,179. After the review period, the browser showed simulation refusal #10 for $12,501. The registry [recorded the original $12,500 decision at 6,482,188](https://stellar.expert/explorer/testnet/tx/985c9f290428a9d8b1ec83fa2d61b3954f27442248120ef7dc0a6910eb48fe75). This was a self-test with disposable accounts.
 
 **Two tabs.** We opened a [fresh browser round](https://prodiggyy.github.io/NextSeat/#live). Bea signed in the reviewer tab at ledger 6,481,718. Ari stepped aside at 6,481,726. Dee accepted at 6,481,730 and approved at 6,481,731. The [browser registry](https://stellar.expert/explorer/testnet/contract/CC3DYIFHY5H4B5QTSPVNQ3TZM3UNJ73K2WAV3F5C255IBYUX2ATR2MWW) [recorded revision 2 at 6,481,739](https://stellar.expert/explorer/testnet/tx/7cd6d5a680f075ee1b7e8509e0510471014cce44f82c3a1a3e9fe265f916bd17). The final transaction is the public check for this separate manual run. [Repeat it in your browser](BROWSER.md).
 

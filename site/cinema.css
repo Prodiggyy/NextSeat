@@ -766,7 +766,10 @@ button:focus-visible {
 .live-head .outline {
   margin-top: 16px;
 }
-.live-head .text:hover {
+.live-head .sectionhead .text {
+  color: var(--snow);
+}
+.live-head .sectionhead .text:hover {
   color: #ff9b82;
 }
 .paper {
